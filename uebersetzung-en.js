@@ -98,6 +98,14 @@ window.RR_EN = {
 
   /* Hinweise zu Terminen (Feld "note"). Einfache Hinweise wie "Beginn 20:00 Uhr" übersetzt die App selbst. */
   notes: {
+    'Beginn 12:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
+      'Starts 12:00. Concert date per the band\'s website. (pin at city centre)',
+    'Beginn 19:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
+      'Starts 19:00. Concert date per the band\'s website. (pin at city centre)',
+    'Beginn 19:30 Uhr. Eintritt 25 €. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
+      'Starts 19:30. Admission €25. Concert date per the band\'s website. (pin at city centre)',
+    'Beginn 20:00 Uhr. Veranstaltungsort laut Band noch offen. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
+      'Starts 20:00. Venue still to be announced by the band. Concert date per the band\'s website. (pin at city centre)',
     'Beginn 2. April um 17:00 Uhr, Ende laut Seite am 4. April um 04:00 Uhr (Nacht nach dem 3.).':
       'Starts 2 April at 17:00, ends 4 April at 04:00 per the page (night after the 3rd).',
     'Beginn 20:00 Uhr. Lage nach der Adresse geschätzt (Nähe Stachus).':
