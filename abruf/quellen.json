@@ -1290,6 +1290,30 @@
    "url": "https://rockabillyrules.com/all-events/?page=4",
    "typ": "kalender",
    "js": false
+  },
+  {
+   "id": "v-swingplanit-com",
+   "url": "https://www.swingplanit.com/",
+   "js": false,
+   "typ": "veranstalter"
+  },
+  {
+   "id": "v-albisguetli-country",
+   "url": "https://www.albisguetli.ch/country",
+   "js": false,
+   "typ": "veranstalter"
+  },
+  {
+   "id": "v-crazy-outlaws-linedancer",
+   "url": "https://crazy-outlaws-linedancer.de/",
+   "js": false,
+   "typ": "veranstalter"
+  },
+  {
+   "id": "v-baseljitterbugs-ch",
+   "url": "https://www.baseljitterbugs.ch/",
+   "js": false,
+   "typ": "veranstalter"
   }
  ]
 }
