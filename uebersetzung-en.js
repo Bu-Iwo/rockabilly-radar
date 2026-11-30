@@ -40,6 +40,7 @@ window.RR_EN = {
   cities: {
     'München': 'Munich',
     'Köln': 'Cologne',
+    'Hannover': 'Hanover',
     'Sevilla': 'Seville',
     'Valencia': 'Valencia',
     'Ciudad de México': 'Mexico City',
