@@ -110,6 +110,7 @@ window.RR_PRUEFUNG = {
     "js-sdn-burg-1229": { datum: "2026-11-30", art: "veranstalter" },
     "js-golden-swing-2026": { datum: "2026-11-30", art: "veranstalter" },
     "wiesloch-weekender-2027": { datum: "2026-11-30", art: "veranstalter" },
+    "rocknroll-forever-2027": { datum: "2026-12-03", art: "veranstalter" },
     "rocking-riot-2027": { datum: "2026-11-15", art: "veranstalter" },
     "js-bb-camp-2027": { datum: "2026-11-15", art: "veranstalter" },
     "js-skyrocket-2027": { datum: "2026-11-30", art: "veranstalter" },

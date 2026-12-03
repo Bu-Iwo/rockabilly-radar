@@ -59,6 +59,7 @@ window.RR_EN = {
   features: {
     '33. Ausgabe': '33rd edition',
     'Tanzkurse': 'Dance classes',
+    'Kino': 'Cinema',
     '50s-Markt': '50s market',
     'Oldtimer-Treffen': 'Classic car meet',
     'Turnier': 'Competition',
@@ -136,6 +137,8 @@ window.RR_EN = {
       'The date 26 March 2027 is listed on a ticket portal and in the Jukebox Stompers calendar. Only the calendar gives the end date, 28 March.',
     'Die Seite nennt 2.–4. April, im Text aber nur zwei Tage (2. und 3.). Bitte beim Veranstalter prüfen.':
       'The page says 2–4 April, but the text only mentions two days (2 and 3 April). Please check with the organiser.',
+    'Freitag 16.7. ab 19:00 Uhr, Samstag 17.7. 11:00–22:00 Uhr, Sonntag 18.7. 11:00–18:00 Uhr. Vorprogramm am Donnerstag 15.7. um 19:30 Uhr mit Elvis-Film in den Kronen Lichtspielen. Weitere Bands folgen. Pin ungefähr im Kurpark.':
+      'Friday 16 July from 19:00, Saturday 17 July 11:00–22:00, Sunday 18 July 11:00–18:00. Warm-up on Thursday 15 July at 19:30 with an Elvis film at the Kronen Lichtspiele cinema. More bands to follow. Pin approximate, in the Kurpark.',
     'Das Ticket gibt es im Hotelpaket (ab 79,50 € pro Person und Nacht im Doppelzimmer). Weitere Bands folgen.':
       'The ticket comes as part of a hotel package (from €79.50 per person and night in a double room). More bands to follow.',
     'Kartenvorbestellung per E-Mail, einen Link gibt es nicht.':

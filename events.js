@@ -74,6 +74,22 @@ window.RR_EVENTS = [
     note: "Das Ticket gibt es im Hotelpaket (ab 79,50 € pro Person und Nacht im Doppelzimmer). Weitere Bands folgen."
   },
 
+  {
+    id: "rocknroll-forever-2027", kind: "festival",
+    title: "Rocknroll-Forever Festival",
+    start: "2027-07-16", end: "2027-07-18",
+    city: "Bad Pyrmont", countryName: "Deutschland",
+    venue: "Kurpark",
+    lat: 51.984, lng: 9.255,
+    styles: ["Rock'n'Roll", "Rockabilly"],
+    features: ["DJ", "Kino"],
+    acts: "Emma Mattucci & Band, Roundup Boys, 44 Shakedownn, Sandy Lee & the Wild Rockets, Cherry Casino & The Gamblers, Mischief, The WyattChristmas Five u. a.",
+    info: "https://www.rocknroll-forever.de/",
+    tickets: "https://www.rocknroll-forever.de/tickets/",
+    status: "ok",
+    note: "Freitag 16.7. ab 19:00 Uhr, Samstag 17.7. 11:00–22:00 Uhr, Sonntag 18.7. 11:00–18:00 Uhr. Vorprogramm am Donnerstag 15.7. um 19:30 Uhr mit Elvis-Film in den Kronen Lichtspielen. Weitere Bands folgen. Pin ungefähr im Kurpark."
+  },
+
   /* ---------- Aus dem Kalender der Jukebox Stompers (jukeboxstompers.de) ---------- */
   { id: "js-teadance-1129", kind: "local", title: "Sunday Teadance", start: "2026-11-29", end: "2026-11-29", city: "Leipzig", countryName: "Deutschland", venue: "Noels Ballroom, Kurt-Eisner-Str. 43", lat: 51.3406, lng: 12.3747, styles: ["Boogie", "Swing"], features: ["Lindy Hop", "Jive", "nur Vinyl"], info: "https://www.lindyhopleipzig.de/Veranstaltungen/", status: "kalender", src: "jukeboxstompers.de", note: "" },
   { id: "js-sdn-1212", kind: "local", title: "Swing Dance Night", start: "2026-12-12", end: "2026-12-12", city: "Leipzig", countryName: "Deutschland", venue: "Swing Dance Leipzig, Holbeinstr. 29", lat: 51.3406, lng: 12.3747, styles: ["Swing"], features: ["Balboa", "Lindy Hop"], info: "https://www.swingdanceleipzig.com/index.php/tanzen-leipzig/", status: "kalender", src: "jukeboxstompers.de", note: "" },
