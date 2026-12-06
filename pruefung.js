@@ -22,6 +22,10 @@
 window.RR_PRUEFUNG = {
   stand: "2026-11-03",
   quellen: {
+    "papermoon.mesox.de": "2026-12-06",
+    "boogie-connection.de": "2026-12-06",
+    "budncellar.live": "2026-12-06",
+    "atributetojohnnycash.com": "2026-12-06",
     "we-love-country.de": "2026-11-29",
     "jukeboxstompers.de": "2026-11-29",
     "swingcalendar.com": "2026-11-29",
@@ -38,7 +42,7 @@ window.RR_PRUEFUNG = {
     "rocats.de": "2026-11-05",
     "b-shakers.ch": "2026-11-05",
     "kajuete-ratzdorf.com": "2026-11-05",
-    "dochornberlin.de": "2026-11-05",
+    "dochornberlin.de": "2026-12-06",
     "Eventim": "2026-11-05",
     "Jambase": "2026-11-05",
     "Songkick": "2026-11-05",
@@ -51,7 +55,7 @@ window.RR_PRUEFUNG = {
     "rockabillyrules.com": "2026-12-06",
     "4cash-band.de": "2026-11-23",
     "becky-jay.de": "2026-11-23",
-    "alexklein.ch": "2026-11-23",
+    "alexklein.ch": "2026-12-06",
     "pullmancity.de": "2026-11-23",
     "lennerockets.de": "2026-11-23"
   },
