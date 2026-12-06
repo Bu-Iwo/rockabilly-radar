@@ -1,0 +1,4 @@
+CMS Made Simple - Error Console 
+ Oops!
+ It looks like something went wrong and an error has occurred.
+ A notification has been added to the admin log.
