@@ -15,6 +15,7 @@ window.RR_EN = {
     'Deutschland': 'Germany',
     'Österreich': 'Austria',
     'Schweiz': 'Switzerland',
+    'Finnland': 'Finland',
     'Niederlande': 'Netherlands',
     'Italien': 'Italy',
     'Spanien': 'Spain',
@@ -230,6 +231,34 @@ window.RR_EN = {
     "Beginn 19:15 Uhr. Lage nach der Adresse geschätzt (Nähe Stachus).":
       "Starts 19:15. Map pin estimated from the address (near Stachus).",
     "Beginn 20:00 Uhr. Lage nach der Adresse geschätzt (Nähe Stachus).":
-      "Starts 20:00. Map pin estimated from the address (near Stachus)."
+      "Starts 20:00. Map pin estimated from the address (near Stachus).",
+    "Einlass 18:00 Uhr, Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Doors 18:00, starts 20:00. Concert date per the band's website. (pin at city centre)",
+    "Weihnachtskonzert, ausverkauft. Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Christmas concert, sold out. Starts 20:00. Concert date per the band's website. (pin at city centre)",
+    "Weihnachtskonzert. Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Christmas concert. Starts 20:00. Concert date per the band's website. (pin at city centre)",
+    "Weihnachtskonzert. Beginn 18:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Christmas concert. Starts 18:00. Concert date per the band's website. (pin at city centre)",
+    "Ausverkauft. Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Sold out. Starts 20:00. Concert date per the band's website. (pin at city centre)",
+    "Ausverkauft. Beginn 17:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Sold out. Starts 17:00. Concert date per the band's website. (pin at city centre)",
+    "Gastauftritt bei „Frau Jahnke hat eingeladen“. Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Guest appearance at “Frau Jahnke hat eingeladen”. Starts 20:00. Concert date per the band's website. (pin at city centre)",
+    "Ticketverkauf ab 05.01.2027. Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Tickets on sale from 5 January 2027. Starts 20:00. Concert date per the band's website. (pin at city centre)",
+    "Ticketverkauf ab 23.02.2027. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Tickets on sale from 23 February 2027. Concert date per the band's website. (pin at city centre)",
+    "Weihnachtskonzert. Beginn 19:30 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Christmas concert. Starts 19:30. Concert date per the band's website. (pin at city centre)",
+    "Weihnachtskonzert. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Christmas concert. Concert date per the band's website. (pin at city centre)",
+    "Weihnachtskonzert. Beginn 16:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Christmas concert. Starts 16:00. Concert date per the band's website. (pin at city centre)",
+    "Weihnachtskonzert. Beginn 19:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Christmas concert. Starts 19:00. Concert date per the band's website. (pin at city centre)",
+    "Weihnachtskonzert. Beginn 17:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Christmas concert. Starts 17:00. Concert date per the band's website. (pin at city centre)"
   }
 };
