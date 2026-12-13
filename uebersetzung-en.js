@@ -259,6 +259,8 @@ window.RR_EN = {
     "Weihnachtskonzert. Beginn 19:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
       "Christmas concert. Starts 19:00. Concert date per the band's website. (pin at city centre)",
     "Weihnachtskonzert. Beginn 17:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
-      "Christmas concert. Starts 17:00. Concert date per the band's website. (pin at city centre)"
+      "Christmas concert. Starts 17:00. Concert date per the band's website. (pin at city centre)",
+    "Veranstaltungsort vom Nutzer genannt. Uhrzeit noch nicht bekannt. (Stadtkoordinate)":
+      "Venue named by the user. Start time not yet known. (pin at city centre)"
   }
 };
