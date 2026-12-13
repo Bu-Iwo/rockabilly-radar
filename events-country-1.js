@@ -8,5 +8,5 @@
   Land "" bedeutet Deutschland.
 */
 window.RR_MORE = (window.RR_MORE || []).concat([
-["2026-11-13","2026-12-20","Deutsch-Amerikanischer Weihnachtsmarkt","Eging am See","Pullman City, Ruberting 30",["Country"],[],"festival","https://www.pullmancity.de","",48.717,13.267,"","Livemusik an vielen Tagen, u. a. Steve Morgen Band; Rock'n Rodeo; The Ridin' Dudes; Big S; Red River Band; Tom Rascal & The Lakeland Cowboys",""],
+["2026-11-13","2026-12-20","Deutsch-Amerikanischer Weihnachtsmarkt","Eging am See","Pullman City, Ruberting 30",["Country"],[],"festival","https://www.pullmancity.de","",48.717,13.267,"","Livemusik an vielen Tagen, u. a. Steve Morgen Band; Rock'n Rodeo; The Ridin' Dudes; Big S; Red River Band; Tom Rascal & The Lakeland Cowboys",""]
 ]);
