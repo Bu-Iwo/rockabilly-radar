@@ -91,10 +91,8 @@ window.RR_EN = {
   },
 
   pending: {
-    'Summer Jamboree': { place: 'Senigallia, Italy', last: '31 July to 9 August 2026' },
     'Rockabilly Days': { place: 'Stuttgart area, Germany', last: '31 July 2026 (three days)' },
     'Rhythm Riot': { place: 'Great Yarmouth, United Kingdom', last: '8 to 12 October 2026' },
-    '26. Boogie Attack': { place: 'Markkleeberg near Leipzig, Germany', last: 'date not yet confirmed (early or mid-September)' }
   },
 
   /* Hinweise zu Terminen (Feld "note"). Einfache Hinweise wie "Beginn 20:00 Uhr" übersetzt die App selbst. */
@@ -224,6 +222,14 @@ window.RR_EN = {
     'Beginn 19:00 Uhr. Konzerttermin laut Homepage der Band.':
       'Starts 19:00. Concert date per the band\'s website.',
     '11. Ausgabe, 20. bis 23.05.2027. Das Programm mit den Bands steht noch nicht auf der Seite.':
-      '11th edition, 20 to 23 May 2027. The band line-up is not yet on the website.'
+      '11th edition, 20 to 23 May 2027. The band line-up is not yet on the website.',
+    "Einlass 18:30 Uhr, Beginn 19:00 Uhr. Mit den Boogie Banausen und DJ Boogiejunkie. (Stadtkoordinate)":
+      "Doors 18:30, starts 19:00. With the Boogie Banausen and DJ Boogiejunkie. (pin at city centre)",
+    "26. Ausgabe. Party am Samstag, 4. September, im großen Lindensaal. (Stadtkoordinate)":
+      "26th edition. Party on Saturday, 4 September, in the large Lindensaal hall. (pin at city centre)",
+    "Beginn 19:15 Uhr. Lage nach der Adresse geschätzt (Nähe Stachus).":
+      "Starts 19:15. Map pin estimated from the address (near Stachus).",
+    "Beginn 20:00 Uhr. Lage nach der Adresse geschätzt (Nähe Stachus).":
+      "Starts 20:00. Map pin estimated from the address (near Stachus)."
   }
 };
