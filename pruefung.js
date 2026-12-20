@@ -79,8 +79,8 @@ window.RR_PRUEFUNG = {
     "lennerockets.de": "2026-11-23"
   },
   termine: {
+    "x-rs-20270130-muenchen-the-clouds-munich": { datum: "2026-12-20", art: "veranstalter" },
     "x-rs-20270206-muenchen-rattlesnake-torpedos": { datum: "2026-12-06", art: "veranstalter" },
-    "x-rs-20261219-muenchen-the-clouds-munich": { datum: "2026-12-06", art: "veranstalter" },
     "sc-20270116-berlin-berlin-jive-company": { datum: "2026-12-13", art: "veranstalter" },
     "x-bd-20270307-ettlingen-reindeers": { datum: "2026-11-30", art: "veranstalter" },
     "x-bd-20270129-schorndorf-reindeers": { datum: "2026-11-30", art: "veranstalter" },
@@ -91,9 +91,7 @@ window.RR_PRUEFUNG = {
     "x-bd-20270320-bettlach-head-over-heels": { datum: "2026-11-30", art: "veranstalter" },
     "x-bd-20270227-rothrist-head-over-heels": { datum: "2026-11-30", art: "veranstalter" },
     "x-bd-20270116-lyss-head-over-heels": { datum: "2026-11-30", art: "veranstalter" },
-    "x-bd-20261219-langenthal-head-over-heels": { datum: "2026-11-30", art: "veranstalter" },
     "x-bd-20261220-cork-alan-power-the-aftershoc": { datum: "2026-11-30", art: "veranstalter" },
-    "x-bd-20261219-dublin-alan-power-the-aftershoc": { datum: "2026-11-30", art: "veranstalter" },
     "x-bd-20270530-dresden-the-firebirds": { datum: "2026-11-30", art: "veranstalter" },
     "x-bd-20270219-ramstein-miesenbach-rockabilly-night-mit-kru": { datum: "2026-11-30", art: "veranstalter" },
     "x-bd-20270218-wiesbaden-boppin-b": { datum: "2026-11-30", art: "veranstalter" },
@@ -104,9 +102,6 @@ window.RR_PRUEFUNG = {
     "x-bd-20270528-davos-ray-collins-hot-club": { datum: "2026-11-30", art: "veranstalter" },
     "x-bd-20270220-hamburg-ray-collins-hot-club": { datum: "2026-11-30", art: "veranstalter" },
     "x-bd-20270219-nordhorn-ray-collins-hot-club": { datum: "2026-11-30", art: "veranstalter" },
-    "js-teadance-1213": { datum: "2026-12-13", art: "veranstalter" },
-    "sc-20261210-wien-blues-fever-festival": { datum: "2026-11-23", art: "veranstalter" },
-    "sc-20261211-augsburg-xmaswing": { datum: "2026-12-06", art: "veranstalter" },
     "js-xmas-dortmund-2026": { datum: "2026-12-13", art: "veranstalter" },
     "sc-20270108-basel-jitterbugs-delight-202": { datum: "2026-12-13", art: "veranstalter" },
     "sc-20270121-frankfurt-am-main-mainhatten-blues-frank": { datum: "2026-11-30", art: "veranstalter" },
@@ -116,7 +111,6 @@ window.RR_PRUEFUNG = {
     "berlin-shake-5-2027": { datum: "2026-12-13", art: "veranstalter" },
     "sc-20270326-zuerich-istherehop-2027": { datum: "2026-11-30", art: "veranstalter" },
     "js-silvester-boheme-2026": { datum: "2026-12-13", art: "veranstalter" },
-    "x-rr-20261219-speyer-la-nuit-boheme-l-a": { datum: "2026-12-06", art: "veranstalter" },
     "sc-20261231-berlin-boh-me-sauvage-berlin-": { datum: "2026-12-13", art: "veranstalter" },
     "sc-20270213-berlin-boh-me-sauvage-berlin-": { datum: "2026-11-09", art: "veranstalter" },
     "sc-20270417-jena-boh-me-sauvage-jena-n-": { datum: "2026-11-09", art: "veranstalter" },
@@ -151,8 +145,6 @@ window.RR_PRUEFUNG = {
     "boogie-attack-2027": { datum: "2026-12-13", art: "veranstalter" },
     "rockabilly-rave-2027": { datum: "2026-12-13", art: "veranstalter" },
     "race-61-2027": { datum: "2026-12-13", art: "veranstalter" },
-    "x-vc-20261213-muenchen-jubilaeum": { datum: "2026-12-13", art: "veranstalter" },
-    "x-vc-20261219-muenchen-sweety-swing-night": { datum: "2026-12-13", art: "veranstalter" }
   },
   fehlt: {
   }
