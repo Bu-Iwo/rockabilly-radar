@@ -34,7 +34,8 @@ window.RR_EN = {
     'Kanada': 'Canada',
     'Japan': 'Japan',
     'Chile': 'Chile',
-    'Mexiko': 'Mexico'
+    'Mexiko': 'Mexico',
+    'Argentinien': 'Argentina'
   },
 
   /* Nur Städte mit gebräuchlichem englischem Namen. Zusammengesetzte Namen wie "München-Allach" werden automatisch mit übersetzt. */
@@ -81,6 +82,7 @@ window.RR_EN = {
 
   /* Orte, die eine Beschreibung statt eines Namens enthalten */
   venues: {
+    'Vintage Club, Sonnenstr. 12b (Zugang über City-Kino-Passage, III Rgb.), 80331 München': 'Vintage Club, Sonnenstr. 12b (access via the City-Kino passage, rear building, 3rd floor), 80331 Munich',
     'Swingkurse und -parties (Orte beim Veranstalter)': 'Swing classes and parties (venues via the organiser)',
     'Auditorio Príncipe de Asturias und weitere Orte in Torremolinos': 'Auditorio Príncipe de Asturias and other venues in Torremolinos',
     'Davos (Ort nicht genannt)': 'Davos (venue not named)',
@@ -261,6 +263,14 @@ window.RR_EN = {
     "Weihnachtskonzert. Beginn 17:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
       "Christmas concert. Starts 17:00. Concert date per the band's website. (pin at city centre)",
     "Beginn 19:30 Uhr. Uhrzeit laut Eventim. (Stadtkoordinate)":
-      "Starts 19:30. Time according to Eventim. (pin at city centre)"
+      "Starts 19:30. Time according to Eventim. (pin at city centre)",
+    "20:00–24:00 Uhr, DJ Marcus, Eintritt 10 €. Um 19:30 Uhr kostenloser Crashkurs für Einsteiger. Boogie und Swing gemischt auf einer Tanzfläche. Lage nach der Adresse geschätzt (Nähe Stachus).":
+      "20:00–24:00, DJ Marcus, admission €10. Free crash course for beginners at 19:30. Boogie and swing mixed on one dance floor. Pin estimated from the address (near Stachus).",
+    "20:00–03:00 Uhr, Eintritt 22 € inkl. Mitternachts-Prosecco, Potluck-Buffet, Anmeldung nötig.":
+      "20:00–03:00, admission €22 incl. midnight prosecco, potluck buffet, registration required.",
+    "Quelle nennt 26.–27.3.; Konzert am 27.3. um 20:30 Uhr in der Music Hall":
+      "Source says 26–27 March; concert on 27 March at 20:30 in the Music Hall",
+    "Quelle nennt 23.–24.7.; Auftritte am 24.7. (12:00 Mainstreet, 22:00 Black Bison Saloon)":
+      "Source says 23–24 July; performances on 24 July (12:00 Mainstreet, 22:00 Black Bison Saloon)"
   }
 };
