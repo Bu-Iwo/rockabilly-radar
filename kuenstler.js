@@ -1178,8 +1178,8 @@ window.RR_KUENSTLER = {
    "name": "Loose Moose Band",
    "alias": [],
    "homepage": "https://loose-moose-band.online",
-   "lesbar": "nein",
-   "geprueft": "2026-11-23",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 2,
    "stil": [
@@ -1188,7 +1188,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Adresse stammt aus dem Termin-Link, noch nicht geprüft.",
+   "hinweis": "Termine stehen auf einer eigenen Seite.",
    "terminseite": "https://loose-moose-band.online/html/termine.html"
   },
   {

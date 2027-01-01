@@ -254,7 +254,6 @@ for (const s of alle) {
         const fenster = await fensterLesen(html, s.url);
         if (fenster.length) { eintrag.fenster = fenster.length; text += '\n' + fenster.map(f => f.text).join('\n'); for (const f of fenster) links.push(...f.links); }
       }
-      if (process.env.NUR && text.length < 1500) console.log('ROHTEXT', s.id, html.replace(/\s+/g, ' ').slice(0, 2500));
       if (s.bilder) {
         const b = await bilderLesen(s, html);
         eintrag.bilder_gelesen = b.gelesen;
