@@ -1,0 +1,33 @@
+# ROCKABILLY RADAR - Kartenpunkte
+# Sucht zu den Veranstaltungsorten die genauen Punkte bei OpenStreetMap und legt die Treffer
+# in einem neuen Zweig "punkte-treffer-<Nummer>" ab. Aendert keine Termine, schreibt nicht auf main, kein Force-Push.
+# Startet nur von Hand (Actions > Kartenpunkte > Run workflow) oder wenn ein Zweig "punkte-..." mit Aenderungen in punkte/ hochgeladen wird.
+name: Kartenpunkte
+on:
+  workflow_dispatch: {}
+  push:
+    branches: ['punkte-*', '!punkte-treffer-*']
+    paths: ['punkte/finde-punkte.mjs', '.github/workflows/punkte.yml']
+permissions:
+  contents: write
+concurrency:
+  group: punkte
+  cancel-in-progress: false
+jobs:
+  punkte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Adressen abfragen (eine pro Sekunde)
+        run: node punkte/finde-punkte.mjs
+      - name: Treffer in neuen Zweig legen
+        run: |
+          git config user.name "rockabilly-radar-punkte"
+          git config user.email "punkte@users.noreply.github.com"
+          git checkout -b "punkte-treffer-${GITHUB_RUN_ID}"
+          git add punkte/treffer.json
+          git commit -q -m "Kartenpunkte: Treffer $(date -u +%Y-%m-%d)"
+          git push origin "punkte-treffer-${GITHUB_RUN_ID}"
