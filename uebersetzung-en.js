@@ -32,6 +32,7 @@ window.RR_EN = {
     'USA': 'United States',
     'Australien': 'Australia',
     'Kanada': 'Canada',
+    'Kroatien': 'Croatia',
     'Japan': 'Japan',
     'Chile': 'Chile',
     'Mexiko': 'Mexico',
@@ -64,6 +65,8 @@ window.RR_EN = {
     'Kino': 'Cinema',
     '50s-Markt': '50s market',
     'Oldtimer-Treffen': 'Classic car meet',
+    'US-Car-Treffen': 'US car meet',
+    'Bikertreffen': 'Biker meet',
     'Turnier': 'Competition',
     'nur Vinyl': 'Vinyl only',
     'Orientalischer Tanz': 'Oriental dance',
@@ -86,7 +89,11 @@ window.RR_EN = {
     'Swingkurse und -parties (Orte beim Veranstalter)': 'Swing classes and parties (venues via the organiser)',
     'Auditorio Príncipe de Asturias und weitere Orte in Torremolinos': 'Auditorio Príncipe de Asturias and other venues in Torremolinos',
     'Davos (Ort nicht genannt)': 'Davos (venue not named)',
-    '10 Years Luckymonkey (Ort nicht genannt)': '10 Years Luckymonkey (venue not named)'
+    '10 Years Luckymonkey (Ort nicht genannt)': '10 Years Luckymonkey (venue not named)',
+    'Karl-May-Festtage (Bühne noch nicht bekannt)': 'Karl-May-Festtage (stage not yet known)',
+    'Stadtfest (Bühne noch nicht bekannt)': 'Town festival (stage not yet known)',
+    'Elbhangfest (Bühne noch nicht bekannt)': 'Elbhangfest (stage not yet known)',
+    'Burgfestspiele (Spielort noch nicht bekannt)': 'Burgfestspiele (venue not yet known)'
   },
 
   hotel: {
@@ -323,6 +330,56 @@ window.RR_EN = {
     "Quelle nennt 26.–27.3.; Konzert am 27.3. um 20:30 Uhr in der Music Hall":
       "Source says 26–27 March; concert on 27 March at 20:30 in the Music Hall",
     "Quelle nennt 23.–24.7.; Auftritte am 24.7. (12:00 Mainstreet, 22:00 Black Bison Saloon)":
-      "Source says 23–24 July; performances on 24 July (12:00 Mainstreet, 22:00 Black Bison Saloon)"
+      "Source says 23–24 July; performances on 24 July (12:00 Mainstreet, 22:00 Black Bison Saloon)",
+    "Uhrzeit noch nicht bekannt.":
+      "Start time not yet known.",
+    "Beginn 20:00 Uhr. (Stadtkoordinate)":
+      "Starts 20:00. (pin at city centre)",
+    "Einlass 19:30 Uhr, Beginn 20:30 Uhr. Karten ab 39 €, ab 18 Jahren. Swing und Electroswing. (Stadtkoordinate)":
+      "Doors 19:30, starts 20:30. Tickets from €39, ages 18 and over. Swing and electro swing. (pin at city centre)",
+    "Einlass 19:00 Uhr, Beginn 20:00 Uhr. Tanz im großen Ballsaal, dazu Plattenbörse. Die genaue Straße ist noch nicht bekannt. (Stadtkoordinate)":
+      "Doors 19:00, starts 20:00. Dancing in the large ballroom, plus a record fair. The exact street is not yet known. (pin at city centre)",
+    "Das Datum ergibt sich nur aus dem Buchungslink, im Text der Seite steht es nicht. Bitte beim Veranstalter prüfen. Vorverkauf 28 €, Abendkasse 31 €, Telefon 03501 506800. Uhrzeit noch nicht bekannt. (Stadtkoordinate)":
+      "The date only comes from the booking link; the page text does not state it. Please check with the organiser. Advance tickets €28, box office €31, phone +49 3501 506800. Start time not yet known. (pin at city centre)",
+    "Abfahrt 10:00 Uhr am Terrassenufer. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Departs 10:00 from Terrassenufer. Concert date per the band's website. (pin at city centre)",
+    "Uhrzeiten noch nicht bekannt. Termin laut Homepage der Band. (Stadtkoordinate)":
+      "Times not yet known. Date per the band's website. (pin at city centre)",
+    "Uhrzeit noch nicht bekannt. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Start time not yet known. Concert date per the band's website. (pin at city centre)",
+    "Beginn 20:00 Uhr. Karten ab 27,50 €. Rock'n'Roll und deutsche Schlager der 60er. (Stadtkoordinate)":
+      "Starts 20:00. Tickets from €27.50. Rock'n'roll and German 1960s pop songs. (pin at city centre)",
+    "Bikertreffen mit Livebands, Probefahrten und Customizing. Gelände, Uhrzeiten, Bands und Musikrichtung sind noch nicht bekannt. (Stadtkoordinate)":
+      "Biker meet with live bands, test rides and customising. Site, times, bands and music style are not yet known. (pin at city centre)",
+    "Die Band spielt an beiden Tagen, Uhrzeit folgt. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "The band plays on both days, times to follow. Concert date per the band's website. (pin at city centre)",
+    "Die Band nennt für 2027 weder Ort noch Uhrzeit. Dresden ist angenommen, weil es beim Eintrag für 2026 steht. Bitte beim Veranstalter prüfen. (Stadtkoordinate)":
+      "The band gives neither place nor time for 2027. Dresden is assumed because it is named in the 2026 entry. Please check with the organiser. (pin at city centre)",
+    "Reines Swingtanz-Festival. The Swing Rascals spielen Freitag und Samstag, Los Djangolines am Sonntag. Tanzlehrer: Gurutz & Aiala, Jorge & Paloma. (Stadtkoordinate)":
+      "A pure swing dance festival. The Swing Rascals play Friday and Saturday, Los Djangolines on Sunday. Teachers: Gurutz & Aiala, Jorge & Paloma. (pin at city centre)",
+    "Tanzreise über sieben Nächte, Veranstalter Gerry Flynn Events. (Stadtkoordinate)":
+      "Seven-night dance holiday, organised by Gerry Flynn Events. (pin at city centre)",
+    "Wochenendpass 95 £, Vorparty am Freitag 15 £. Uhrzeiten noch nicht bekannt.":
+      "Weekend pass £95, Friday pre-party £15. Times not yet known.",
+    "Ab 12:00 Uhr, bei Straßburg. Wochenpass 25 €. Ray Collins' Hot Club spielt laut eigener Homepage am 8. Mai. Weitere Bands sind noch nicht bekannt. (Stadtkoordinate)":
+      "From 12:00, near Strasbourg. Week pass €25. Ray Collins' Hot Club play on 8 May, per their own website. Other bands are not yet known. (pin at city centre)",
+    "Eintritt an allen drei Tagen frei. Uhrzeiten noch nicht bekannt.":
+      "Free admission on all three days. Times not yet known.",
+    "Veranstaltet von DJ Topper. Uhrzeiten noch nicht bekannt.":
+      "Organised by DJ Topper. Times not yet known.",
+    "Uhrzeiten und Preise noch nicht bekannt.":
+      "Times and prices not yet known.",
+    "12:00–23:45 Uhr, Eintritt frei. Dazu Autoschau und Kinderspielplatz.":
+      "12:00–23:45, free admission. Plus a car show and a children's playground.",
+    "Das vollständige Programm war im Oktober 2026 noch nicht bekannt. Cherry Casino and the Gamblers spielen laut eigener Homepage am 5. September.":
+      "The full line-up was not yet known in October 2026. Cherry Casino and the Gamblers play on 5 September, per their own website.",
+    "Einlass Freitag und Samstag 9–22 Uhr, Sonntag 9–14 Uhr. Freitag: Shotgun Jones 20:30 Uhr, Lucy & Hangover 22:30 Uhr. Samstag: Caitlin Cracker & The Dynamite T. Orchestra 20:30 Uhr, The AC/DCs 22:30 Uhr. Camper können ab Donnerstag, 17.06., 16:00 Uhr anreisen, La Stibo spielt dann um 21:00 Uhr. Shotgun Jones nennt den Freitag auch auf der eigenen Homepage.":
+      "Entry Friday and Saturday 9:00–22:00, Sunday 9:00–14:00. Friday: Shotgun Jones 20:30, Lucy & Hangover 22:30. Saturday: Caitlin Cracker & The Dynamite T. Orchestra 20:30, The AC/DCs 22:30. Campers can arrive from Thursday 17 June, 16:00; La Stibo play that evening at 21:00. Shotgun Jones also list the Friday on their own website.",
+    "Einlass 21:00 Uhr. Elvis-Geburtstagsfeier des Louisiana Rhythm Club.":
+      "Doors 21:00. Elvis birthday party of the Louisiana Rhythm Club.",
+    "Beginn 21:00 Uhr. 22. Club-Jubiläum des Roadrunner's. Datum und Haus stehen auch auf der Homepage der Band.":
+      "Starts 21:00. 22nd anniversary of the Roadrunner's club. Date and venue are also on the band's website.",
+    "Nur ab 18 Jahren. Tanzkurs am Samstagnachmittag. Uhrzeiten noch nicht bekannt. (Stadtkoordinate)":
+      "Ages 18 and over only. Dance class on Saturday afternoon. Times not yet known. (pin at city centre)"
   }
 };
