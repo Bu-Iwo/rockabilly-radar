@@ -452,8 +452,34 @@ window.RR_EN = {
       "Starts 20:30. (pin at city centre)",
     "Einlass 20:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
       "Doors 20:00. Concert date per the band's website. (pin at city centre)",
-    "Die Band nennt Einlass 20:00 Uhr, markiert die Angabe aber als noch offen. Eingetragen ist nur der Auftrittstag der Band, die Dauer des Treffens ist noch nicht bekannt. Bitte beim Veranstalter prüfen. (Stadtkoordinate)":
-      "The band states doors at 20:00 but marks this as still to be confirmed. Only the day the band plays is listed; how long the meet lasts is not yet known. Please check with the organiser. (pin at city centre)",
+    "20:00 bis 23:00 Uhr. Auftritt laut Agentur der Band. (Stadtkoordinate)":
+      "20:00 to 23:00. Show date per the band's agency. (pin at city centre)",
+    "19:00 bis 22:00 Uhr. Auftritt laut Agentur der Band. (Stadtkoordinate)":
+      "19:00 to 22:00. Show date per the band's agency. (pin at city centre)",
+    "11:00 bis 17:00 Uhr. Auftritt laut Agentur der Band. (Stadtkoordinate)":
+      "11:00 to 17:00. Show date per the band's agency. (pin at city centre)",
+    "15:00 bis 17:00 Uhr. Auftritt laut Agentur der Band. (Stadtkoordinate)":
+      "15:00 to 17:00. Show date per the band's agency. (pin at city centre)",
+    "22:00 bis 24:00 Uhr. Auftritt laut Agentur der Band. (Stadtkoordinate)":
+      "22:00 to 24:00. Show date per the band's agency. (pin at city centre)",
+    "13:00 bis 15:00 Uhr. Auftritt laut Agentur der Band. (Stadtkoordinate)":
+      "13:00 to 15:00. Show date per the band's agency. (pin at city centre)",
+    "14:00 bis 17:00 Uhr. Auftritt laut Agentur der Band. (Stadtkoordinate)":
+      "14:00 to 17:00. Show date per the band's agency. (pin at city centre)",
+    "10:00 bis 14:00 Uhr. Auftritt laut Agentur der Band. (Stadtkoordinate)":
+      "10:00 to 14:00. Show date per the band's agency. (pin at city centre)",
+    "Beginn 19:30 Uhr. Eintritt und Karten sind auf der Bandseite nicht genannt. (Stadtkoordinate)":
+      "Starts 19:30. Admission and tickets are not listed on the band's website. (pin at city centre)",
+    "19:30 bis 22:00 Uhr, im Rahmen des 55. Internationalen Dixieland Festivals Dresden. (Stadtkoordinate)":
+      "19:30 to 22:00, part of the 55th International Dixieland Festival Dresden. (pin at city centre)",
+    "Die Bandseite nennt zwei Auftritte, ab 11:30 Uhr und ab 14:30 Uhr. Im Rahmen des 55. Internationalen Dixieland Festivals Dresden. (Stadtkoordinate)":
+      "The band's website lists two sets, from 11:30 and from 14:30. Part of the 55th International Dixieland Festival Dresden. (pin at city centre)",
+    "Tanzeinführung 14:00 Uhr mit dem Dresdner Jam-Circle, Beginn 15:00 Uhr. Eintritt auf der Bandseite nicht genannt. (Stadtkoordinate)":
+      "Dance introduction at 14:00 with Dresden's Jam-Circle, starts 15:00. Admission is not listed on the band's website. (pin at city centre)",
+    "Ab 18:00 Uhr. Karten bei Reblaus-Catering und in der Tourist-Information Wurzen. (Stadtkoordinate)":
+      "From 18:00. Tickets from Reblaus-Catering and the Wurzen tourist information office. (pin at city centre)",
+    "Rockabilly Mafia am Samstag, 5. Juni (Einlass 20:00 Uhr, von der Band noch als offen markiert). Boogie Hechte am Sonntag, 6. Juni, 15:00 bis 17:00 Uhr. Eingetragen sind nur die Auftrittstage der Bands. (Stadtkoordinate)":
+      "Rockabilly Mafia on Saturday, 5 June (doors 20:00, still marked as open by the band). Boogie Hechte on Sunday, 6 June, 15:00 to 17:00. Only the days with bands are listed. (pin at city centre)",
     "Einlass 19:00 Uhr, Beginn 20:00 Uhr, Ende 02:00 Uhr. Karten 49 €, dazu eventuell Gebühren. Swing, Charleston und Electroswing. Einlass nur mit eigener Porzellantasse. Veranstalter ist das Internationale Dixieland Festival Dresden. (Stadtkoordinate)":
       "Doors 19:00, starts 20:00, ends 02:00. Tickets €49, fees may apply. Swing, Charleston and electro swing. Entry only with your own china cup. Organised by the International Dixieland Festival Dresden. (pin at city centre)",
     "Beginn 19:30 Uhr. (Stadtkoordinate)":
