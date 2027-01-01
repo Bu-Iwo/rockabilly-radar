@@ -218,6 +218,8 @@ window.RR_PRUEFUNG = {
     "x-bd-20270721-lychen-wirtschaftswunder-band": { datum: "2027-01-01", art: "kalender" },
     "x-bd-20270815-dieskau-wirtschaftswunder-band": { datum: "2027-01-01", art: "kalender" },
     "x-bd-20270911-ottendorf-okrilla-wirtschaftswunder-band": { datum: "2027-01-01", art: "kalender" },
+    "x-wv-20270306-sebnitz-mischief": { datum: "2027-01-01", art: "veranstalter" },
+    "x-wv-20270514-sebnitz-rodeo": { datum: "2027-01-01", art: "veranstalter" },
     "x-pb-20270206-leipzig-boots-n-boogie": { datum: "2027-01-01", art: "veranstalter" },
     "x-pb-20270430-leipzig-tanz-in-den-mai": { datum: "2027-01-01", art: "veranstalter" },
     "x-pb-20270506-leipzig-himmelfahrt": { datum: "2027-01-01", art: "veranstalter" },

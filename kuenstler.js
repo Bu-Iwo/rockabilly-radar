@@ -5353,7 +5353,7 @@ window.RR_KUENSTLER = {
    "termine": 0,
    "stil": [],
    "land": [],
-   "hinweis": "Adresse vom Nutzer. Seite der Band Mischief!, am 01.01.2027 standen dort keine Termine.",
+   "hinweis": "Adresse vom Nutzer. Rockabilly-Trio Mischief! aus den Niederlanden, am 01.01.2027 standen auf der Seite keine Termine.",
    "von": "nutzer",
    "terminseite": "https://mischief.nl/Events/"
   },
