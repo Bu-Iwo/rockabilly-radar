@@ -401,7 +401,8 @@
    "id": "v-screaminfestival-com",
    "url": "https://www.screaminfestival.com/",
    "typ": "veranstalter",
-   "js": false
+   "js": true,
+   "bilder": "."
   },
   {
    "id": "v-jam-circle-com",
@@ -437,7 +438,8 @@
    "id": "v-wupperswing-de",
    "url": "https://www.wupperswing.de/",
    "typ": "veranstalter",
-   "js": false
+   "js": true,
+   "bilder": "."
   },
   {
    "id": "v-bluesfever-eu",
@@ -497,7 +499,8 @@
    "id": "v-dontforgetyourdancingshoes-eu",
    "url": "https://dontforgetyourdancingshoes.eu/",
    "typ": "veranstalter",
-   "js": false
+   "js": true,
+   "bilder": "."
   },
   {
    "id": "v-istherehop-ch",
@@ -527,13 +530,15 @@
    "id": "v-yodelhop-at",
    "url": "https://yodelhop.at/",
    "typ": "veranstalter",
-   "js": false
+   "js": true,
+   "bilder": "."
   },
   {
    "id": "v-familyhop-de",
    "url": "https://www.familyhop.de/",
    "typ": "veranstalter",
-   "js": false
+   "js": true,
+   "bilder": "."
   },
   {
    "id": "v-veloswingfestival-com",
@@ -659,13 +664,15 @@
    "id": "v-app-lindyharbour-ch",
    "url": "https://app.lindyharbour.ch/",
    "typ": "veranstalter",
-   "js": false
+   "js": true,
+   "bilder": "."
   },
   {
    "id": "v-lhsb-kb3-swingdance-services",
    "url": "https://lhsb-kb3.swingdance.services/",
    "typ": "veranstalter",
-   "js": false
+   "js": true,
+   "bilder": "."
   },
   {
    "id": "v-shop-kinoweinheim-de",
@@ -677,7 +684,8 @@
    "id": "v-rebelshop-nl",
    "url": "https://www.rebelshop.nl/",
    "typ": "veranstalter",
-   "js": false
+   "js": true,
+   "bilder": "."
   },
   {
    "id": "v-felsenkeller-leipzig-com",
@@ -719,7 +727,8 @@
    "id": "v-roadrunners-paradise-de",
    "url": "http://www.roadrunners-paradise.de/",
    "typ": "veranstalter",
-   "js": false
+   "js": true,
+   "bilder": "."
   },
   {
    "id": "v-hasseroeder-burghotel-de",
@@ -755,7 +764,8 @@
    "id": "v-lh-saarbruecken-swingdance-services",
    "url": "https://lh-saarbruecken.swingdance.services/",
    "typ": "veranstalter",
-   "js": false
+   "js": true,
+   "bilder": "."
   },
   {
    "id": "v-rattlesnake-saloon-com-programm",
@@ -1351,6 +1361,55 @@
    "url": "https://rockabilly-wildstreak.de/photos-3/files/page4-1000-full.html",
    "js": false,
    "typ": "veranstalter",
+   "bilder": "."
+  },
+  {
+   "id": "b-loose-moose",
+   "url": "https://loose-moose-band.online",
+   "js": true,
+   "typ": "band",
+   "bilder": "."
+  },
+  {
+   "id": "b-justforfun-mannheim",
+   "url": "http://www.justforfun-mannheim.de/start.htm",
+   "js": true,
+   "typ": "band",
+   "bilder": "."
+  },
+  {
+   "id": "b-jumpinup",
+   "url": "https://www.jumpinup.it",
+   "js": true,
+   "typ": "band",
+   "bilder": "."
+  },
+  {
+   "id": "b-fatcat",
+   "url": "https://www.fatcat2012.de/events",
+   "js": true,
+   "typ": "band",
+   "bilder": "."
+  },
+  {
+   "id": "b-rocknrodeo",
+   "url": "https://www.rocknrodeo.de",
+   "js": true,
+   "typ": "band",
+   "bilder": "."
+  },
+  {
+   "id": "b-band-roy",
+   "url": "http://www.band-roy.de",
+   "js": true,
+   "typ": "band",
+   "bilder": "."
+  },
+  {
+   "id": "b-honkytonkfive",
+   "url": "https://honkytonkfive.de",
+   "js": true,
+   "typ": "band",
    "bilder": "."
   }
  ]
