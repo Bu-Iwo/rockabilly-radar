@@ -382,6 +382,22 @@ window.RR_EN = {
       "Starts 21:00. 22nd anniversary of the Roadrunner's club. Date and venue are also on the band's website.",
     "Nur ab 18 Jahren. Tanzkurs am Samstagnachmittag. Uhrzeiten noch nicht bekannt. (Stadtkoordinate)":
       "Ages 18 and over only. Dance class on Saturday afternoon. Times not yet known. (pin at city centre)",
+    "Fast jeden Montag Live-Jazz im Foyer: Mainstream, Bebop, Fusion und Funkjazz. Bar ab 20:00 Uhr, Beginn 21:00 Uhr. Eintritt frei, Spenden willkommen. (Stadtkoordinate)":
+      "Live jazz in the foyer almost every Monday: mainstream, bebop, fusion and funk jazz. Bar from 20:00, starts 21:00. Free admission, donations welcome. (pin at city centre)",
+    "Großes Tanzorchester live. Beginn 14:30 Uhr. (Stadtkoordinate)":
+      "Big dance orchestra live. Starts 14:30. (pin at city centre)",
+    "Deutsche Swingklassiker und Schlager der 1950er und 60er. Tanzeinführung 14:30 Uhr, Tanztee 15:00 bis 18:00 Uhr. Eintritt frei, Spenden erwünscht. (Stadtkoordinate)":
+      "German swing classics and hits of the 1950s and 60s. Dance introduction 14:30, tea dance 15:00 to 18:00. Free admission, donations welcome. (pin at city centre)",
+    "6. Ausgabe, veranstaltet von den Dresden Hepcats. Häuser, Uhrzeiten und Preise sind noch nicht bekannt. (Stadtkoordinate)":
+      "6th edition, organised by the Dresden Hepcats. Venues, times and prices are not yet known. (pin at city centre)",
+    "Konzerttermin laut Homepage der Band. Uhrzeit und Bühne sind noch nicht bekannt. (Stadtkoordinate)":
+      "Concert date per the band's website. Time and stage are not yet known. (pin at city centre)",
+    "Samstag ab 10:00 Uhr, Sonntag bis 13:00 Uhr. Datum bitte beim Verein prüfen. Die Bands sind noch nicht bekannt. (Stadtkoordinate)":
+      "Saturday from 10:00, Sunday until 13:00. Please check the date with the club. The bands are not yet known. (pin at city centre)",
+    "Uhrzeit und Preis sind noch nicht bekannt. Auskunft: 034322 695200. (Stadtkoordinate)":
+      "Time and price are not yet known. Information: +49 34322 695200. (pin at city centre)",
+    "Die Bands, Uhrzeiten und Preise sind noch nicht bekannt. (Stadtkoordinate)":
+      "Bands, times and prices are not yet known. (pin at city centre)",
     "Einlass 18:00 Uhr, Musik von 19:00 bis 23:00 Uhr. Eintritt 15 €. Reservierung: 0341 9117158. (Stadtkoordinate)":
       "Doors 18:00, music from 19:00 to 23:00. Admission €15. Reservations: +49 341 9117158. (pin at city centre)",
     "Oldies, Country, Rock und Pop. Einlass 18:30 Uhr, Beginn 20:00 Uhr. Eintritt 29 €. Reservierung: 0341 9117158. (Stadtkoordinate)":
