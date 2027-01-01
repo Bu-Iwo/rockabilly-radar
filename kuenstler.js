@@ -1,5 +1,5 @@
 /*
-  ROCKABILLY RADAR – Künstlerliste (Stand 2026-12-06)
+  ROCKABILLY RADAR – Künstlerliste (Stand 2027-01-01)
 
   Wofür diese Datei da ist:
   - Sie sammelt die Bands und Acts, die in unseren Terminen vorkommen, mit ihrer eigenen Homepage.
@@ -20,7 +20,7 @@
   - ignorieren: Liste von Terminen (JJJJ-MM-TT), die der Nutzer abgelehnt hat. Die Pflege-Aufgabe meldet sie nicht wieder als Kandidaten.
 */
 window.RR_KUENSTLER = {
- "stand": "2026-12-06",
+ "stand": "2027-01-01",
  "eintraege": [
   {
    "name": "The Cashbags",
@@ -159,7 +159,7 @@ window.RR_KUENSTLER = {
    "termine": 0,
    "stil": [],
    "land": [],
-   "hinweis": "Termine stehen auf der Startseite.",
+   "hinweis": "Termine stehen auf der Startseite. Zu prüfen: Auftritt beim BCB Part 7 in Hohenleipisch am 07.08.2027 (laut Nutzer, noch nicht bestätigt).",
    "von": "nutzer"
   },
   {
@@ -5196,6 +5196,436 @@ window.RR_KUENSTLER = {
    ],
    "hinweis": "Big Band aus der Bandliste von rock-and-roll-termine.de (25.11.2026), vom Nutzer gewünscht. Stil und Land noch nicht bestätigt.",
    "von": "nutzer"
+  },
+  {
+   "name": "The Marvellous Magpies",
+   "alias": [],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [],
+   "land": [],
+   "hinweis": "Laut Nutzer beim BCB Part 7 in Hohenleipisch am 07.08.2027, noch nicht bestätigt. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "The Round Up Boys",
+   "alias": [
+    "The Roundup Boys",
+    "Round Up Boys"
+   ],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Rockabilly"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "The Lazy Boys",
+   "alias": [],
+   "homepage": "https://www.bandsintown.com/a/568588-the-lazy-boys",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Rockabilly",
+    "Country",
+    "Rock'n'Roll"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Dresden. Nur Bandsintown bekannt, noch nicht getestet (Nutzungsbedingungen prüfen). Nicht mit der neuseeländischen Band verwechseln.",
+   "von": "nutzer"
+  },
+  {
+   "name": "The Perky Pollyvocs",
+   "alias": [
+    "The Perky Polyvocs"
+   ],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Swing"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Smokestack Lightnin'",
+   "alias": [
+    "Smokestack Lightning"
+   ],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Country",
+    "Rock'n'Roll"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Band aus Nürnberg. Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "The Swingin' Bluebirds",
+   "alias": [
+    "Swinging Bluebirds"
+   ],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Swing",
+    "Charleston"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Dresdner 20er-Jahre-Orchester. Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "New Town Swing Orchestra",
+   "alias": [
+    "NTSO",
+    "Newtown Swing Orchestra"
+   ],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Swing"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Big Band aus Dresden. Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Reni & the Rhythm Boys",
+   "alias": [],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [],
+   "land": [],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "The Mischiefs",
+   "alias": [],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [],
+   "land": [],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "The Novikents",
+   "alias": [],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [],
+   "land": [],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Greyhound Five",
+   "alias": [],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [],
+   "land": [],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Königsteiner Kasematten Krawallos",
+   "alias": [],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [],
+   "land": [],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "The Traveling Sons",
+   "alias": [],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [],
+   "land": [],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Fair Ends",
+   "alias": [],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [],
+   "land": [],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Swing Tanz Trio",
+   "alias": [],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Swing"
+   ],
+   "land": [],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Maik & Friends",
+   "alias": [
+    "Mike and Friends"
+   ],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Rock'n'Roll"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Oldies und Rock, Raum Leipzig. Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Die Wirtschaftswunder-Band",
+   "alias": [
+    "WiWu"
+   ],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Rock'n'Roll",
+    "Swing"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Dresden. Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Rik Dyan",
+   "alias": [],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Country"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Tommy Spillner",
+   "alias": [
+    "Thomas Spillner"
+   ],
+   "homepage": "",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Country"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Jazzfanatics",
+   "alias": [],
+   "homepage": "https://zentralwerk.de/aktuelle-veranstaltungen/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Jazz"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Montags im Zentralwerk Dresden. Termine stehen auf der Seite des Hauses.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Marc Hartmann & sein Tanzorchester",
+   "alias": [],
+   "homepage": "https://zentralwerk.de/aktuelle-veranstaltungen/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Swing",
+    "Jazz"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Tanztee im Zentralwerk Dresden. Termine stehen auf der Seite des Hauses.",
+   "von": "nutzer"
+  },
+  {
+   "name": "Rockabilly Mafia",
+   "alias": [],
+   "homepage": "https://rockabillymafia.de",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Rockabilly"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Terminseite lesbar.",
+   "terminseite": "https://rockabillymafia.de/termine/"
+  },
+  {
+   "name": "4CASH",
+   "alias": [],
+   "homepage": "https://www.4cash-band.de",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Country"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Terminseite nennt auch Auftritte der Band Petticoat.",
+   "terminseite": "https://www.4cash-band.de/termine.php"
+  },
+  {
+   "name": "Petticoat (Berlin)",
+   "alias": [],
+   "homepage": "http://www.petticoat-berlin.de/",
+   "lesbar": "offen",
+   "geprueft": "",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Rock'n'Roll"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Seite noch nicht geprüft. Termine auch auf der Seite von 4CASH."
+  },
+  {
+   "name": "The Meteors",
+   "alias": [],
+   "homepage": "https://www.psychobillyearthquake.de/the-fkn-meteors---no-surrender-2027",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Rockabilly"
+   ],
+   "land": [
+    "Großbritannien"
+   ],
+   "hinweis": "Psychobilly. Seite des Tourveranstalters für 2027."
+  },
+  {
+   "name": "Dick Brave",
+   "alias": [],
+   "homepage": "https://semmel.de/tour/tour-alias/dick-brave-comin-home-for-christmas-tour-2027-tour-winter-2027.html",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
+   "naechste": "",
+   "termine": 0,
+   "stil": [
+    "Rockabilly",
+    "Rock'n'Roll"
+   ],
+   "land": [
+    "Deutschland"
+   ],
+   "hinweis": "Seite des Tourveranstalters für die Weihnachtstour 2027."
   }
  ]
 };
