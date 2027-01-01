@@ -83,9 +83,9 @@ window.RR_KUENSTLER = {
    "alias": [],
    "homepage": "https://www.the-firebirds.de",
    "lesbar": "nein",
-   "geprueft": "2026-11-05",
+   "geprueft": "2027-01-01",
    "naechste": "",
-   "termine": 1,
+   "termine": 33,
    "stil": [
     "Rock'n'Roll",
     "Rockabilly"
@@ -93,7 +93,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Seite sperrt automatisches Lesen (robots.txt). thefirebirds.com ist die ENGLISCHE Band, nicht verwechseln.",
+   "hinweis": "Seite sperrt automatisches Lesen (robots.txt), nicht abrufen. Der Nutzer hat die Terminliste 2027 am 01.01.2027 als Text geschickt. thefirebirds.com ist die ENGLISCHE Band, nicht verwechseln.",
    "von": "nutzer"
   },
   {
