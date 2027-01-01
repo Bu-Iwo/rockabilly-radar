@@ -629,7 +629,7 @@ a { color: inherit; }
         <div class="home-pick" id="homePick" tabindex="-1" role="group" aria-label="Gefundene Orte" data-en-aria-label="Places found" hidden></div>
         <div class="duo">
           <button type="button" class="pill" id="geoBtn" data-en="Use my location">Standort nutzen</button>
-          <button type="button" class="pill" id="sortBtn" aria-pressed="false" data-en="Nearest first">Nächste zuerst</button>
+          <button type="button" class="pill" id="sortBtn" aria-pressed="false" data-en="By distance">Nach Entfernung</button>
         </div>
         <div class="knob-row" id="knobsOrt"></div>
       </section>
@@ -1488,7 +1488,7 @@ a { color: inherit; }
     $('searchClear').addEventListener('click', resetAll);
   }
   /* Alles auf Anfang: Stil, Art, Jahr, Monat, Zeitraum, Land, Umkreis, Suchtext, „Meine Events“ und „Nur Neues“.
-     Der gespeicherte Ort, „Nächste zuerst“ und Europa/Weltweit bleiben. */
+     Der gespeicherte Ort, „Nach Entfernung“ und Europa/Weltweit bleiben. */
   var qTimer = 0;
   function changed() {
     return !!(state.style || state.kindSel || state.country || state.radius || state.month >= 0 || (years.length && state.year !== years[0]) ||
@@ -2181,9 +2181,9 @@ a { color: inherit; }
     else if (!state.onlyMine) teile.push(state.onlyNew || (state.qTok.length && state.month < 0) ? tt('alle Monate', 'all months') : state.month < 0 ? tt('ganzes Jahr ', 'whole year ') + state.year : MONTHS_LONG[state.month] + ' ' + state.year);
     if (!state.onlyMine && land) teile.push(land);
     if (!state.onlyMine && km) teile.push(km + tt(' um ', ' around ') + ortName(h, true));
-    else if (h && state.sortDist) teile.push(tt('nächste zuerst ab ', 'nearest first from ') + ortName(h, true));
+    else if (h && state.sortDist) teile.push(tt('nach Entfernung ab ', 'by distance from ') + ortName(h, true));
     else if (h) teile.push(tt('Ort ', 'place ') + ortName(h));
-    if (!state.onlyMine && km && state.sortDist) teile.push(tt('nächste zuerst', 'nearest first'));
+    if (!state.onlyMine && km && state.sortDist) teile.push(tt('nach Entfernung', 'by distance'));
     if (state.qRaw) teile.push(quote(state.qRaw));
     var n = lastList.length, r = $('readout');
     r.textContent = '';
@@ -2672,7 +2672,7 @@ a { color: inherit; }
   function refresh() {
     state.limit = PAGE;
     var list = events.filter(function (e) { return matches(e, true); });
-    if (state.sortDist && home()) { /* Nächste zuerst: nach ganzen km, dann nach Datum */
+    if (state.sortDist && home()) { /* Nach Entfernung: nach ganzen km, dann nach Datum */
       var hp = home();
       list = list.map(function (e, i) { return { e: e, k: Math.round(haversine(hp, e)), i: i }; })
         .sort(function (a, b) { return a.k - b.k || a.e.startD - b.e.startD || a.i - b.i; })
