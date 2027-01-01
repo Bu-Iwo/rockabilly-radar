@@ -79,6 +79,7 @@ window.RR_PRUEFUNG = {
     "lennerockets.de": "2026-11-23"
   },
   termine: {
+    "js-boogie-bash-2027": { datum: "2027-01-01", art: "veranstalter" },
     "x-rs-20270130-muenchen-the-clouds-munich": { datum: "2026-12-27", art: "veranstalter" },
     "x-rs-20270206-muenchen-rattlesnake-torpedos": { datum: "2026-12-27", art: "veranstalter" },
     "sc-20270116-berlin-berlin-jive-company": { datum: "2026-12-13", art: "veranstalter" },

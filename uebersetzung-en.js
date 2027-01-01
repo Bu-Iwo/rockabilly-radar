@@ -100,6 +100,8 @@ window.RR_EN = {
 
   /* Hinweise zu Terminen (Feld "note"). Einfache Hinweise wie "Beginn 20:00 Uhr" übersetzt die App selbst. */
   notes: {
+    "Einlass 18:30 Uhr, Beginn 19:30 Uhr. Kostenloser Schnupperkurs Rockabilly-Jive von 17:30 bis 18:30 Uhr. Reservierung beim Veranstalter The Shaking Boogies.":
+      "Doors 6:30 pm, start 7:30 pm. Free Rockabilly Jive taster class from 5:30 to 6:30 pm. Reservations via the organiser The Shaking Boogies.",
     'Beginn 12:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
       'Starts 12:00. Concert date per the band\'s website. (pin at city centre)',
     'Beginn 19:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
