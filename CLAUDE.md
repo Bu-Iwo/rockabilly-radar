@@ -36,6 +36,8 @@ Die Hauptsitzung ist die **Leitstelle**: Sie nimmt den Auftrag an, verteilt ihn,
 - `kuenstler.js`: Bandliste für die Pflege, wird von der App nicht geladen.
 - `uebersetzung-en.js`: englische Texte.
 - `abruf/quellen.json`: Seiten, die der wöchentliche Abruf auf GitHub liest. Ergebnis im Zweig `abruf-daten`.
+- `plz.js` (`RR_PLZ`): Postleitzahlen und Orte für die Ortseingabe (D, A, CH). Wird aus GeoNames erzeugt (`plz/erzeuge-plz.mjs`, Workflow „PLZ-Daten", Ergebnis als Zweig `plz-daten-…` mit Pull Request). Nicht von Hand ändern, nicht in der Sonntags-Pflege anfassen.
+- Jeder Termin braucht `lat` und `lng` (auch bei Ausland), sonst stimmen Umkreis und Sortierung nach Entfernung nicht.
 
 ## Feste Regeln
 
