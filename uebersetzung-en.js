@@ -382,8 +382,12 @@ window.RR_EN = {
       "Starts 21:00. 22nd anniversary of the Roadrunner's club. Date and venue are also on the band's website.",
     "Nur ab 18 Jahren. Tanzkurs am Samstagnachmittag. Uhrzeiten noch nicht bekannt. (Stadtkoordinate)":
       "Ages 18 and over only. Dance class on Saturday afternoon. Times not yet known. (pin at city centre)",
-    "Uhrzeit und Musik sind noch nicht bekannt, bitte in der Gaststätte nachfragen. (Stadtkoordinate)":
-      "Times and music are not yet known, please ask at the venue. (pin at city centre)",
+    "Einlass 18:00 Uhr, Musik von 19:00 bis 23:00 Uhr. Eintritt 15 €. Reservierung: 0341 9117158. (Stadtkoordinate)":
+      "Doors 18:00, music from 19:00 to 23:00. Admission €15. Reservations: +49 341 9117158. (pin at city centre)",
+    "Oldies, Country, Rock und Pop. Einlass 18:30 Uhr, Beginn 20:00 Uhr. Eintritt 29 €. Reservierung: 0341 9117158. (Stadtkoordinate)":
+      "Oldies, country, rock and pop. Doors 18:30, starts 20:00. Admission €29. Reservations: +49 341 9117158. (pin at city centre)",
+    "Oldies und Rock, von 10:00 bis etwa 18:00 Uhr, mit Bierwagen und Grill. Reservierung: 0341 9117158. (Stadtkoordinate)":
+      "Oldies and rock, from 10:00 to about 18:00, with beer wagon and barbecue. Reservations: +49 341 9117158. (pin at city centre)",
     "Classic Rock, kein reiner Rock'n'Roll-Abend. Beginn 19:00 Uhr. Eintritt 25,90 €, online zuzüglich Gebühr. (Stadtkoordinate)":
       "Classic rock, not a pure rock'n'roll night. Starts 19:00. Admission €25.90, plus a fee when booked online. (pin at city centre)",
     "Beginn 18:00 Uhr. Eintritt 39,50 €, online zuzüglich Gebühr. (Stadtkoordinate)":
