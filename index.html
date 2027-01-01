@@ -158,7 +158,8 @@ a { color: inherit; }
   width: 100%; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 10px;
   background: #1c110a; border: 2px solid var(--amber-dim); color: var(--text); font: 600 17px var(--f-body); color-scheme: dark;
 }
-.box input[type="search"] { border-radius: 22px; padding: 0 14px; }
+.box input[type="search"] { border-radius: 22px; padding: 0 12px; text-overflow: ellipsis; }
+.box input[type="search"]::placeholder { font-size: 16px; }
 .box input::placeholder { color: #cdbd97; opacity: 1; }
 
 /* Mein Ort */
@@ -569,7 +570,7 @@ a { color: inherit; }
           <button type="button" class="pill" id="mineBtn" aria-pressed="false">★ Meine Events (0)</button>
           <button type="button" class="pill" id="newBtn" aria-pressed="false" hidden>✨ Nur Neues (0)</button>
         </div>
-        <input type="search" id="qText" aria-label="Suchtext" data-en-aria-label="Search text" placeholder="Name, Band, Event, Ort …" data-en-placeholder="Name, band, event, place …" autocomplete="off" enterkeyhint="search">
+        <input type="search" id="qText" aria-label="Suchtext" data-en-aria-label="Search text" placeholder="Optionale Suche: Name, Band …" data-en-placeholder="Optional search: name, band …" autocomplete="off" enterkeyhint="search">
         <div class="knob-row" id="knobsEvent"></div>
         <ul class="knob-list" id="knobList" role="listbox" hidden></ul>
       </section>
