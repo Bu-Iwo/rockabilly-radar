@@ -3403,10 +3403,12 @@ window.RR_KUENSTLER = {
   },
   {
    "name": "Die Boogie Hechte",
-   "alias": ["BoogieHechte"],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "alias": [
+    "BoogieHechte"
+   ],
+   "homepage": "https://www.bookingkanzlei.de/boogiehechte/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 0,
    "stil": [
@@ -3416,14 +3418,15 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Vom Nutzer am 25.11.2026 genannt. Noch keine Adresse. Homepage suchen; Stil noch nicht bestätigt."
+   "hinweis": "Seite der Agentur, Termine mit Uhrzeit und Adresse als Text.",
+   "von": "nutzer"
   },
   {
    "name": "Ants (Halle)",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.theantsrocks.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 0,
    "stil": [
@@ -3432,14 +3435,16 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Vom Nutzer am 25.11.2026 genannt. Noch keine Adresse. Homepage suchen; Stil noch nicht bestätigt."
+   "hinweis": "Am 01.01.2027 stand dort nur die Tour 2026. Zu prüfen: 12.11.2027 Hasseröder Burghotel Wernigerode (noch nicht belegt).",
+   "terminseite": "https://www.theantsrocks.de/tour.html",
+   "von": "nutzer"
   },
   {
    "name": "Die Eis Boys",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://dieeisboys.wordpress.com/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 0,
    "stil": [
@@ -3448,7 +3453,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Vom Nutzer am 25.11.2026 genannt. Noch keine Adresse. Homepage suchen; Stil noch nicht bestätigt."
+   "hinweis": "Termine stehen auf der Startseite.",
+   "von": "nutzer"
   },
   {
    "name": "Lesly's Dynamite",
@@ -3470,7 +3476,7 @@ window.RR_KUENSTLER = {
    "name": "Barney's Rockets",
    "alias": [],
    "homepage": "",
-   "lesbar": "offen",
+   "lesbar": "nur-facebook",
    "geprueft": "",
    "naechste": "",
    "termine": 0,
@@ -3480,7 +3486,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Vom Nutzer am 25.11.2026 genannt. Noch keine Adresse. Homepage suchen; Stil noch nicht bestätigt."
+   "hinweis": "Nur Facebook bekannt (nicht lesbar).",
+   "von": "nutzer"
   },
   {
    "name": "Blue Velvets",
@@ -5236,7 +5243,7 @@ window.RR_KUENSTLER = {
     "The Roundup Boys",
     "Round Up Boys"
    ],
-   "homepage": "",
+   "homepage": "http://www.theroundupboys.de/",
    "lesbar": "offen",
    "geprueft": "",
    "naechste": "",
@@ -5247,7 +5254,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "hinweis": "Seite ließ sich am 01.01.2027 nicht abrufen.",
    "von": "nutzer"
   },
   {
@@ -5314,9 +5321,9 @@ window.RR_KUENSTLER = {
    "alias": [
     "Swinging Bluebirds"
    ],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://swingin-bluebirds.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 0,
    "stil": [
@@ -5326,7 +5333,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Dresdner 20er-Jahre-Orchester. Noch keine Adresse. Homepage suchen.",
+   "hinweis": "Termine stehen auf der Startseite im Bereich Shows.",
    "von": "nutzer"
   },
   {
@@ -5352,14 +5359,14 @@ window.RR_KUENSTLER = {
   {
    "name": "Reni & the Rhythm Boys",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://reni-rhythmboys.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 0,
    "stil": [],
    "land": [],
-   "hinweis": "Noch keine Adresse. Homepage suchen.",
+   "hinweis": "Termine stehen auf der Startseite im Bereich Shows.",
    "von": "nutzer"
   },
   {
@@ -5463,7 +5470,7 @@ window.RR_KUENSTLER = {
    "alias": [
     "Mike and Friends"
    ],
-   "homepage": "",
+   "homepage": "http://www.maikundfriends.de/maikandfriends.htm",
    "lesbar": "offen",
    "geprueft": "",
    "naechste": "",
@@ -5474,7 +5481,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Oldies und Rock, Raum Leipzig. Noch keine Adresse. Homepage suchen.",
+   "hinweis": "Oldies und Rock, Raum Leipzig. Seite ließ sich am 01.01.2027 nicht abrufen.",
    "von": "nutzer"
   },
   {
