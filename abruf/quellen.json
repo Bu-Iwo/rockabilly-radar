@@ -1338,6 +1338,20 @@
    "url": "https://rockabilly-wildstreak.de/photos-3/",
    "js": false,
    "typ": "veranstalter"
+  },
+  {
+   "id": "v-seilbahn-leipzig",
+   "url": "https://www.kleingartenverein-seilbahn.de/gaststaette-seilbahn/",
+   "js": false,
+   "typ": "veranstalter",
+   "bilder": "."
+  },
+  {
+   "id": "v-rockabilly-wildstreak-flyer-neu",
+   "url": "https://rockabilly-wildstreak.de/photos-3/files/page4-1000-full.html",
+   "js": false,
+   "typ": "veranstalter",
+   "bilder": "."
   }
  ]
 }

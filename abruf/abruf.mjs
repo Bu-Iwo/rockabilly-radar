@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 
 const UA = 'RockabillyRadarAbruf/1.0 (+https://github.com/Bu-Iwo/rockabilly-radar)';
 const OUT = process.argv[2] || 'out';
@@ -55,6 +57,8 @@ if (!process.env.KEINE_AUTO) {
   for (const a of autoSeiten()) if (!bekanntUrl.has(a.url)) alle.push(a);
 }
 { const gesehen = new Set(); for (const a of alle) { let i = a.id, n = 2; while (gesehen.has(i)) i = a.id + '-' + (n++); a.id = i; gesehen.add(i); } }
+// Testlauf: nur die genannten ids lesen (Komma-getrennt)
+if (process.env.NUR) { const nur = new Set(process.env.NUR.split(',').map(x => x.trim())); alle = alle.filter(a => nur.has(a.id)); }
 if (process.env.NUR_LISTE) { for (const a of alle) console.log(a.typ, a.url); console.log('GESAMT', alle.length); process.exit(0); }
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -157,13 +161,75 @@ async function holen(s) {
   throw new Error(letzterFehler);
 }
 
+// ---- Text aus Bildern (nur fuer Seiten mit "bilder" in quellen.json) ----
+// Manche Veranstalter stellen ihr Programm als Bild ein. Das Bild wird nur kurz zum Lesen geladen,
+// gespeichert wird allein der erkannte Text. "bilder" ist ein Suchmuster fuer Adresse oder Beschreibung des Bildes.
+const MAX_BILDER = 8, MAX_BILD_BYTES = 20e6;
+function bildAdressen(html, basis, muster) {
+  const re = new RegExp(muster, 'i');
+  const funde = new Map(); // Adresse ohne Groessenangaben -> Adresse
+  const nimm = (u, text) => {
+    let abs; try { abs = new URL(u.replace(/&amp;/g, '&').trim(), basis).href; } catch { return; }
+    if (!/^https?:/.test(abs)) return;
+    let lesbar = abs; try { lesbar = decodeURIComponent(abs); } catch { /* Adresse bleibt, wie sie ist */ }
+    if (!re.test(lesbar + ' ' + (text || ''))) return;
+    const kern = abs.replace(/\/cdn-cgi\/image\/[^/]+/, '').split('?')[0];
+    if (!funde.has(kern)) funde.set(kern, abs);
+  };
+  for (const m of html.matchAll(/<a\s[^>]*href=["']([^"']+\.(?:jpe?g|png|webp|gif))(?:\?[^"']*)?["'][^>]*>([\s\S]*?)<\/a>/gi)) nimm(m[1], m[2].replace(/<[^>]+>/g, ' '));
+  for (const m of html.matchAll(/<img\s[^>]*>/gi)) {
+    const attr = n => (m[0].match(new RegExp('\\s' + n + '=["\']([^"\']+)["\']', 'i')) || [])[1] || '';
+    const satz = (attr('data-srcset') || attr('srcset')).split(/,\s+/).map(x => x.trim().split(/\s+/)).filter(x => x[0]);
+    satz.sort((a, b) => (parseFloat(b[1]) || 0) - (parseFloat(a[1]) || 0));
+    const u = (satz[0] && satz[0][0]) || attr('data-src') || attr('src');
+    if (u && !u.startsWith('data:')) nimm(u, attr('alt') + ' ' + attr('title'));
+  }
+  return [...funde.values()].slice(0, MAX_BILDER);
+}
+async function bildText(url) {
+  if (!(await robotsErlaubt(url))) return { fehler: 'robots.txt verbietet das Lesen' };
+  const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept': 'image/jpeg,image/png,image/*;q=0.8' }, signal: AbortSignal.timeout(45000) });
+  if (!r.ok) return { fehler: 'HTTP ' + r.status };
+  if (!/^image\/(jpe?g|png|webp|gif)/i.test(r.headers.get('content-type') || '')) return { fehler: 'kein Bild' };
+  const daten = Buffer.from(await r.arrayBuffer());
+  if (daten.length > MAX_BILD_BYTES) return { fehler: 'Bild zu gross' };
+  const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'bild-'));
+  try {
+    const roh = path.join(ordner, 'roh'), klar = path.join(ordner, 'klar.png');
+    fs.writeFileSync(roh, daten);
+    execFileSync('convert', [roh + '[0]', '-auto-orient', '-background', 'white', '-flatten', '-colorspace', 'Gray', '-resize', '2400x2400<', '-resize', '3500x3500>', klar], { timeout: 60000, stdio: 'pipe' });
+    const text = execFileSync('tesseract', [klar, 'stdout', '-l', 'deu+eng', '--psm', '3'], { timeout: 120000, stdio: 'pipe', maxBuffer: 5e6 }).toString();
+    return { text: text.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim() };
+  } finally { fs.rmSync(ordner, { recursive: true, force: true }); }
+}
+async function bilderLesen(s, html) {
+  const teile = []; let gelesen = 0; const fehler = [];
+  for (const u of bildAdressen(html, s.url, s.bilder)) {
+    await sleep(PAUSE_MS);
+    try {
+      const b = await bildText(u);
+      if (b.fehler) { fehler.push(b.fehler); continue; }
+      if (b.text.length < 20) continue; // Logo oder Foto ohne Text
+      gelesen++; teile.push('=== TEXT AUS BILD (automatisch gelesen, kann Lesefehler enthalten) [' + u + '] ===\n' + b.text);
+    } catch (e) { fehler.push(String(e.message || e).split('\n')[0].slice(0, 120)); }
+  }
+  return { text: teile.join('\n'), gelesen, fehler };
+}
+
 for (const s of alle) {
   const eintrag = { id: s.id, url: s.url, typ: s.typ, status: 'fehler', bytes: 0, fehler: '', ok_seit: '' };
   try {
     if (!(await robotsErlaubt(s.url))) { eintrag.status = 'robots'; eintrag.fehler = 'robots.txt verbietet das Lesen'; }
     else {
       const html = await holen(s);
-      const { text, links } = htmlZuText(html, s.url);
+      const { text: seitentext, links } = htmlZuText(html, s.url);
+      let text = seitentext;
+      if (s.bilder) {
+        const b = await bilderLesen(s, html);
+        eintrag.bilder_gelesen = b.gelesen;
+        if (b.fehler.length) eintrag.bilder_fehler = b.fehler.slice(0, 5);
+        if (b.text) text = b.text + '\n=== TEXT DER SEITE ===\n' + text;
+      }
       fs.writeFileSync(path.join(OUT, s.id + '.txt'), text.slice(0, MAX_ZEICHEN));
       eintrag.status = 'ok'; eintrag.bytes = Math.min(text.length, MAX_ZEICHEN); eintrag.ok_seit = index.gestartet.slice(0, 10);
       for (const l of links) {
