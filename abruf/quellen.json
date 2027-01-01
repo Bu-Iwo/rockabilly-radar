@@ -1314,6 +1314,18 @@
    "url": "https://www.baseljitterbugs.ch/",
    "js": false,
    "typ": "veranstalter"
+  },
+  {
+   "id": "v-dresden-hepcats-de",
+   "url": "https://dresden-hepcats.de/",
+   "js": false,
+   "typ": "veranstalter"
+  },
+  {
+   "id": "v-rockin-resort-nl",
+   "url": "https://www.rockin-resort.nl/rockin-resort/",
+   "js": false,
+   "typ": "veranstalter"
   }
  ]
 }
