@@ -704,7 +704,9 @@ a { color: inherit; }
     e._h2 = ' ' + fold2(h);
   });
 
-  var years = unique(events.map(function (e) { return e.startD.getFullYear(); })).sort();
+  /* Läuft ein Termin über Silvester, zählt er ab Neujahr zum aktuellen Jahr. So startet die App nie in einem vergangenen Jahr. */
+  function yearOf(e) { return Math.max(e.startD.getFullYear(), today.getFullYear()); }
+  var years = unique(events.map(yearOf)).sort();
   var STYLE_ORDER = ['Rockabilly', "Rock'n'Roll", 'Swing', 'Jazz', 'Lindy Hop', 'Balboa', 'Charleston', 'Blues', 'Shag', 'Boogie', 'Country', 'Hillbilly'];
   /* Hier kann eine Adresse für „Stimmt nicht?“ eingetragen werden, zum Beispiel 'mailto:name@example.de'. Leer = Teilen-Menü des Handys. */
   var REPORT_TO = '';
@@ -1878,8 +1880,8 @@ a { color: inherit; }
       return;
     }
     if (!!e.world !== (REGION === 'world')) switchRegion(e.world ? 'world' : 'eu', true);
-    state.year = e.startD.getFullYear();
-    state.month = e.startD.getMonth();
+    state.year = yearOf(e);
+    state.month = e.startD.getFullYear() < state.year ? 0 : e.startD.getMonth();
     state.style = e.dance ? Math.max(0, styleOpts.indexOf('Swing')) : 0;
     state.country = 0; state.radius = 0; state.onlyMine = false; state.onlyNew = false;
     state.from = ''; state.to = ''; state.qRaw = ''; state.qTok = [];
