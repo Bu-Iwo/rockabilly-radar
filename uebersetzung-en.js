@@ -418,6 +418,8 @@ window.RR_EN = {
       "Saturday from 20:00 in the saloon. Admission €16. Hot food and drinks. Phone +49 35971 51381. (pin at city centre)",
     "Freitag ab 19:00 Uhr Disco mit DJ Hoss. Samstag ab 11:00 Uhr Rodeo, ab 20:00 Uhr Country-Konzert, die Band wird noch bekannt gegeben. Telefon 035971 51381. (Stadtkoordinate)":
       "Friday from 19:00 disco with DJ Hoss. Saturday from 11:00 rodeo, from 20:00 country concert, band to be announced. Phone +49 35971 51381. (pin at city centre)",
+    "Achtung: Der Ferienpark ist nach einem Großbrand am 9. Dezember 2026 bis auf Weiteres geschlossen. Die Band Smokestack Lightnin' meldet das Festival als abgesagt, der Veranstalter hat sich auf seiner Seite noch nicht geäußert (Stand 01.01.2027). Bitte vor Buchung und Anreise nachfragen.":
+      "Warning: after a major fire on 9 December 2026 the holiday park is closed until further notice. The band Smokestack Lightnin' lists the festival as cancelled; the organiser has not commented on its website yet (as of 1 January 2027). Please check before booking or travelling.",
     "Einlass 18:00 Uhr, Musik von 19:00 bis 23:00 Uhr. Eintritt 15 €. Reservierung: 0341 9117158. (Stadtkoordinate)":
       "Doors 18:00, music from 19:00 to 23:00. Admission €15. Reservations: +49 341 9117158. (pin at city centre)",
     "Oldies, Country, Rock und Pop. Einlass 18:30 Uhr, Beginn 20:00 Uhr. Eintritt 29 €. Reservierung: 0341 9117158. (Stadtkoordinate)":

@@ -145,7 +145,7 @@ window.RR_PRUEFUNG = {
     "js-neujahrs-teadance-20270131": { datum: "2026-12-27", art: "veranstalter" },
     "summer-jamboree-2027": { datum: "2026-12-27", art: "veranstalter" },
     "boogie-attack-2027": { datum: "2026-12-27", art: "veranstalter" },
-    "rockabilly-rave-2027": { datum: "2026-12-27", art: "veranstalter" },
+    "rockabilly-rave-2027": { datum: "2027-01-01", art: "kalender" },
     "race-61-2027": { datum: "2026-12-27", art: "veranstalter" },
     "rockin-race-2027": { datum: "2026-12-27", art: "veranstalter" },
     "sc-20270129-mainz-swing-meets-hip-hop": { datum: "2026-12-27", art: "veranstalter" },
