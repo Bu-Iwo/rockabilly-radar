@@ -159,6 +159,15 @@ a { color: inherit; }
   min-height: 44px; padding: 0 10px; border-radius: 10px; cursor: pointer;
   background: #1c110a; border: 2px solid var(--amber-dim); color: var(--text);
 }
+.home select { max-width: 100%; min-width: 0; }
+.home form { flex-basis: 100%; min-width: 0; display: flex; justify-content: center; gap: 8px; margin: 0; }
+.home input[type="text"] {
+  flex: 1 1 140px; max-width: 320px; min-width: 0; min-height: 44px; padding: 0 10px; border-radius: 10px;
+  background: #1c110a; border: 2px solid var(--amber-dim); color: var(--text); font: 600 17px var(--f-body); color-scheme: dark;
+}
+.home input[type="text"]::placeholder { color: var(--text); opacity: .6; }
+.home-pick { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.home-pick .pill { padding: 8px 14px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .geo-msg { flex-basis: 100%; margin: 0; text-align: center; font-size: 14px; }
 
 /* Hauptbereich */
@@ -426,6 +435,12 @@ a { color: inherit; }
         <label for="homeSel" data-en="My location">Mein Ort</label>
         <select id="homeSel"></select>
         <button type="button" class="pill" id="geoBtn" data-en="Use my location">Standort nutzen</button>
+        <button type="button" class="pill" id="sortBtn" aria-pressed="false" data-en="Nearest first">Nächste zuerst</button>
+        <form id="placeForm" role="search" aria-label="Ort oder PLZ suchen" data-en-aria-label="Search for a place or postcode" autocomplete="off">
+          <input type="text" id="placeIn" aria-label="PLZ oder Ort" data-en-aria-label="Postcode or place" placeholder="PLZ oder Ort" data-en-placeholder="Postcode or place" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+          <button type="submit" class="pill" data-en="Search">Suchen</button>
+        </form>
+        <div class="home-pick" id="homePick" role="group" aria-label="Gefundene Orte" data-en-aria-label="Places found" hidden></div>
         <p class="geo-msg" id="geoMsg" role="status" hidden></p>
       </div>
     </section>
@@ -481,7 +496,7 @@ a { color: inherit; }
     </div>
   </div>
 
-  <p class="foot" data-en="Research as of 1 Nov 2026 · Sources: organiser websites, jukeboxstompers.de, we-love-country.de, boogietanzen.de, rock-and-roll-termine.de, brokensilence.de, swingcalendar.com · Distance as the crow flies · Please check dates with the organiser">Stand der Recherche: 01.11.2026 · Quellen: Veranstalter-Seiten, jukeboxstompers.de, we-love-country.de, boogietanzen.de, rock-and-roll-termine.de, brokensilence.de, swingcalendar.com · Entfernung als Luftlinie · Termine bitte beim Veranstalter prüfen</p>
+  <p class="foot" data-en="Research as of 1 Nov 2026 · Sources: organiser websites, jukeboxstompers.de, we-love-country.de, boogietanzen.de, rock-and-roll-termine.de, brokensilence.de, swingcalendar.com · Distance as the crow flies · Place search: GeoNames (CC BY 4.0) and OpenStreetMap contributors · Please check dates with the organiser">Stand der Recherche: 01.11.2026 · Quellen: Veranstalter-Seiten, jukeboxstompers.de, we-love-country.de, boogietanzen.de, rock-and-roll-termine.de, brokensilence.de, swingcalendar.com · Entfernung als Luftlinie · Ortssuche: GeoNames (CC BY 4.0) und OpenStreetMap-Mitwirkende · Termine bitte beim Veranstalter prüfen</p>
 </div>
 
 <script src="europe.js"></script>
@@ -725,8 +740,21 @@ a { color: inherit; }
     qTok: [],
     home: (savedHome >= 0 && savedHome < HOMES.length) ? savedHome : 3,
     custom: null,
+    sortDist: false,
     active: null
   };
+  function storeDel(k) { try { window.localStorage.removeItem(k); } catch (e) { /* ohne Speicher weiter */ } }
+  function locOk(o) {
+    return !!o && typeof o.lat === 'number' && typeof o.lng === 'number' && isFinite(o.lat) && isFinite(o.lng) &&
+      o.lat >= 20 && o.lat <= 75 && o.lng >= -30 && o.lng <= 60;
+  }
+  (function () { /* gespeicherten Standort und die Sortierung wiederherstellen (rr_loc, rr_sort) */
+    try {
+      var o = JSON.parse(storeGet('rr_loc') || 'null');
+      if (locOk(o)) state.custom = { name: (typeof o.name === 'string' && o.name) ? o.name.slice(0, 80) : 'Mein Standort', lat: o.lat, lng: o.lng };
+    } catch (err) { /* kaputter Eintrag: ignorieren */ }
+    state.sortDist = storeGet('rr_sort') === 'dist';
+  })();
   var mine = {};
   (function () {
     try { JSON.parse(storeGet('rr_mine') || '[]').forEach(function (id) { mine[id] = 1; }); } catch (err) { /* ohne Merkliste weiter */ }
@@ -1307,28 +1335,247 @@ a { color: inherit; }
     });
   }
 
+  /* ---------- Mein Ort: Liste, Standort, PLZ- und Ortssuche ---------- */
+  var PLZ = { state: 0, waiting: [], rows: null }; /* state: 0 nicht geladen, 1 lädt, 2 da, 3 nicht verfügbar */
+  var searchSeq = 0, searchCtrl = null;
+  var PLZ_LAENDER = ['DE', 'AT', 'CH'];
+
+  function saveLoc(c) {
+    state.custom = c;
+    state.sortDist = true;
+    if (locOk(c)) storeSet('rr_loc', JSON.stringify({ name: c.name, lat: c.lat, lng: c.lng })); else storeDel('rr_loc');
+    storeSet('rr_sort', 'dist');
+  }
+  function showPicks(list) {
+    var box = $('homePick');
+    box.textContent = '';
+    list.forEach(function (c) {
+      box.appendChild(el('button', { type: 'button', class: 'pill', text: c.btn || c.name, onclick: function () { choose(c); } }));
+    });
+    box.hidden = !list.length;
+  }
+  function choose(c) {
+    searchSeq++;
+    if (searchCtrl) { try { searchCtrl.abort(); } catch (e) { /* egal */ } searchCtrl = null; }
+    saveLoc({ name: c.name, lat: c.lat, lng: c.lng });
+    msg('');
+    $('placeIn').value = '';
+    showPicks([]);
+    refresh();
+    $('homeSel').focus();
+  }
+  function present(list) {
+    if (list.length === 1) { choose(list[0]); return; }
+    showPicks(list);
+    msg(tt('Mehrere Treffer. Bitte wähle:', 'Several matches. Please choose:'));
+  }
+
+  /* plz.js wird erst beim ersten Bedarf geladen; fehlt sie, greift die Online-Suche */
+  function plzLoad(cb) {
+    if (PLZ.state === 2) { cb(true); return; }
+    if (PLZ.state === 3) { cb(false); return; }
+    PLZ.waiting.push(cb);
+    if (PLZ.state === 1) return;
+    PLZ.state = 1;
+    function done(ok) {
+      if (PLZ.state !== 1) return;
+      PLZ.state = ok ? 2 : 3;
+      var w = PLZ.waiting; PLZ.waiting = [];
+      w.forEach(function (f) { f(ok); });
+    }
+    var s = document.createElement('script');
+    s.async = true;
+    s.onload = function () {
+      var ok = !!(window.RR_PLZ && typeof window.RR_PLZ === 'object');
+      if (ok && PLZ.state === 3) PLZ.state = 2;
+      done(ok);
+    };
+    s.onerror = function () { done(false); if (s.parentNode) s.parentNode.removeChild(s); };
+    s.src = 'plz.js';
+    document.head.appendChild(s);
+    setTimeout(function () { done(false); }, 10000);
+  }
+  function plzRows() { /* Namensliste einmal aufbauen */
+    if (PLZ.rows) return PLZ.rows;
+    var rows = [];
+    PLZ_LAENDER.forEach(function (cc) {
+      var t = window.RR_PLZ && window.RR_PLZ[cc];
+      if (typeof t !== 'string') return;
+      t.split('\n').forEach(function (line) {
+        var f = line.replace(/\r$/, '').split(';');
+        if (f.length < 4) return;
+        var la = parseFloat(f[2]), lo = parseFloat(f[3]);
+        if (!isFinite(la) || !isFinite(lo)) return;
+        var n = fold(f[1]);
+        rows.push({ cc: cc, plz: f[0], name: f[1], lat: la, lng: lo, f1: n, f2: fold2(n) });
+      });
+    });
+    PLZ.rows = rows;
+    return rows;
+  }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function centroid(rs) {
+    var la = 0, lo = 0;
+    rs.forEach(function (r) { la += r.lat; lo += r.lng; });
+    return { lat: r2(la / rs.length), lng: r2(lo / rs.length) };
+  }
+  function hitFor(rs, withPlz) { /* aus Zeilen einen Treffer machen */
+    var c = centroid(rs), r = rs[0];
+    var label = (withPlz ? r.plz + ' ' : '') + r.name + (r.cc === 'DE' ? '' : ' (' + r.cc + ')');
+    return { name: label, btn: (withPlz ? r.name + ' · ' + r.plz : r.name) + ' · ' + r.cc, lat: c.lat, lng: c.lng, cc: r.cc };
+  }
+  function searchPlz(digits, countries) {
+    var hits = [];
+    countries.forEach(function (cc) {
+      var t = window.RR_PLZ && window.RR_PLZ[cc];
+      if (typeof t !== 'string') return;
+      t = '\n' + t;
+      var key = '\n' + digits + ';', pos = t.indexOf(key), rs = [];
+      while (pos >= 0) {
+        var end = t.indexOf('\n', pos + 1);
+        var f = t.slice(pos + 1, end < 0 ? t.length : end).replace(/\r$/, '').split(';');
+        var la = parseFloat(f[2]), lo = parseFloat(f[3]);
+        if (f.length >= 4 && isFinite(la) && isFinite(lo)) rs.push({ cc: cc, plz: f[0], name: f[1], lat: la, lng: lo });
+        pos = end < 0 ? -1 : t.indexOf(key, end - 1);
+      }
+      if (rs.length) hits.push(hitFor(rs, true));
+    });
+    return hits;
+  }
+  function searchName(q) {
+    var q1 = fold(q), q2 = fold2(q1);
+    if (!q1) return [];
+    var exact = {}, prefix = {}, exactKeys = [], prefixKeys = [];
+    plzRows().forEach(function (r) {
+      var k = r.cc + '|' + r.f1;
+      if (r.f1 === q1 || r.f2 === q2) {
+        if (!exact[k]) { exact[k] = []; exactKeys.push(k); }
+        exact[k].push(r);
+      } else if (!exactKeys.length && (r.f1.indexOf(q1) === 0 || r.f2.indexOf(q2) === 0)) {
+        if (!prefix[k]) { prefix[k] = []; prefixKeys.push(k); }
+        prefix[k].push(r);
+      }
+    });
+    var groups = exactKeys.length ? exactKeys.map(function (k) { return exact[k]; }) : prefixKeys.map(function (k) { return prefix[k]; });
+    var hits = [];
+    groups.forEach(function (rs) {
+      if (hits.length >= 8) return;
+      var c = centroid(rs), near = rs.every(function (r) { return haversine(c, r) < 15; });
+      if (near) { hits.push(hitFor(rs, false)); return; }
+      var byPlz = {}, order = [];
+      rs.forEach(function (r) { if (!byPlz[r.plz]) { byPlz[r.plz] = []; order.push(r.plz); } byPlz[r.plz].push(r); });
+      order.forEach(function (p) { hits.push(hitFor(byPlz[p], true)); });
+    });
+    return hits.slice(0, 8);
+  }
+  function searchOffline(raw) {
+    var m = /^(?:(D|DE|A|AT|CH)[\s\-]*)?(\d{4,5})$/i.exec(raw);
+    if (!m) return searchName(raw);
+    var cc = m[1] ? m[1].toUpperCase() : '', digits = m[2];
+    if (cc === 'D') cc = 'DE';
+    if (cc === 'A') cc = 'AT';
+    if (cc === 'DE' && digits.length === 4) digits = '0' + digits;
+    if (digits.length === 5) return (!cc || cc === 'DE') ? searchPlz(digits, ['DE']) : [];
+    return searchPlz(digits, cc && cc !== 'DE' ? [cc] : (cc ? [] : ['AT', 'CH']));
+  }
+
+  /* Rückfall: OpenStreetMap Nominatim, nur nach dem Absenden */
+  function nominatimLabel(r) {
+    var parts = String(r.display_name || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    var country = r.address && r.address.country ? r.address.country : '';
+    if (country && parts.length && parts[parts.length - 1] === country) parts.pop();
+    var head = parts.slice(0, 3);
+    if (country) head.push(country);
+    var t = head.join(', ');
+    return t.length > 70 ? t.slice(0, 67).replace(/[,\s]+$/, '') + '…' : t;
+  }
+  function searchOnline(raw, seq) {
+    var offlineMsg = tt('Ohne Internet finde ich nur PLZ und Orte in Deutschland, Österreich und der Schweiz.', 'Without internet I can only find postcodes and places in Germany, Austria and Switzerland.');
+    if (navigator.onLine === false || typeof fetch !== 'function') { msg(offlineMsg); return; }
+    msg(tt('Suche bei OpenStreetMap …', 'Searching OpenStreetMap …'));
+    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    searchCtrl = ctrl;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) { /* egal */ } } }, 8000);
+    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&accept-language=' + (LANG === 'en' ? 'en' : 'de') + '&q=' + encodeURIComponent(raw);
+    fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
+      if (!r.ok) throw new Error('http');
+      return r.json();
+    }).then(function (arr) {
+      clearTimeout(timer);
+      if (seq !== searchSeq) return;
+      searchCtrl = null;
+      var seen = {}, hits = [];
+      (Array.isArray(arr) ? arr : []).forEach(function (r) {
+        var la = parseFloat(r.lat), lo = parseFloat(r.lon);
+        if (!isFinite(la) || !isFinite(lo) || la < -90 || la > 90 || lo < -180 || lo > 180) return;
+        var label = nominatimLabel(r);
+        if (!label || seen[label]) return;
+        seen[label] = 1;
+        hits.push({ name: label, btn: label, lat: r2(la), lng: r2(lo) });
+      });
+      if (!hits.length) { msg(tt('Nichts gefunden. Prüfe die Schreibweise oder gib die PLZ ein.', 'Nothing found. Check the spelling or enter the postcode.')); return; }
+      present(hits);
+    }).catch(function () {
+      clearTimeout(timer);
+      if (seq !== searchSeq) return;
+      searchCtrl = null;
+      msg(navigator.onLine === false ? offlineMsg : tt('Die Online-Suche ist gerade nicht erreichbar. Gib eine PLZ oder einen Ort aus Deutschland, Österreich oder der Schweiz ein.', 'The online search is not reachable right now. Enter a postcode or place in Germany, Austria or Switzerland.'));
+    });
+  }
+  function submitPlace() {
+    var raw = $('placeIn').value.replace(/\s+/g, ' ').trim();
+    if (!raw) { $('placeIn').focus(); return; }
+    var seq = ++searchSeq;
+    if (searchCtrl) { try { searchCtrl.abort(); } catch (e) { /* egal */ } searchCtrl = null; }
+    showPicks([]);
+    msg('');
+    plzLoad(function (ok) {
+      if (seq !== searchSeq) return;
+      var hits = ok ? searchOffline(raw) : [];
+      if (hits.length) { present(hits); return; }
+      searchOnline(raw, seq);
+    });
+  }
+
   function buildHome() {
     var sel = $('homeSel');
     sel.addEventListener('change', function () {
       if (sel.value === 'custom') return;
       state.home = parseInt(sel.value, 10);
       state.custom = null;
+      state.sortDist = true;
       storeSet('rr_home', String(state.home));
+      storeDel('rr_loc');
+      storeSet('rr_sort', 'dist');
+      searchSeq++;
+      showPicks([]);
       msg('');
       refresh();
     });
     $('geoBtn').addEventListener('click', function () {
       msg(tt('Standort wird gesucht …', 'Finding your location …'));
-      var fail = function () { msg(tt('Der Standort ist hier nicht verfügbar. Bitte wähle deinen Ort aus der Liste.', 'Your location is not available here. Please choose your city from the list.')); };
+      showPicks([]);
+      var fail = function () {
+        msg(tt('Der Standort ist hier nicht verfügbar. Gib einfach deine PLZ oder deinen Ort ein.', 'Your location is not available here. Just enter your postcode or place.'));
+        $('placeIn').focus();
+      };
       try {
         if (!navigator.geolocation) { fail(); return; }
         navigator.geolocation.getCurrentPosition(function (p) {
-          state.custom = { name: 'Mein Standort', lat: p.coords.latitude, lng: p.coords.longitude };
+          saveLoc({ name: 'Mein Standort', lat: r2(p.coords.latitude), lng: r2(p.coords.longitude) });
           msg('');
           refresh();
         }, fail, { timeout: 8000 });
       } catch (e) { fail(); }
     });
+    $('sortBtn').addEventListener('click', function () {
+      state.sortDist = !state.sortDist;
+      storeSet('rr_sort', state.sortDist ? 'dist' : 'date');
+      state.active = null;
+      refresh();
+    });
+    $('placeForm').addEventListener('submit', function (ev) { ev.preventDefault(); submitPlace(); });
+    $('placeIn').addEventListener('focus', function () { plzLoad(function () { /* nur vorladen */ }); });
   }
   function msg(t) { var m = $('geoMsg'); m.textContent = t; m.hidden = !t; }
   function updateHome() {
@@ -1336,9 +1583,10 @@ a { color: inherit; }
     sel.textContent = '';
     HOMES.forEach(function (h, i) { sel.appendChild(el('option', { value: String(i), text: cityDisp(h.name) })); });
     if (state.custom) {
-      sel.appendChild(el('option', { value: 'custom', text: tt('Mein Standort', 'My location') }));
+      sel.appendChild(el('option', { value: 'custom', text: state.custom.name === 'Mein Standort' ? tt('Mein Standort', 'My location') : state.custom.name }));
       sel.value = 'custom';
     } else { sel.value = String(state.home); }
+    $('sortBtn').setAttribute('aria-pressed', state.sortDist ? 'true' : 'false');
   }
 
   function updateDial(listAll) {
@@ -1756,6 +2004,12 @@ a { color: inherit; }
   function refresh() {
     state.limit = PAGE;
     var list = events.filter(function (e) { return matches(e, true); });
+    if (state.sortDist) { /* Nächste zuerst: nach ganzen km, dann nach Datum */
+      var hp = home();
+      list = list.map(function (e, i) { return { e: e, k: Math.round(haversine(hp, e)), i: i }; })
+        .sort(function (a, b) { return a.k - b.k || a.e.startD - b.e.startD || a.i - b.i; })
+        .map(function (x) { return x.e; });
+    }
     lastList = list;
     updateHome();
     updateDial(list);

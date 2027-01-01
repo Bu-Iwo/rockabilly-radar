@@ -1,0 +1,47 @@
+# ROCKABILLY RADAR - PLZ-Tabelle
+# Laedt die Postleitzahlen von GeoNames (Deutschland, Oesterreich, Schweiz), erzeugt plz.js
+# und legt sie in einem neuen Zweig "plz-daten-<Nummer>" ab. Den Pull Request legt danach die Leitstelle (Claude) an.
+# Auf main wird NICHT geschrieben, es gibt keinen Force-Push.
+# Startet von selbst, wenn sich plz/ aendert, und kann von Hand gestartet werden (Actions > PLZ-Daten > Run workflow).
+name: PLZ-Daten
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'plz/**'
+      - '.github/workflows/plz.yml'
+permissions:
+  contents: write
+concurrency:
+  group: plz
+  cancel-in-progress: false
+jobs:
+  plz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Postleitzahlen von GeoNames laden
+        run: |
+          mkdir -p geodaten
+          for c in DE AT CH; do
+            curl -fsSL --retry 3 --max-time 120 -o "geodaten/$c.zip" "https://download.geonames.org/export/zip/$c.zip"
+            unzip -o -q "geodaten/$c.zip" "$c.txt" -d geodaten
+          done
+      - name: plz.js erzeugen (bricht ab, wenn die Daten unplausibel sind)
+        run: node plz/erzeuge-plz.mjs geodaten plz.js
+      - name: Neuen Zweig anlegen (ohne Force-Push)
+        run: |
+          if git diff --quiet HEAD -- plz.js && [ -z "$(git ls-files --others --exclude-standard -- plz.js)" ]; then
+            echo "plz.js ist unveraendert, nichts zu tun."
+            exit 0
+          fi
+          git config user.name "rockabilly-radar-plz"
+          git config user.email "plz@users.noreply.github.com"
+          git checkout -b "plz-daten-${GITHUB_RUN_ID}"
+          git add plz.js
+          git commit -q -m "PLZ-Tabelle aus GeoNames ($(date -u +%Y-%m-%d))"
+          git push origin "plz-daten-${GITHUB_RUN_ID}"
