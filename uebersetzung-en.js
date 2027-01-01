@@ -468,8 +468,8 @@ window.RR_EN = {
       "Starts at 20:00. The band names the Carlowitz Congresscenter, the ticket site the large hall of the Stadthalle. (pin at city centre)",
     "Zwei Abende: 30.05.2027 um 18:00 Uhr und 31.05.2027 um 19:30 Uhr. Karten ab 46 €.":
       "Two evenings: 30 May 2027 at 18:00 and 31 May 2027 at 19:30. Tickets from €46.",
-    "Laut Watzke ab 18:00 Uhr, laut Band Beginn um 19:30 Uhr. Eintritt 39,50 €, online zuzüglich Gebühr. (Stadtkoordinate)":
-      "From 18:00 according to Watzke, starts at 19:30 according to the band. Admission €39.50, plus a fee online. (pin at city centre)",
+    "Beginn 19:30 Uhr laut Band, laut Watzke ab 18:00 Uhr. Eintritt 39,50 €, online zuzüglich Gebühr. (Stadtkoordinate)":
+      "Starts at 19:30 according to the band, from 18:00 according to Watzke. Admission €39.50, plus a fee online. (pin at city centre)",
     "Oldies und Rock, von 10:00 bis etwa 18:00 Uhr, mit Bierwagen und Grill. Reservierung: 0341 9117158. (Stadtkoordinate)":
       "Oldies and rock, from 10:00 to about 18:00, with beer wagon and barbecue. Reservations: +49 341 9117158. (pin at city centre)",
     "Classic Rock, kein reiner Rock'n'Roll-Abend. Beginn 19:00 Uhr. Eintritt 25,90 €, online zuzüglich Gebühr. (Stadtkoordinate)":
