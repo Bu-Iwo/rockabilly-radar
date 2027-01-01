@@ -247,7 +247,6 @@ window.RR_PRUEFUNG = {
     "x-pb-20270703-leipzig-maik-friends-hopfenmichel": { datum: "2027-01-01", art: "veranstalter" },
     "x-pb-20270903-pegau-stadtfest-maik-friends": { datum: "2027-01-01", art: "veranstalter" },
     "x-pb-20270911-leipzig-maik-friends-gosenschenke": { datum: "2027-01-01", art: "veranstalter" },
-    "x-pb-20270925-borsdorf-herbstfest-maik-friends": { datum: "2027-01-01", art: "veranstalter" },
     "x-pb-20271126-neustadt-dosse-maik-friends": { datum: "2027-01-01", art: "veranstalter" },
     "x-pb-20271231-leipzig-silvester-seilbahn": { datum: "2027-01-01", art: "veranstalter" },
     "x-wz-20270417-dresden-classic-rock-nacht": { datum: "2027-01-01", art: "veranstalter" },
