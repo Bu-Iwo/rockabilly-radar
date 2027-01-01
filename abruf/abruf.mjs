@@ -153,7 +153,10 @@ async function holen(s) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const typ = r.headers.get('content-type') || '';
       if (!/text|html|xml|json/i.test(typ) && typ) throw Object.assign(new Error('kein Text: ' + typ), { endgueltig: true });
-      return await r.text();
+      // Aeltere Seiten nutzen nicht UTF-8: Zeichensatz aus Kopfzeile oder Seite lesen, sonst sind Umlaute kaputt
+      const roh = Buffer.from(await r.arrayBuffer());
+      const satz = (typ.match(/charset=["']?([\w-]+)/i) || roh.subarray(0, 3000).toString('latin1').match(/<meta[^>]+charset=["']?([\w-]+)/i) || [])[1] || 'utf-8';
+      try { return new TextDecoder(satz).decode(roh); } catch { return roh.toString('utf8'); }
     } catch (e) {
       letzterFehler = String(e.message || e);
       if (e.endgueltig) break;

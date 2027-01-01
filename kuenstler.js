@@ -1188,7 +1188,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Adresse stammt aus dem Termin-Link, noch nicht geprüft."
+   "hinweis": "Adresse stammt aus dem Termin-Link, noch nicht geprüft.",
+   "terminseite": "https://loose-moose-band.online/html/termine.html"
   },
   {
    "name": "Matt Lang",
@@ -5471,7 +5472,7 @@ window.RR_KUENSTLER = {
     "Mike and Friends"
    ],
    "homepage": "http://www.maikundfriends.de/maikandfriends.htm",
-   "lesbar": "nein",
+   "lesbar": "ja",
    "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 0,
@@ -5481,8 +5482,9 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Oldies und Rock, Raum Leipzig. Die Seite zeigt keine Termine als Text.",
-   "von": "nutzer"
+   "hinweis": "Oldies und Rock, Raum Leipzig. Termine stehen unter News.",
+   "von": "nutzer",
+   "terminseite": "http://www.maikundfriends.de/txt_news.htm"
   },
   {
    "name": "Die Wirtschaftswunder-Band",
