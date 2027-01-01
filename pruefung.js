@@ -79,6 +79,7 @@ window.RR_PRUEFUNG = {
     "lennerockets.de": "2026-11-23"
   },
   termine: {
+    "rocknroll-festival-ganderkesee-2027": { datum: "2027-01-01", art: "veranstalter" },
     "x-lc-20270129-chemnitz-pilsner-jazz-band": { datum: "2027-01-01", art: "veranstalter" },
     "js-boogie-bash-2027": { datum: "2027-01-01", art: "veranstalter" },
     "x-rs-20270130-muenchen-the-clouds-munich": { datum: "2026-12-27", art: "veranstalter" },
