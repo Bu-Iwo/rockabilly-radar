@@ -19,7 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: ein Röhrenradio. Oben Typenschild, Skala und Drehknöpfe, darunter Karte (Lautsprecher) und Eintrittskarten. */
+/* Layout: ein Röhrenradio. Oben das Typenschild und die drei Gruppen EVENT, TERMIN, ORT, darunter Karte (Lautsprecher) und Eintrittskarten.
+   Unter 920 px sind die Gruppen Reiter zum Auf- und Zuklappen, ab 920 px stehen sie offen nebeneinander. Es sind immer dieselben Elemente. */
 :root {
   --wood: #5a3320;
   --wood-dark: #43261a;
@@ -72,50 +73,65 @@ a { color: inherit; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
-.top { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+
+/* Kopf und die drei Gruppen: Computer */
+.top {
+  display: grid; gap: 14px; align-items: stretch;
+  grid-template-columns: 200px 280px minmax(0, 1fr) 280px;
+}
+.menu, .boxes { display: contents; }
+.sw { display: flex; gap: 8px; grid-row: 1; }
+.sw h2 { display: none; }
+.sw-lang { grid-column: 1 / 3; }
+.sw-reg { grid-column: 3 / 5; justify-self: end; }
+.menubtn, .tabs, .griff { display: none; }
 
 /* Typenschild */
 .plate {
-  flex: 1 1 280px; min-width: 0;
-  display: flex; flex-direction: column; justify-content: center; text-align: center;
+  grid-row: 2; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center; gap: 12px; text-align: center;
   background: linear-gradient(var(--cream), var(--cream-2));
   border: 4px solid var(--chrome);
   box-shadow: 0 0 0 2px var(--chrome-dark), 0 6px 12px rgba(0, 0, 0, 0.5);
-  border-radius: 20px;
-  padding: 10px 16px 12px;
+  border-radius: 18px;
+  padding: 10px 6px 12px;
   color: var(--ink);
 }
-.plate h1 { margin: 0; font: 400 clamp(40px, 9vw, 54px)/1.1 var(--f-display); color: var(--accent); }
-.plate p { margin: 2px 0 0; font: 400 16px var(--f-label); letter-spacing: 3px; color: var(--muted); }
+.plate h1 { margin: 0; font: 400 44px/1.15 var(--f-display); color: var(--accent); }
+.plate p { margin: 0; font: 400 17px/1.35 var(--f-label); letter-spacing: 2px; color: var(--muted); }
 
-/* Skala */
-.dial {
-  flex: 2 1 380px; min-width: 0;
-  background: radial-gradient(ellipse at 50% 50%, #4a2c12 0%, #2a1a10 75%);
+/* Die drei Kästen EVENT, TERMIN, ORT */
+.box {
+  grid-row: 2; position: relative; min-width: 0;
+  display: flex; flex-direction: column; gap: 10px;
+  background: radial-gradient(ellipse at 50% 42%, #4a2c12 0%, #24150c 78%);
   border: 4px solid var(--chrome);
-  box-shadow: 0 0 0 2px var(--chrome-dark), inset 0 0 18px rgba(0, 0, 0, 0.8);
-  border-radius: 12px;
-  padding: 10px 12px 10px;
-  display: flex; flex-direction: column; gap: 4px; justify-content: center;
+  box-shadow: 0 0 0 2px var(--chrome-dark), inset 0 0 18px rgba(0, 0, 0, 0.8), 0 6px 12px rgba(0, 0, 0, 0.5);
+  border-radius: 14px;
+  padding: 10px 12px 8px;
 }
-.dial-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.year { display: flex; align-items: center; gap: 4px; font: 400 24px var(--f-label); letter-spacing: 2px; color: var(--amber); }
+.box-h { margin: 0; font: 400 24px/26px var(--f-label); letter-spacing: 3px; text-transform: uppercase; color: var(--amber); }
+.duo { display: flex; flex-wrap: wrap; gap: 8px; }
+.duo .pill { flex: 1 1 auto; padding: 0 8px; }
+.year { display: flex; align-items: center; gap: 4px; font: 400 27px var(--f-label); letter-spacing: 2px; color: var(--amber); }
 .year button, .pill {
   min-height: 44px; padding: 0 16px; cursor: pointer;
-  background: rgba(0, 0, 0, 0.35); border: 2px solid var(--amber-dim); border-radius: 22px;
-  font: 600 16px var(--f-body); color: var(--text);
+  background: #1c110a; border: 2px solid var(--amber-dim); border-radius: 22px;
+  font: 600 17px/1.15 var(--f-body); color: var(--text);
 }
 .year button { min-width: 44px; padding: 0; font-size: 22px; }
 .pill[aria-pressed="true"] { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.dial-bar .pill { flex: 0 1 auto; padding: 0 12px; }
+.dial-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .scale { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--amber-dim) transparent; }
-.scale-in { position: relative; min-width: 576px; padding-top: 4px; }
+.scale-in { position: relative; padding-top: 2px; }
 .months { display: flex; }
 .m {
-  flex: 1 0 0; min-height: 44px; padding: 0; position: relative; cursor: pointer;
-  background: none; border: 0; color: var(--amber-dim);
-  font: 400 20px var(--f-label); letter-spacing: 1px;
+  flex: 1 0 0; min-width: 0; min-height: 44px; padding: 0; position: relative; cursor: pointer;
+  background: none; border: 0; color: #f2d18a;
+  font: 400 17px var(--f-label);
 }
 .m.has::after {
   content: ""; position: absolute; left: 50%; bottom: 3px; width: 6px; height: 6px; margin-left: -3px;
@@ -132,57 +148,217 @@ a { color: inherit; }
   position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; border-radius: 2px;
   background: var(--accent); box-shadow: 0 0 8px var(--accent); transition: left .25s; pointer-events: none;
 }
-.readout { margin: 0; text-align: center; font: 400 16px var(--f-label); letter-spacing: 2px; color: var(--amber); }
+.quick { display: flex; gap: 6px; }
+.quick .pill { flex: 1 1 auto; padding: 0 4px; }
+.lg { display: none; } /* lange Beschriftung, nur wo Platz ist */
+.range { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.rf { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rf label { font: 400 16px/18px var(--f-label); letter-spacing: 2px; color: var(--amber); }
+.box input {
+  width: 100%; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 10px;
+  background: #1c110a; border: 2px solid var(--amber-dim); color: var(--text); font: 600 17px var(--f-body); color-scheme: only dark;
+}
+.box input[type="search"] { border-radius: 22px; padding: 0 12px; text-overflow: ellipsis; }
+.box input[type="search"]::placeholder { font-size: 16px; }
+.box input::placeholder { color: #cdbd97; opacity: 1; }
+
+/* Mein Ort */
+.home-now { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.home-lab { flex: none; font: 400 16px var(--f-label); letter-spacing: 2px; color: var(--amber); }
+.home-name { flex: 1 1 auto; min-width: 0; font: 600 17px/1.2 var(--f-body); color: var(--text); overflow-wrap: anywhere; outline: none; }
+.home-name.set { color: #ffe9a8; text-shadow: 0 0 8px rgba(242, 184, 75, 0.5); }
+.home-del { flex: none; min-width: 44px; padding: 0; }
+.box form { display: flex; gap: 8px; margin: 0; min-width: 0; }
+.box form .pill { flex: none; }
+.home-pick { display: flex; flex-wrap: wrap; gap: 8px; outline: none; }
+.home-pick .pill { padding: 8px 14px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.home-pick .pill.leise { background: none; border-style: dashed; font-weight: 400; }
+.geo-msg { margin: 0; text-align: center; font-size: 16px; line-height: 1.2; overflow-wrap: anywhere; }
 
 /* Drehknöpfe */
-.knobs {
-  flex: 1 1 300px; min-width: 0;
-  background: linear-gradient(#3a2414, #24150c);
-  border: 2px solid #1a0f08; border-radius: 14px;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
-  padding: 12px 8px 10px;
-  display: flex; flex-direction: column; gap: 10px;
-}
-.knob-row { display: flex; flex-wrap: wrap; justify-content: space-around; row-gap: 10px; }
-.knob-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.knob-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: auto; }
+.knob-wrap { display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .knob {
-  position: relative; width: 58px; height: 58px; padding: 0; cursor: pointer; border-radius: 50%;
+  flex: none; position: relative; width: 68px; height: 68px; padding: 0; cursor: pointer; border-radius: 50%;
   border: 3px solid var(--chrome-dark);
   background: conic-gradient(#f4f1ea, #b9b4a6, #f4f1ea, #8f8a7c, #f4f1ea);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
 }
 .knob-dial { position: absolute; inset: 0; border-radius: 50%; transition: transform .25s; transform: rotate(var(--a, 0deg)); }
-.knob-dial::before { content: ""; position: absolute; left: 50%; top: 5px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--accent); }
-.knob-label { font: 400 14px var(--f-label); letter-spacing: 2px; color: var(--amber); }
-.knob-val { font: 600 16px var(--f-body); text-align: center; max-width: 80px; overflow-wrap: anywhere; }
-.home { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; border-top: 1px solid rgba(243, 230, 200, 0.18); padding-top: 10px; }
-.home-now { flex-basis: 100%; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; }
-.home-lab { flex: none; font: 400 14px var(--f-label); letter-spacing: 2px; color: var(--amber); }
-.home-name { min-width: 0; font: 600 17px/1.3 var(--f-body); color: var(--text); overflow-wrap: anywhere; outline: none; }
-.home-name.set { color: #ffe9a8; text-shadow: 0 0 8px rgba(242, 184, 75, 0.5); }
-.home-del { flex: none; min-width: 44px; padding: 0; }
-.home form { flex-basis: 100%; min-width: 0; display: flex; justify-content: center; gap: 8px; margin: 0; }
-.home input[type="text"] {
-  flex: 1 1 140px; max-width: 320px; min-width: 0; min-height: 44px; padding: 0 10px; border-radius: 10px;
-  background: #1c110a; border: 2px solid var(--amber-dim); color: var(--text); font: 600 17px var(--f-body); color-scheme: dark;
+.knob-dial::before { content: ""; position: absolute; left: 50%; top: 5px; width: 4px; height: 24px; margin-left: -2px; border-radius: 2px; background: var(--accent); }
+.knob-label { margin-top: 6px; font: 400 17px/18px var(--f-label); letter-spacing: 2px; color: var(--amber); }
+.knob-val {
+  min-height: 44px; max-width: 100%; padding: 0 4px 6px; background: none; border: 0; cursor: pointer;
+  font: 600 18px/1.1 var(--f-body); color: var(--text); text-align: center; overflow-wrap: anywhere;
 }
-.home input[type="text"]::placeholder { color: var(--text); opacity: .6; }
-.home-pick { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; outline: none; }
-.home-pick .pill { padding: 8px 14px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
-.home-pick .pill.leise { background: none; border-style: dashed; font-weight: 400; }
-.geo-msg { flex-basis: 100%; min-width: 0; margin: 0; text-align: center; font-size: 15px; overflow-wrap: anywhere; }
+.knob-val span { border-bottom: 1px dotted var(--amber-dim); }
+.knob-val span::after { content: "\00a0▾"; color: var(--amber); }
+
+/* „Eingestellt“-Leiste */
+.setbar {
+  display: flex; align-items: center; gap: 8px 14px; padding: 6px 14px;
+  background: linear-gradient(#3a2414, #24150c); border: 2px solid #1a0f08; border-radius: 14px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.readout { flex: 1; min-width: 0; margin: 0; font: 600 18px/1.25 var(--f-body); overflow-wrap: anywhere; }
+.readout b { font: 400 22px/1 var(--f-label); letter-spacing: 2px; color: var(--amber); }
+.count { margin: 0; font: 400 28px/1 var(--f-label); letter-spacing: 2px; color: var(--amber); outline: none; }
+.setbar .pill { flex: none; }
+.mapbtn, .btn.mehr, .kurz { display: none; }
+
+@media (min-width: 920px) {
+  #boxTermin { justify-content: space-between; }
+  #boxOrt .duo { flex-wrap: nowrap; gap: 6px; }
+  #boxOrt .duo .pill { font-size: 16px; padding: 0 2px; }
+  .home-lab { letter-spacing: 1px; }
+  .home-name { font-size: 16px; }
+  .count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* die Anzahl steht hier in der Leiste */
+}
+@media (min-width: 1100px) {
+  .quick .pill { font-size: 16px; padding: 0 2px; }
+  .quick .kz { display: none; }
+  .quick .lg { display: inline; }
+}
+/* Schmaler Computer oder Tablet quer: Typenschild nach oben zwischen die Schalter */
+@media (min-width: 920px) and (max-width: 1239.98px) {
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+  .sw { align-items: center; }
+  .sw-lang { grid-column: 1; }
+  .sw-reg { grid-column: 3; }
+  .plate { grid-area: 1 / 2; gap: 0; padding: 2px 8px 6px; }
+  .plate h1 { font-size: 36px; }
+}
+@media (min-width: 920px) and (max-width: 1099.98px) {
+  .top { gap: 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr); }
+  .m { font-size: 15px; }
+  .dial-bar .pill { flex: 1 1 100%; }
+}
+
+/* Handy: schmaler Kopf mit Menü, drei Reiter zum Auf- und Zuklappen */
+@media (max-width: 919.98px) {
+  .app { padding-block: 12px 24px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); gap: 10px; }
+  .top { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .plate { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; height: 58px; margin-bottom: 12px; padding: 0 6px 0 14px; border-width: 3px; border-radius: 14px; }
+  .plate h1 { min-width: 0; font-size: clamp(27px, 8.6vw, 34px); line-height: 48px; padding-right: 10px; white-space: nowrap; overflow: hidden; }
+  .plate p { display: none; }
+  .menubtn {
+    flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
+    background: transparent; color: var(--ink); border: 2px solid var(--ink); border-radius: 50%;
+  }
+  .plate :focus-visible, .menu :focus-visible { outline-color: var(--accent); }
+  .menu {
+    position: absolute; right: 0; top: 64px; z-index: 70; width: min(270px, 100%); padding: 14px 16px 18px;
+    background: linear-gradient(var(--cream), var(--cream-2)); color: var(--ink);
+    border: 3px solid var(--chrome); border-radius: 14px; box-shadow: 0 0 0 2px var(--chrome-dark), 0 12px 28px rgba(0, 0, 0, 0.7);
+  }
+  .menu { display: flex; flex-direction: column; gap: 16px; }
+  .menu:not(.offen) { display: none; }
+  .sw { flex-wrap: wrap; }
+  .sw h2 { display: block; flex: 1 0 100%; margin: 0; font: 400 20px/1 var(--f-label); letter-spacing: 2px; color: var(--muted); }
+  .sw .pill { flex: 1 1 0; padding: 0 6px; background: transparent; color: var(--ink); border-color: var(--ink); }
+  .sw .pill[aria-pressed="true"] { background: var(--accent); color: #fff8e6; }
+
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tab {
+    position: relative; min-width: 0; height: 60px; padding: 0 2px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    background: linear-gradient(#3a2414, #24150c); color: var(--text);
+    border: 3px solid var(--chrome); border-radius: 12px; box-shadow: 0 0 0 1px var(--chrome-dark), 0 4px 8px rgba(0, 0, 0, 0.45);
+  }
+  .tn { font: 400 22px/24px var(--f-label); letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+  .tn::after { content: "▾"; margin-left: 3px; font-size: 17px; letter-spacing: 0; color: var(--amber); }
+  .tab[aria-expanded="true"] .tn::after { content: "▴"; color: inherit; }
+  .tv { display: flex; max-width: 100%; font: 600 15px/18px var(--f-body); white-space: nowrap; }
+  .tv .ta { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .tv .tb { flex: none; white-space: pre; }
+  .tab.anders::before { content: ""; position: absolute; left: 50%; top: -10px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--ink); background: #ff5a3c; box-shadow: 0 0 7px #ff5a3c; } /* Lämpchen auf dem Rand: hier ist etwas eingestellt */
+  .tab[aria-expanded="true"] { background: var(--amber); color: var(--ink); }
+  .app:not([data-tab="zu"]) .tabs { padding: 0 6px; }
+  .app:not([data-tab="zu"]) .tab { border-bottom: 0; border-radius: 12px 12px 0 0; box-shadow: none; }
+
+  .boxes {
+    padding: 10px 11px 0; border: 3px solid var(--chrome); border-radius: 12px;
+    background: radial-gradient(ellipse at 50% 40%, #4a2c12 0%, #24150c 78%);
+    box-shadow: 0 0 0 1px var(--chrome-dark), inset 0 0 18px rgba(0, 0, 0, 0.8), 0 5px 10px rgba(0, 0, 0, 0.5);
+  }
+  .boxes, .box { display: none; }
+  .boxes.offen { display: block; }
+  .box.offen { display: flex; }
+  .box { gap: 8px; padding: 0; border: 0; background: none; box-shadow: none; }
+  .box-h { display: none; }
+  .home-now { justify-content: center; }
+  .home-name { flex: 0 1 auto; }
+  .scale-in { min-width: 600px; }
+  .m { font-size: 20px; letter-spacing: 1px; }
+  /* Der Rand blendet aus, wo die Skala weitergeht */
+  .scale { --l: #000; --r: #000; -webkit-mask-image: linear-gradient(90deg, var(--l), #000 34px calc(100% - 34px), var(--r)); mask-image: linear-gradient(90deg, var(--l), #000 34px calc(100% - 34px), var(--r)); }
+  .scale.links { --l: transparent; }
+  .scale.rechts { --r: transparent; }
+  .knob-row { margin-top: 2px; }
+  .knob-wrap { display: grid; grid-template-columns: 68px minmax(0, auto); column-gap: 10px; justify-content: center; justify-items: start; align-content: center; }
+  .knob { grid-row: 1 / 3; }
+  .knob-label { margin: 4px 0 0; letter-spacing: 1px; }
+  .knob-val { padding: 0; text-align: left; }
+  .knob-val.wort-xl { font-size: 16px; letter-spacing: -.3px; }
+  .griff { display: flex; align-items: center; justify-content: center; width: 100%; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
+  .griff span {
+    padding: 0 26px; border-radius: 13px; border: 1px solid var(--chrome-dark); font: 600 16px/24px var(--f-body); color: var(--ink);
+    background: linear-gradient(#f4f1ea, #b9b4a6 60%, #d8d4c8); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+  }
+
+  .setbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 0 4px; background: none; border: 0; box-shadow: none; }
+  .mapbtn { display: block; grid-area: 1 / 2; }
+  .readout { grid-area: 2 / 1; font-size: 16px; line-height: 1.2; }
+  .readout:last-child, .setbar.grund .readout { grid-column: 1 / 3; }
+  .readout b { font-size: 17px; letter-spacing: 1px; }
+  .readout .anz { display: none; } /* die Anzahl steht hier groß darüber */
+  .setbar.grund #searchClear { display: none; }
+  #searchClear { grid-area: 2 / 2; align-self: start; }
+  .kurz { display: inline; }
+  .lang { display: none; }
+}
+@media (min-width: 600px) and (max-width: 919.98px) {
+  .scale-in { min-width: 0; }
+  .quick .kz { display: none; }
+  .quick .lg, .extras .lg { display: inline; }
+}
+@media (max-width: 411.98px) {
+  .knob-row { gap: 4px; }
+  .knob-wrap { grid-template-columns: 62px minmax(0, auto); column-gap: 7px; }
+  .knob { width: 62px; height: 62px; }
+  .knob-dial::before { height: 21px; }
+  .knob-val { font-size: 17px; letter-spacing: -.1px; }
+  .knob-val.wort-l { font-size: 16px; letter-spacing: -.3px; }
+  .knob-val.wort-xl { font-size: 14px; letter-spacing: -.3px; }
+}
+@media (max-width: 359.98px) {
+  .knob-wrap { grid-template-columns: 50px minmax(0, auto); column-gap: 5px; }
+  .knob { width: 50px; height: 50px; }
+  .knob-dial::before { height: 17px; top: 4px; }
+  .pill { font-size: 16px; }
+  .box form .pill, .setbar .pill { padding: 0 10px; }
+  .quick { gap: 4px; }
+  .quick .pill { padding: 0 1px; font-size: 15px; }
+  .tn { font-size: 20px; letter-spacing: 0; }
+  .year { gap: 2px; font-size: 23px; letter-spacing: 1px; }
+  .dial-bar .pill { padding: 0 6px; }
+  .knob-label { font-size: 15px; letter-spacing: 0; }
+  .knob-val { font-size: 16px; }
+  .knob-val.wort-l { font-size: 14px; letter-spacing: -.4px; }
+  .knob-val.wort-xl { font-size: 14px; letter-spacing: -.5px; }
+  .box input[type="date"] { padding: 0 6px; font-size: 16px; }
+}
 
 /* Hauptbereich */
 .main { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
 .mapcol { flex: 1 1 100%; min-width: 0; }
 .list { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 @media (min-width: 920px) {
-  .plate { flex: 0 0 250px; }
-  .dial { flex: 1 1 0; }
-  .knobs { flex: 0 0 290px; }
+  .main { flex-wrap: nowrap; }
   .mapcol { order: 2; flex: 1.5 1 480px; position: sticky; top: 12px; }
   .list { order: 1; flex: 1 1 420px; }
 }
+@media (max-width: 919.98px) { .app:not(.karte) .mapcol { display: none; } }
 .mapframe {
   background-color: var(--mint);
   background-image: radial-gradient(var(--ink) 1.3px, transparent 1.6px);
@@ -248,7 +424,7 @@ a { color: inherit; }
 
 /* Liste */
 .list h2 { margin: 0; font: 400 30px var(--f-label); letter-spacing: 2px; color: var(--amber); }
-.status { margin: -8px 0 0; font-size: 16px; }
+.status { margin: 0; font-size: 16px; }
 .cards { display: flex; flex-direction: column; gap: 14px; }
 .card {
   display: flex; background: linear-gradient(var(--cream), #ecdcb4); color: var(--ink);
@@ -280,13 +456,12 @@ a { color: inherit; }
 .kindtag.k-local { color: #2f6f62; }
 .kindtag.k-course { color: #6b4a8a; }
 .kindtag.k-tribute { color: #1d4f8a; }
-.extras { margin: 0; padding: 10px 12px; border: 1px dashed var(--amber-dim); border-radius: 10px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+.extras { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 16px; }
+.extras .pill { padding: 0 14px; border-style: dashed; }
 .more { align-self: center; }
 .btn.star[aria-pressed="true"] { background: var(--amber); }
 .newtag { display: inline-block; margin: 0 6px 0 0; padding: 0 8px; border-radius: 4px; background: var(--amber); color: var(--ink); font: 400 15px var(--f-label); letter-spacing: 2px; vertical-align: 2px; }
 .btn.report { font-weight: 500; }
-.extras p { margin: 0; }
-.extras .xrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .hint { margin: 6px 0 0; font: 700 16px var(--f-body); color: var(--warn); }
 .minepanel { margin: 0; padding: 12px; border: 1px dashed var(--amber-dim); border-radius: 10px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
 .minepanel p { margin: 0; }
@@ -338,13 +513,19 @@ a { color: inherit; }
   .stub .d { font-size: 42px; }
   .body { padding: 10px 12px 12px; }
 }
-/* Auswahlliste der Drehknöpfe */
-.knobs { position: relative; }
-.knob-val {
-  background: none; border: 0; border-bottom: 1px dotted var(--amber-dim); border-radius: 0; cursor: pointer;
-  padding: 2px 2px 1px; color: var(--text); max-width: 92px; min-height: 28px;
+@media (max-width: 919.98px) { /* Handy: Eintrittskarten kurz, „Mehr“ zeigt den Rest */
+  .main, .list, .cards { gap: 10px; }
+  .body { padding-block: 7px 9px; }
+  .body h3 { font-size: 21px; }
+  .meta { margin-top: 2px; line-height: 1.2; }
+  .btns { margin-top: 7px; }
+  .btn { padding: 0 13px; }
+  .extras { padding: 0 4px; }
+  .btn.mehr { display: inline-flex; }
+  .card:not(.auf) .xtra { display: none; }
 }
-.knob-val::after { content: " ▾"; color: var(--amber); }
+@media (min-width: 920px) { .extras .lg { display: inline; } }
+/* Auswahlliste der Drehknöpfe */
 .knob-list {
   position: absolute; left: 8px; right: 8px; z-index: 60; margin: 0; padding: 6px; list-style: none;
   background: #1c110a; border: 3px solid var(--chrome); border-radius: 12px;
@@ -358,82 +539,83 @@ a { color: inherit; }
   font: 600 19px var(--f-body); color: var(--text);
 }
 .knob-list li[role="option"]:hover, .knob-list li[role="option"]:focus-visible { background: rgba(242, 184, 75, 0.22); outline: none; }
-.knob-list li[aria-selected="true"] { background: var(--amber); color: var(--ink); }
+.knob-list li[role="option"]:focus-visible { box-shadow: inset 0 0 0 3px var(--cream); }
+.knob-list li[role="option"][aria-selected="true"] { background: var(--amber); color: var(--ink); }
+.knob-list li[role="option"][aria-selected="true"]:focus-visible { box-shadow: inset 0 0 0 3px var(--ink); }
 .knob-list li[aria-selected="true"]::after { content: "✓"; margin-left: auto; font-weight: 700; }
 
-/* Suche und Zeitraum */
-.pill.on { background: var(--amber); color: var(--ink); border-color: var(--amber); }
-.search {
-  background: linear-gradient(#3a2414, #24150c); border: 2px solid #1a0f08; border-radius: 14px;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6); padding: 10px 12px; margin: 0 0 18px;
-  display: flex; flex-direction: column; gap: 10px;
-}
-.search-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.search-sum { font: 600 16px var(--f-body); color: var(--amber); }
-.search-body { display: flex; flex-direction: column; gap: 10px; }
-.search-body[hidden] { display: none; }
-.quick { display: flex; flex-wrap: wrap; gap: 8px; }
-.range { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
-.range .rf { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.quick .pill { padding: 8px 12px; font-size: 16px; min-height: 40px; }
-.range label { font: 400 15px var(--f-label); letter-spacing: 2px; color: var(--amber); }
-.search input[type="date"], .search input[type="search"] {
-  min-height: 44px; padding: 0 10px; border-radius: 10px; background: #1c110a; border: 2px solid var(--amber-dim);
-  color: var(--text); font: 600 17px var(--f-body); color-scheme: dark; min-width: 0;
-}
-.search input[type="search"] { width: 100%; }
-.langbar { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: -8px; }
-.regsw { display: flex; gap: 6px; margin-right: auto; }
-.langbar .pill { min-height: 36px; padding: 0 14px; font-size: 15px; letter-spacing: 1px; }
 @media (prefers-reduced-motion: reduce) {
   .knob-dial, .needle { transition: none; }
 }
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="langbar" role="group" aria-label="Sprache / Language" data-en-aria-label="Language / Sprache">
-    <div class="regsw" role="group" aria-label="Region" data-en-aria-label="Region">
-      <button type="button" class="pill" id="regEu" aria-pressed="true" data-en="Europe">Europa</button>
-      <button type="button" class="pill" id="regWorld" aria-pressed="false" data-en="🌍 Worldwide">🌍 Weltweit</button>
-    </div>
-    <button type="button" class="pill" id="langDe" lang="de" aria-pressed="true">DE</button>
-    <button type="button" class="pill" id="langEn" lang="en" aria-pressed="false">EN</button>
-  </div>
+<div class="app" id="app" data-tab="event">
   <div class="top">
     <header class="plate">
       <h1>Rockabilly Radar</h1>
       <p data-en="All scene events · one frequency">Alle Szene-Events · eine Frequenz</p>
+      <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menü: Sprache und Region" data-en-aria-label="Menu: language and region"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 2h16M2 8h16M2 14h16"></path></svg></button>
     </header>
 
-    <section class="dial" aria-labelledby="dialTitle">
-      <h2 id="dialTitle" class="vh" data-en="Set the month">Monat einstellen</h2>
-      <div class="dial-bar">
-        <div class="year" id="yearBox" hidden>
-          <button type="button" id="yPrev" aria-label="Vorheriges Jahr" data-en-aria-label="Previous year">‹</button>
-          <span id="yearLabel"></span>
-          <button type="button" id="yNext" aria-label="Nächstes Jahr" data-en-aria-label="Next year">›</button>
-        </div>
-        <span class="year" id="yearOnly"></span>
-        <button type="button" class="pill" id="allMonths" aria-pressed="true" data-en="Whole year">Ganzes Jahr</button>
-        <button type="button" class="pill" id="mineBtn" aria-pressed="false">★ Meine Events (0)</button>
-        <button type="button" class="pill" id="newBtn" aria-pressed="false" hidden>✨ Nur Neues (0)</button>
+    <div class="menu" id="menu">
+      <div class="sw sw-lang" role="group" aria-label="Sprache / Language" data-en-aria-label="Language / Sprache">
+        <h2 data-en="Language">Sprache</h2>
+        <button type="button" class="pill" id="langDe" lang="de" aria-pressed="true">DE</button>
+        <button type="button" class="pill" id="langEn" lang="en" aria-pressed="false">EN</button>
       </div>
-      <div class="scale" id="scale">
-        <div class="scale-in" id="scaleIn">
-          <div class="months" id="months"></div>
-          <div class="ticks" aria-hidden="true"></div>
-          <div class="needle" id="needle" aria-hidden="true" hidden></div>
-        </div>
+      <div class="sw sw-reg" role="group" aria-label="Region" data-en-aria-label="Region">
+        <h2 data-en="Region">Region</h2>
+        <button type="button" class="pill" id="regEu" aria-pressed="true" data-en="Europe">Europa</button>
+        <button type="button" class="pill" id="regWorld" aria-pressed="false" data-en="🌍 Worldwide">🌍 Weltweit</button>
       </div>
-      <p class="readout" id="readout"></p>
-    </section>
+    </div>
 
-    <section class="knobs" aria-labelledby="knobTitle">
-      <h2 id="knobTitle" class="vh" data-en="Filters">Filter</h2>
-      <div class="knob-row" id="knobRow"></div>
-      <ul class="knob-list" id="knobList" role="listbox" hidden></ul>
-      <div class="home">
+    <div class="tabs" role="group" aria-label="Einstellungen" data-en-aria-label="Settings">
+      <button type="button" class="tab" id="tabEvent" aria-expanded="true" aria-controls="boxEvent"><span class="tn" data-en="Event">Event</span><span class="tv"></span></button>
+      <button type="button" class="tab" id="tabTermin" aria-expanded="false" aria-controls="boxTermin"><span class="tn" data-en="Date">Termin</span><span class="tv"></span></button>
+      <button type="button" class="tab" id="tabOrt" aria-expanded="false" aria-controls="boxOrt"><span class="tn" data-en="Place">Ort</span><span class="tv"></span></button>
+    </div>
+
+    <div class="boxes offen" id="boxes">
+      <section class="box offen" id="boxEvent" aria-labelledby="hEvent">
+        <h2 class="box-h" id="hEvent" data-en="Event">Event</h2>
+        <div class="duo">
+          <button type="button" class="pill" id="mineBtn" aria-pressed="false">★ Meine Events (0)</button>
+          <button type="button" class="pill" id="newBtn" aria-pressed="false" hidden>✨ Nur Neues (0)</button>
+        </div>
+        <input type="search" id="qText" aria-label="Suchtext" data-en-aria-label="Search text" placeholder="Optionale Suche: Name, Band …" data-en-placeholder="Optional search: name, band …" autocomplete="off" enterkeyhint="search">
+        <div class="knob-row" id="knobsEvent"></div>
+        <ul class="knob-list" id="knobList" role="listbox" hidden></ul>
+      </section>
+
+      <section class="box" id="boxTermin" aria-labelledby="hTermin">
+        <div class="dial-bar">
+          <h2 class="box-h" id="hTermin" data-en="Date">Termin</h2>
+          <div class="year" id="yearBox" hidden>
+            <button type="button" id="yPrev" aria-label="Vorheriges Jahr" data-en-aria-label="Previous year">‹</button>
+            <span id="yearLabel"></span>
+            <button type="button" id="yNext" aria-label="Nächstes Jahr" data-en-aria-label="Next year">›</button>
+          </div>
+          <span class="year" id="yearOnly"></span>
+          <button type="button" class="pill" id="allMonths" aria-pressed="true" data-en="Whole year">Ganzes Jahr</button>
+        </div>
+        <div class="scale" id="scale" role="group" aria-label="Monat einstellen" data-en-aria-label="Set the month">
+          <div class="scale-in">
+            <div class="months" id="months"></div>
+            <div class="ticks" aria-hidden="true"></div>
+            <div class="needle" id="needle" aria-hidden="true" hidden></div>
+          </div>
+        </div>
+        <div class="quick" id="quickRow"></div>
+        <div class="range">
+          <div class="rf"><label for="dFrom" data-en="From">Von</label><input type="date" id="dFrom"></div>
+          <div class="rf"><label for="dTo" data-en="To">Bis</label><input type="date" id="dTo"></div>
+        </div>
+      </section>
+
+      <section class="box" id="boxOrt" aria-labelledby="hOrt">
+        <h2 class="box-h" id="hOrt" data-en="Place">Ort</h2>
         <div class="home-now" role="group" aria-labelledby="homeLab">
           <span class="home-lab" id="homeLab" data-en="My location">Mein Ort</span>
           <span class="home-name" id="homeName" tabindex="-1"></span>
@@ -445,33 +627,25 @@ a { color: inherit; }
         </form>
         <p class="geo-msg" id="geoMsg" role="status" hidden></p>
         <div class="home-pick" id="homePick" tabindex="-1" role="group" aria-label="Gefundene Orte" data-en-aria-label="Places found" hidden></div>
-        <button type="button" class="pill" id="geoBtn" data-en="Use my location">Standort nutzen</button>
-        <button type="button" class="pill" id="sortBtn" aria-pressed="false" data-en="Nearest first">Nächste zuerst</button>
-      </div>
-    </section>
+        <div class="duo">
+          <button type="button" class="pill" id="geoBtn" data-en="Use my location">Standort nutzen</button>
+          <button type="button" class="pill" id="sortBtn" aria-pressed="false" data-en="Nearest first">Nächste zuerst</button>
+        </div>
+        <div class="knob-row" id="knobsOrt"></div>
+      </section>
+      <button type="button" class="griff" id="griff"><span data-en="Close ▴">Zuklappen ▴</span></button>
+    </div>
   </div>
 
-  <section class="search" aria-label="Suche und Zeitraum" data-en-aria-label="Search and dates">
-    <div class="search-bar">
-      <button type="button" class="pill" id="searchBtn" aria-expanded="false" aria-controls="searchBody" data-en="🔎 Search / dates">🔎 Suchen / Zeitraum</button>
-      <span class="search-sum" id="searchSum"></span>
-    </div>
-    <div class="search-body" id="searchBody" hidden>
-      <div class="quick" id="quickRow"></div>
-      <div class="range">
-        <div class="rf"><label for="dFrom" data-en="From">Von</label><input type="date" id="dFrom"></div>
-        <div class="rf"><label for="dTo" data-en="To">Bis</label><input type="date" id="dTo"></div>
-      </div>
-      <div class="txt">
-        <label for="qText" class="vh" data-en="Search text">Suchtext</label>
-        <input type="search" id="qText" placeholder="Name, Stadt, Ort oder Band" data-en-placeholder="Name, city, venue or band" autocomplete="off" enterkeyhint="search">
-      </div>
-      <div class="quick"><button type="button" class="pill" id="searchClear" data-en="Reset search">Suche zurücksetzen</button></div>
-    </div>
-  </section>
+  <div class="setbar" id="setbar">
+    <h2 class="count" id="count" tabindex="-1"><span id="status" aria-live="polite"></span></h2>
+    <button type="button" class="pill mapbtn" id="mapBtn" aria-expanded="false" aria-controls="mapCol">Karte zeigen</button>
+    <p class="readout" id="readout"></p>
+    <button type="button" class="pill" id="searchClear" aria-label="Suche zurücksetzen" data-en-aria-label="Reset search"><span class="lang" data-en="Reset search">Suche zurücksetzen</span><span class="kurz" data-en="Reset">Zurücksetzen</span></button>
+  </div>
 
   <div class="main">
-    <section class="mapcol" aria-label="Karte" data-en-aria-label="Map">
+    <section class="mapcol" id="mapCol" aria-label="Karte" data-en-aria-label="Map">
       <div class="mapframe"><div class="map" id="map"></div></div>
       <p class="map-note" id="mapNote" hidden data-en="The real map tiles are not loading here, for example because the file was opened directly from a computer. The markers are then shown on a simplified map of Europe. On the published website the real OpenStreetMap map appears.">Die echten Kartenbilder werden hier nicht geladen, zum Beispiel weil die Datei direkt vom PC geöffnet wurde. Die Marker liegen dann auf einer vereinfachten Europakarte. Auf der veröffentlichten Webseite erscheint die echte OpenStreetMap-Karte.</p>
       <ul class="legend" aria-label="Legende der Markierungen" data-en-aria-label="Map legend">
@@ -483,8 +657,6 @@ a { color: inherit; }
     </section>
 
     <section class="list" aria-label="Events">
-      <h2>Events</h2>
-      <p class="status" id="status" aria-live="polite"></p>
       <div class="extras" id="extras" hidden></div>
       <p class="status" id="hashMsg" role="status" hidden></p>
       <div class="minepanel" id="minePanel" hidden></div>
@@ -847,7 +1019,7 @@ a { color: inherit; }
     var tilesLoaded = 0, tilesFailed = 0;
     var NO_TILES = !/^https?:$/.test(window.location.protocol), noTilesSent = false;
     var tileMap = {};
-    var needFit = true, raf = 0;
+    var needFit = true, raf = 0, breite = 0; /* breite: zuletzt vermessene Breite, 0 = zugeklappt */
 
     var baseSvg = svgEl('svg', { class: 'layer', 'aria-hidden': 'true' });
     var landPath = svgEl('path', { class: 'land' });
@@ -1098,8 +1270,15 @@ a { color: inherit; }
       render();
     });
 
-    if (window.ResizeObserver) new ResizeObserver(function () { schedule(); }).observe(box);
-    else window.addEventListener('resize', schedule);
+    /* Aufgeklappt, Gerät gedreht oder Fenster gezogen: neu vermessen und alle Events wieder einpassen */
+    function masse() {
+      var w = box.clientWidth;
+      if (w && Math.abs(w - breite) > 40) { needFit = true; if (breite && hooks.onWidth) window.setTimeout(hooks.onWidth, 0); }
+      breite = w;
+      schedule();
+    }
+    if (window.ResizeObserver) new ResizeObserver(masse).observe(box);
+    else window.addEventListener('resize', masse);
 
     return {
       setData: function (items, homePt, radius) {
@@ -1127,7 +1306,9 @@ a { color: inherit; }
       focusOn: function (id) {
         var it = data.items.filter(function (x) { return x.id === id; })[0];
         if (!it) return;
-        view.lng = it.lng; view.lat = it.lat; view.z = Math.max(view.z, 6);
+        view.lng = it.lng; view.lat = it.lat; view.z = needFit ? 6 : Math.max(view.z, 6);
+        needFit = !box.clientWidth; /* gerade aufgeklappt: gleich dieses Event zeigen, nicht erst alle */
+        breite = box.clientWidth;
         clampView();
         render();
       },
@@ -1136,6 +1317,7 @@ a { color: inherit; }
         BOUNDS = on ? { lng: [-180, 180], lat: [-60, 75] } : { lng: [-25, 45], lat: [33, 68] };
         needFit = true;
       },
+      refit: function () { needFit = true; breite = box.clientWidth; render(); },
       render: render
     };
   }
@@ -1144,10 +1326,10 @@ a { color: inherit; }
   var $ = function (id) { return document.getElementById(id); };
   var monthBtns = [];
   var knobDefs = [
-    { key: 'style', label: tt('STIL', 'STYLE'), name: tt('Stil', 'Style'), opts: function () { return styleOpts.map(function (o, i) { return i === 0 ? tt('Alle', 'All') : o; }); } },
-    { key: 'kindSel', label: tt('ART', 'TYPE'), name: tt('Art', 'Type'), opts: function () { return KIND_OPTS.map(function (k) { return k.label; }); } },
-    { key: 'country', label: tt('LAND', 'COUNTRY'), name: tt('Land', 'Country'), opts: function () { return countryOpts.map(function (o, i) { return i === 0 ? tt('Alle', 'All') : countryDisp(o); }); } },
-    { key: 'radius', label: tt('UMKREIS', 'RADIUS'), name: tt('Umkreis', 'Radius'), opts: function () { return RADII.map(function (r) { return r ? fmtNum(r) + ' km' : tt('Alle', 'All'); }); } }
+    { key: 'style', row: 'knobsEvent', label: tt('STIL', 'STYLE'), name: tt('Stil', 'Style'), opts: function () { return styleOpts.map(function (o, i) { return i === 0 ? tt('Alle', 'All') : o; }); } },
+    { key: 'kindSel', row: 'knobsEvent', label: tt('ART', 'TYPE'), name: tt('Art', 'Type'), opts: function () { return KIND_OPTS.map(function (k) { return k.label; }); } },
+    { key: 'country', row: 'knobsOrt', label: tt('LAND', 'COUNTRY'), name: tt('Land', 'Country'), opts: function () { return countryOpts.map(function (o, i) { return i === 0 ? tt('Alle', 'All') : countryDisp(o); }); } },
+    { key: 'radius', row: 'knobsOrt', label: tt('UMKREIS', 'RADIUS'), name: tt('Umkreis', 'Radius'), opts: function () { return RADII.map(function (r) { return r ? fmtNum(r) + ' km' : tt('Alle', 'All'); }); } }
   ];
 
   function buildDial() {
@@ -1221,20 +1403,22 @@ a { color: inherit; }
       pop.appendChild(li);
       return li;
     });
-    var row = $('knobRow');
-    pop.style.top = (row.offsetTop + row.offsetHeight + 6) + 'px';
+    /* Die Liste öffnet unter den Knöpfen. Reicht der Platz bis zum Bildschirmrand nicht, rückt sie nach oben, damit sie ganz zu sehen ist. */
+    var row = $(k.row), box = row.parentNode;
+    box.appendChild(pop);
     pop.hidden = false;
+    var unten = row.getBoundingClientRect().bottom + 6, oben = box.getBoundingClientRect().top + box.clientTop;
+    pop.style.top = (Math.max(8, Math.min(unten, window.innerHeight - 8 - pop.offsetHeight)) - oben) + 'px';
     k.btn.setAttribute('aria-expanded', 'true');
     k.val.setAttribute('aria-expanded', 'true');
     var cur = items[state[k.key]];
-    if (cur) { cur.focus(); cur.scrollIntoView({ block: 'nearest' }); }
+    if (cur) { cur.focus({ preventScroll: true }); pop.scrollTop = cur.offsetTop - (pop.clientHeight - cur.offsetHeight) / 2; }
   }
   function buildKnobs() {
-    var row = $('knobRow');
     knobDefs.forEach(function (k) {
       k.btn = el('button', { type: 'button', class: 'knob', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', onclick: function () { openKnobList(k); } }, [el('span', { class: 'knob-dial' })]);
-      k.val = el('button', { type: 'button', class: 'knob-val', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', onclick: function () { openKnobList(k); } });
-      row.appendChild(el('div', { class: 'knob-wrap' }, [k.btn, el('span', { class: 'knob-label', text: k.label }), k.val]));
+      k.val = el('button', { type: 'button', class: 'knob-val', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', onclick: function () { openKnobList(k); } }, [el('span')]);
+      $(k.row).appendChild(el('div', { class: 'knob-wrap' }, [k.btn, el('span', { class: 'knob-label', text: k.label }), k.val]));
     });
     document.addEventListener('pointerdown', function (ev) {
       if (openKnob && !$('knobList').contains(ev.target) && !ev.target.closest('.knob-wrap')) closeKnobList(false);
@@ -1254,14 +1438,14 @@ a { color: inherit; }
   }
   function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
   var QUICK = [
-    { label: tt('Dieses Wochenende', 'This weekend'), range: function () {
+    { label: tt('Dieses Wochenende', 'This weekend'), kurz: tt('Wochenende', 'Weekend'), range: function () {
       var dow = today.getDay();
       var start = dow === 0 ? today : dow >= 5 ? today : addDays(today, 5 - dow);
       var sun = addDays(today, dow === 0 ? 0 : 7 - dow);
       return [iso(start), iso(sun)];
     } },
-    { label: tt('Nächste 7 Tage', 'Next 7 days'), range: function () { return [iso(today), iso(addDays(today, 6))]; } },
-    { label: tt('Nächste 30 Tage', 'Next 30 days'), range: function () { return [iso(today), iso(addDays(today, 29))]; } }
+    { label: tt('Nächste 7 Tage', 'Next 7 days'), kurz: tt('7 Tage', '7 days'), range: function () { return [iso(today), iso(addDays(today, 6))]; } },
+    { label: tt('Nächste 30 Tage', 'Next 30 days'), kurz: tt('30 Tage', '30 days'), range: function () { return [iso(today), iso(addDays(today, 29))]; } }
   ];
   function setRange(f, t) {
     state.from = f || '';
@@ -1271,17 +1455,12 @@ a { color: inherit; }
     refresh();
   }
   function buildSearch() {
-    var body = $('searchBody'), btn = $('searchBtn');
-    btn.addEventListener('click', function () {
-      body.hidden = !body.hidden;
-      btn.setAttribute('aria-expanded', body.hidden ? 'false' : 'true');
-    });
     var row = $('quickRow');
     QUICK.forEach(function (q) {
-      q.btn = el('button', { type: 'button', class: 'pill', 'aria-pressed': 'false', text: q.label, onclick: function () {
+      q.btn = el('button', { type: 'button', class: 'pill', 'aria-pressed': 'false', onclick: function () {
         var r = q.range();
         if (state.from === r[0] && state.to === r[1]) setRange('', ''); else setRange(r[0], r[1]);
-      } });
+      } }, [el('span', { class: 'lg', text: q.label }), el('span', { class: 'kz', text: q.kurz })]);
       row.appendChild(q.btn);
     });
     var dF = $('dFrom'), dT = $('dTo');
@@ -1296,29 +1475,35 @@ a { color: inherit; }
       if (dT.value && f && dT.value < f) f = dT.value;
       setRange(f, dT.value);
     });
-    var qIn = $('qText'), timer = 0;
+    var qIn = $('qText');
     qIn.addEventListener('input', function () {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(function () {
+      window.clearTimeout(qTimer);
+      qTimer = window.setTimeout(function () {
         state.qRaw = qIn.value.trim();
         state.qTok = fold(qIn.value).split(' ').filter(Boolean);
         state.active = null;
         refresh();
       }, 150);
     });
-    $('searchClear').addEventListener('click', function () {
-      state.from = ''; state.to = ''; state.qRaw = ''; state.qTok = [];
-      state.active = null;
-      refresh();
-    });
+    $('searchClear').addEventListener('click', resetAll);
+  }
+  /* Alles auf Anfang: Stil, Art, Jahr, Monat, Zeitraum, Land, Umkreis, Suchtext, „Meine Events“ und „Nur Neues“.
+     Der gespeicherte Ort, „Nächste zuerst“ und Europa/Weltweit bleiben. */
+  var qTimer = 0;
+  function changed() {
+    return !!(state.style || state.kindSel || state.country || state.radius || state.month >= 0 || (years.length && state.year !== years[0]) ||
+      rangeOn() || state.qRaw || state.onlyMine || state.onlyNew);
+  }
+  function resetAll() {
+    window.clearTimeout(qTimer);
+    if (years.length) state.year = years[0];
+    state.month = -1; state.style = 0; state.kindSel = 0; state.country = 0; state.radius = 0; state.onlyMine = false; state.onlyNew = false;
+    state.from = ''; state.to = ''; state.qRaw = ''; state.qTok = []; state.active = null;
+    $('qText').value = '';
+    refresh();
+    $('count').focus({ preventScroll: true }); /* der gedrückte Knopf kann jetzt verschwunden sein */
   }
   function updateSearch() {
-    var on = rangeOn() || state.qTok.length > 0;
-    $('searchBtn').classList.toggle('on', on);
-    var parts = [];
-    if (rangeOn()) parts.push(rangeLabel());
-    if (state.qRaw) parts.push(quote(state.qRaw));
-    $('searchSum').textContent = parts.join(' · ');
     var dF = $('dFrom'), dT = $('dTo'), qIn = $('qText');
     if (dF.value !== state.from) dF.value = state.from;
     if (dT.value !== state.to) dT.value = state.to;
@@ -1369,6 +1554,7 @@ a { color: inherit; }
   }
   function needPlace() {
     var f = $('placeIn');
+    showTab('ort');
     msg(tt('Gib zuerst deine PLZ oder deinen Ort ein.', 'First enter your postcode or place.'));
     f.focus({ preventScroll: true });
     f.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1389,6 +1575,7 @@ a { color: inherit; }
       box.appendChild(on);
     }
     box.hidden = !box.firstChild;
+    if (!box.hidden) showTab('ort');
   }
   function choose(c) {
     stopSearch();
@@ -1910,42 +2097,180 @@ a { color: inherit; }
     $('placeForm').addEventListener('submit', function (ev) { ev.preventDefault(); submitPlace(); });
     $('placeIn').addEventListener('focus', function () { plzLoad(function (ok) { if (ok && !PLZ.rows) setTimeout(plzRows, 30); /* nur vorbereiten, damit die Suche gleich flott ist */ }); });
   }
-  function msg(t) { var m = $('geoMsg'); m.textContent = t; m.hidden = !t; }
+  function msg(t) { var m = $('geoMsg'); m.textContent = t; m.hidden = !t; if (t) showTab('ort'); /* kein Hinweis darf in einem zugeklappten Reiter verschwinden */ }
   function updateHome() {
     var h = home(), n = $('homeName');
     n.textContent = h ? locLabel(h) : tt('Bitte PLZ oder Ort eingeben', 'Please enter a postcode or place');
     n.classList.toggle('set', !!h);
     $('homeDel').hidden = !h;
     $('sortBtn').setAttribute('aria-pressed', state.sortDist ? 'true' : 'false');
+    updateStand();
   }
 
-  function updateDial(listAll) {
+  function freeSel() { return rangeOn() || state.onlyNew || state.onlyMine; } /* der Monat zählt dann nicht */
+  /* Skala so schieben, dass der gewählte Monat zu sehen ist, bei „Ganzes Jahr“ der aktuelle */
+  function showMonth(sanft) {
+    var box = $('scale'), m = state.month;
+    if (rangeOn() && pd(state.from || state.to).getFullYear() === state.year) m = pd(state.from || state.to).getMonth();
+    if (m < 0) m = state.year === today.getFullYear() ? today.getMonth() : 0;
+    if (box.scrollWidth > box.clientWidth) {
+      var b = monthBtns[m], x = Math.max(0, b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2);
+      if (sanft && !wenigBewegung() && box.scrollTo) box.scrollTo({ left: x, behavior: 'smooth' }); else box.scrollLeft = x;
+    }
+    scaleEdge();
+  }
+  function scaleEdge() {
+    var box = $('scale'), rest = box.scrollWidth - box.clientWidth;
+    box.classList.toggle('links', box.scrollLeft > 4);
+    box.classList.toggle('rechts', rest - box.scrollLeft > 4);
+  }
+  function updateDial() {
     $('yearLabel').textContent = state.year;
     $('yearOnly').textContent = years.length > 1 ? '' : String(state.year);
-    $('allMonths').setAttribute('aria-pressed', state.month < 0 && !(rangeOn() || state.onlyNew || state.onlyMine) ? 'true' : 'false');
+    $('allMonths').setAttribute('aria-pressed', state.month < 0 && !freeSel() ? 'true' : 'false');
     var inYear = events.filter(function (e) { return matches(e, false); });
     monthBtns.forEach(function (b, i) {
       var ms = new Date(state.year, i, 1), me = new Date(state.year, i + 1, 0);
       var has = inYear.some(function (e) { return e.startD <= me && e.endD >= ms; });
       b.classList.toggle('has', has);
-      var isSel = state.month === i && !(rangeOn() || state.onlyNew || state.onlyMine);
+      var isSel = state.month === i && !freeSel();
       b.classList.toggle('sel', isSel);
       b.setAttribute('aria-pressed', isSel ? 'true' : 'false');
     });
     var needle = $('needle');
-    var freeSel = rangeOn() || state.onlyNew || state.onlyMine;
-    needle.hidden = state.month < 0 || freeSel;
-    if (!needle.hidden) {
-      needle.style.left = ((state.month + 0.5) / 12 * 100) + '%';
-      var box = $('scale'), b = monthBtns[state.month];
-      var target = b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2;
-      if (box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, target);
+    needle.hidden = state.month < 0 || freeSel();
+    if (!needle.hidden) needle.style.left = ((state.month + 0.5) / 12 * 100) + '%';
+    showMonth(true);
+  }
+
+  /* ---------- Was ist eingestellt? Kurz auf den Reitern, in Worten in der Zeile „Eingestellt“ ---------- */
+  function klein(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
+  function quickNow() { return QUICK.filter(function (q) { var r = q.range(); return state.from === r[0] && state.to === r[1]; })[0]; }
+  function ortName(c, satz) { /* „08064 Zwickau“ → „Zwickau“ */
+    if (c.name !== 'Mein Standort') return c.name.split(',')[0].replace(/^\d{4,5}\s+/, '');
+    return c.near || (satz ? tt('deinen Standort', 'your location') : tt('Mein Standort', 'My location'));
+  }
+  function setTabText(id, a, b, anders) { /* a darf mit … gekürzt werden, b bleibt immer lesbar */
+    var t = $(id), v = t.querySelector('.tv');
+    v.textContent = '';
+    v.appendChild(el('span', { class: 'ta', text: a }));
+    if (b) v.appendChild(el('span', { class: 'tb', text: b }));
+    if (anders) v.appendChild(el('span', { class: 'vh', text: tt(' (eingestellt)', ' (set)') }));
+    t.classList.toggle('anders', !!anders);
+  }
+  function updateStand() {
+    var h = home(), stil = state.style > 0 ? styleOpts[state.style] : '', km = h && RADII[state.radius] ? fmtNum(RADII[state.radius]) + ' km' : '';
+    var art = state.kindSel > 0 ? KIND_OPTS[state.kindSel].label : '', land = state.country > 0 ? countryDisp(countryOpts[state.country]) : '';
+    var q = quickNow(), anderesJahr = years.length > 0 && state.year !== years[0];
+
+    setTabText('tabEvent', state.onlyMine ? tt('Meine Events', 'My events') : state.onlyNew ? tt('Nur Neues', 'New only') : state.qRaw ? quote(state.qRaw) : stil && art ? stil + ', ' + art : stil || art || tt('Alle Stile', 'All styles'), '',
+      state.onlyMine || state.onlyNew || state.qRaw || stil || art);
+    setTabText('tabTermin', rangeOn() ? (q ? q.kurz : rangeLabel()) : state.onlyMine || state.onlyNew ? tt('Alle Monate', 'All months') : state.month >= 0 ? MONTHS.map(function (m) { return m.charAt(0) + m.slice(1).toLowerCase(); })[state.month] + ' ' + state.year : anderesJahr ? tt('Jahr ', 'Year ') + state.year : tt('Ganzes Jahr', 'Whole year'), '',
+      rangeOn() || (!state.onlyMine && !state.onlyNew && (state.month >= 0 || anderesJahr)));
+    setTabText('tabOrt', h ? ortName(h) : land || tt('Ort wählen', 'Choose place'), km ? ', ' + km : h && land ? ', ' + land : '', km || land || state.sortDist);
+
+    var teile = [];
+    if (REGION === 'world' && !state.onlyMine) teile.push(tt('weltweit', 'worldwide'));
+    if (state.onlyMine) teile.push(tt('Meine Events (alle Monate)', 'My events (all months)'));
+    else {
+      if (state.onlyNew) teile.push(tt('Neues seit deinem letzten Besuch', 'New since your last visit'));
+      teile.push(stil || tt('alle Stile', 'all styles'));
+      if (state.kindSel > 0) teile.push(['', tt('nur Festivals', 'festivals only'), tt('nur lokale Abende', 'local nights only'), tt('nur Extras (Kurse, Tribute-Shows)', 'extras only (courses, tribute shows)'), tt('auch Kurse und Tribute-Shows', 'courses and tribute shows too')][state.kindSel]);
     }
-    var when = state.month < 0 ? tt('Ganzes Jahr ', 'Whole year ') + state.year : MONTHS_LONG[state.month] + ' ' + state.year;
-    if (state.onlyMine) when = tt('Meine Events (alle Monate)', 'My events (all months)');
-    else if (state.onlyNew) when = tt('Neues seit deinem letzten Besuch', 'New since your last visit');
-    else if (rangeOn()) when = tt('Zeitraum ', 'Dates ') + rangeLabel();
-    $('readout').textContent = tt('Eingestellt: ', 'Set to: ') + when + ' · ' + listAll.length + plural(listAll.length, ' Event', ' Events', ' event', ' events');
+    if (rangeOn()) teile.push(q ? klein(q.label) + ' (' + rangeLabel() + ')' : rangeLabel());
+    else if (!state.onlyMine) teile.push(state.onlyNew || (state.qTok.length && state.month < 0) ? tt('alle Monate', 'all months') : state.month < 0 ? tt('ganzes Jahr ', 'whole year ') + state.year : MONTHS_LONG[state.month] + ' ' + state.year);
+    if (!state.onlyMine && land) teile.push(land);
+    if (!state.onlyMine && km) teile.push(km + tt(' um ', ' around ') + ortName(h, true));
+    else if (h && state.sortDist) teile.push(tt('nächste zuerst ab ', 'nearest first from ') + ortName(h, true));
+    else if (h) teile.push(tt('Ort ', 'place ') + ortName(h));
+    if (!state.onlyMine && km && state.sortDist) teile.push(tt('nächste zuerst', 'nearest first'));
+    if (state.qRaw) teile.push(quote(state.qRaw));
+    var n = lastList.length, r = $('readout');
+    r.textContent = '';
+    r.appendChild(el('b', { text: tt('Eingestellt: ', 'Set to: ') }));
+    r.appendChild(document.createTextNode(teile.join(', ')));
+    r.appendChild(el('span', { class: 'anz', text: ' · ' + fmtNum(n) + plural(n, ' Event', ' Events', ' event', ' events') }));
+    $('setbar').classList.toggle('grund', !changed());
+  }
+
+  /* ---------- Handy: Reiter, Menü, Karte auf Knopfdruck ---------- */
+  var TABS = { event: ['tabEvent', 'boxEvent'], termin: ['tabTermin', 'boxTermin'], ort: ['tabOrt', 'boxOrt'] };
+  var tabNow = 'event', falten = null;
+  var handyMq = window.matchMedia('(max-width: 919.98px)');
+  function handy() { return handyMq.matches; }
+  function wenigBewegung() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function zeigeBox(t) {
+    $('boxes').classList.toggle('offen', t !== 'zu');
+    Object.keys(TABS).forEach(function (k) { $(TABS[k][1]).classList.toggle('offen', k === t); });
+  }
+  function faltenEnde() { if (falten) { falten.onfinish = null; falten.cancel(); falten = null; zeigeBox(tabNow); } }
+  function setTab(t, ohneBewegung) { /* t: event, termin, ort oder zu */
+    faltenEnde();
+    var boxes = $('boxes'), vorher = tabNow, h0 = boxes.offsetHeight;
+    if (openKnob) closeKnobList(false);
+    tabNow = t;
+    storeSet('rr_tab', t);
+    $('app').setAttribute('data-tab', t);
+    Object.keys(TABS).forEach(function (k) { $(TABS[k][0]).setAttribute('aria-expanded', k === t ? 'true' : 'false'); });
+    zeigeBox(t);
+    if (t === 'termin') showMonth();
+    if (ohneBewegung || vorher === t || !handy() || !boxes.animate || wenigBewegung()) return;
+    var h1 = boxes.offsetHeight;
+    if (t === 'zu') zeigeBox(vorher); /* Inhalt bleibt stehen, bis der Kasten zu ist */
+    function bild(h) { var f = { height: h + 'px', overflow: 'hidden' }; if (!h) { f.paddingTop = f.borderTopWidth = f.borderBottomWidth = '0px'; } return f; }
+    try {
+      falten = boxes.animate([bild(h0), bild(h1)], { duration: 180, easing: 'ease-out' });
+      falten.onfinish = function () { falten = null; zeigeBox(tabNow); };
+    } catch (e) { falten = null; zeigeBox(t); }
+  }
+  function showTab(t) { if (handy() && tabNow !== t) setTab(t); }
+  function setMenu(auf, focusBack) {
+    $('menu').classList.toggle('offen', auf);
+    $('menuBtn').setAttribute('aria-expanded', auf ? 'true' : 'false');
+    if (focusBack) $('menuBtn').focus();
+  }
+  function setMap(auf) { /* solange die Karte zu ist, lädt sie keine Bilder */
+    $('app').classList.toggle('karte', auf);
+    $('mapBtn').setAttribute('aria-expanded', auf ? 'true' : 'false');
+    $('mapBtn').textContent = auf ? tt('Karte schließen', 'Close map') : tt('Karte zeigen', 'Show map');
+  }
+  function buildHandy() {
+    Object.keys(TABS).forEach(function (k) {
+      $(TABS[k][0]).addEventListener('click', function () { setTab(tabNow === k ? 'zu' : k); });
+    });
+    $('griff').addEventListener('click', function () {
+      var t = TABS[tabNow];
+      setTab('zu');
+      if (t) $(t[0]).focus();
+    });
+    var gemerkt = storeGet('rr_tab');
+    setTab(['event', 'termin', 'ort', 'zu'].indexOf(gemerkt) >= 0 ? gemerkt : 'event', true);
+
+    var menu = $('menu'), mb = $('menuBtn');
+    function offen() { return menu.classList.contains('offen'); }
+    mb.addEventListener('click', function () { setMenu(!offen()); });
+    document.addEventListener('pointerdown', function (ev) { if (offen() && !menu.contains(ev.target) && !mb.contains(ev.target)) setMenu(false); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && offen()) setMenu(false, true); });
+    menu.addEventListener('focusout', function (ev) { if (offen() && ev.relatedTarget && !menu.contains(ev.relatedTarget) && ev.relatedTarget !== mb) setMenu(false); });
+    menu.addEventListener('click', function (ev) { if (offen() && ev.target.closest('button')) setMenu(false, true); });
+
+    setMap(false);
+    $('mapBtn').addEventListener('click', function () {
+      var auf = !$('app').classList.contains('karte');
+      setMap(auf);
+      if (auf) map.refit();
+    });
+    $('scale').addEventListener('scroll', scaleEdge, { passive: true });
+
+    var breite = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === breite) return; /* nur die Tastatur ging auf */
+      breite = window.innerWidth;
+      faltenEnde();
+      if (openKnob) closeKnobList(false);
+      setMenu(false);
+      showMonth();
+    });
   }
 
   function updateKnobs() {
@@ -1953,7 +2278,9 @@ a { color: inherit; }
       var opts = k.opts(), idx = state[k.key];
       var angle = opts.length > 1 ? -135 + idx / (opts.length - 1) * 270 : 0;
       k.btn.firstChild.style.setProperty('--a', angle + 'deg');
-      k.val.textContent = opts[idx];
+      k.val.firstChild.textContent = opts[idx];
+      var wort = Math.max.apply(null, String(opts[idx]).split(/[\s\-\/]+/).map(function (w) { return w.length; }));
+      k.val.classList.toggle('wort-l', wort > 9 && wort < 12); k.val.classList.toggle('wort-xl', wort >= 12); /* lange Wörter kleiner statt mitten im Wort umbrechen */
       k.btn.setAttribute('aria-label', k.name + ': ' + opts[idx] + tt('. Tippen öffnet die Auswahlliste.', '. Tap to open the list.'));
       k.val.setAttribute('aria-label', k.name + ': ' + opts[idx] + tt(' (Auswahlliste öffnen)', ' (open list)'));
     });
@@ -2221,6 +2548,15 @@ a { color: inherit; }
     if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
+  var offen = {}; /* am Handy mit „Mehr“ aufgeklappte Eintrittskarten */
+  function setCard(art, id, auf) {
+    if (auf) offen[id] = 1; else delete offen[id];
+    art.classList.toggle('auf', auf);
+    var b = art.querySelector('.mehr');
+    b.setAttribute('aria-expanded', auf ? 'true' : 'false');
+    b.textContent = auf ? tt('Weniger ▴', 'Less ▴') : tt('Mehr ▾', 'More ▾');
+    b.setAttribute('aria-label', (auf ? tt('Weniger', 'Less') : tt('Mehr', 'More')) + ': ' + art.querySelector('h3').textContent);
+  }
   function card(e, n) {
     var d = dist(e);
     var meta = cityDisp(e.city) + ', ' + countryDisp(e.countryName) + (d === null ? '' : tt(' · Luftlinie ca. ', ' · approx. ') + fmtNum(Math.round(d / 10) * 10) + tt(' km', ' km as the crow flies'));
@@ -2250,25 +2586,27 @@ a { color: inherit; }
     var hintEl = el('p', { class: 'hint', text: tt('🏨 Jetzt Unterkunft und Tickets prüfen', '🏨 Check accommodation and tickets now') });
     hintEl.hidden = !needsBooking(e);
     starBtn.addEventListener('click', function () { toggleMine(e.id, starBtn, function () { hintEl.hidden = !needsBooking(e); }); });
-    btns.unshift(starBtn);
+    btns.forEach(function (b) { b.classList.add('xtra'); });
+    btns.unshift(starBtn, el('button', { type: 'button', class: 'btn mehr', onclick: function () { setCard(art, e.id, !offen[e.id]); } }));
     var body = el('div', { class: 'body' }, [
       el('p', { class: 'kindtag k-' + e.kind, text: KINDS[e.kind] }),
       el('h3', null, [isNew(e) ? el('span', { class: 'newtag', text: tt('NEU', 'NEW') }) : null, n + '. ' + e.title]),
       el('p', { class: 'meta', text: fmtRange(e) }),
       el('p', { class: 'meta', text: meta }),
       e.venue ? el('p', { class: 'meta', text: venueDisp(e.venue) }) : null,
-      tags.length ? el('div', { class: 'tags' }, tags) : null,
-      e.acts ? el('p', { class: 'acts', text: 'Bands: ' + e.acts }) : null,
-      el('span', { class: 'badge ' + (st === 'ok' ? 'ok' : st === 'kalender' ? 'cal' : 'check'), text: st === 'ok' ? tt('Termin bestätigt', 'Date confirmed') : st === 'kalender' ? tt('Termin laut Szene-Kalender', 'Date per scene calendar') : tt('Bitte beim Veranstalter prüfen', 'Please check with the organiser') }),
+      tags.length ? el('div', { class: 'tags xtra' }, tags) : null,
+      e.acts ? el('p', { class: 'acts xtra', text: 'Bands: ' + e.acts }) : null,
+      el('span', { class: 'badge ' + (st === 'ok' ? 'ok xtra' : st === 'kalender' ? 'cal xtra' : 'check'), text: st === 'ok' ? tt('Termin bestätigt', 'Date confirmed') : st === 'kalender' ? tt('Termin laut Szene-Kalender', 'Date per scene calendar') : tt('Bitte beim Veranstalter prüfen', 'Please check with the organiser') }),
       hintEl,
-      e.note ? el('p', { class: 'note', text: noteDisp(e.note) }) : null,
-      e.src ? el('p', { class: 'note', text: tt('Quelle: ', 'Source: ') + srcDisp(e.src) }) : null,
+      e.note ? el('p', { class: 'note xtra', text: noteDisp(e.note) }) : null,
+      e.src ? el('p', { class: 'note xtra', text: tt('Quelle: ', 'Source: ') + srcDisp(e.src) }) : null,
       missing(e) ? el('p', { class: 'note', text: tt('Bei der Prüfung am ', 'Not found at the check on ') + (isoToDe(missing(e).seit) || '') + tt(' nicht mehr gefunden. Bitte beim Veranstalter prüfen.', '. Please check with the organiser.') }) : null,
-      checkedText(e) ? el('p', { class: 'note', text: checkedText(e) }) : null,
+      checkedText(e) ? el('p', { class: 'note xtra', text: checkedText(e) }) : null,
       el('div', { class: 'btns' }, btns)
     ]);
     var art = el('article', { class: 'card', id: 'ev-' + e.id }, [stub, body]);
     if (state.active === e.id) art.classList.add('on');
+    setCard(art, e.id, !!offen[e.id]);
     return art;
   }
 
@@ -2278,9 +2616,7 @@ a { color: inherit; }
     if (!list.length) {
       box.appendChild(el('div', { class: 'empty' }, [
         el('p', { text: state.onlyMine && !state.qTok.length && !rangeOn() ? NOTHING_SAVED : (state.qTok.length || rangeOn()) ? tt('Zu deiner Suche gibt es nichts. Ändere Zeitraum, Suchtext oder Filter.', 'Nothing matches your search. Change the dates, search text or filters.') : state.onlyNew ? tt('Seit deinem letzten Besuch ist nichts Neues dazugekommen.', 'Nothing new has been added since your last visit.') : tt('Auf dieser Frequenz kommt gerade nichts rein.', 'Nothing is coming in on this frequency right now.') }),
-        el('button', { type: 'button', class: 'pill', text: tt('Filter zurücksetzen', 'Reset filters'), onclick: function () {
-          state.month = -1; state.style = 0; state.kindSel = 0; state.country = 0; state.radius = 0; state.onlyMine = false; state.onlyNew = false; state.from = ''; state.to = ''; state.qRaw = ''; state.qTok = []; state.active = null; refresh();
-        } })
+        el('button', { type: 'button', class: 'pill', text: tt('Filter zurücksetzen', 'Reset filters'), onclick: resetAll })
       ]));
       return;
     }
@@ -2320,8 +2656,10 @@ a { color: inherit; }
     Array.prototype.forEach.call(document.querySelectorAll('.card'), function (c) {
       c.classList.toggle('on', c.id === 'ev-' + id);
     });
+    if ($('ev-' + id)) setCard($('ev-' + id), id, true);
     map.setActive(id);
     if (fromCard) {
+      setMap(true);
       map.focusOn(id);
       var mb = $('map').getBoundingClientRect();
       if (mb.top < 0 || mb.bottom > window.innerHeight) $('map').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2342,7 +2680,7 @@ a { color: inherit; }
     }
     lastList = list;
     updateHome();
-    updateDial(list);
+    updateDial();
     updateKnobs();
     updateMineBtn();
     updateMinePanel();
@@ -2352,13 +2690,9 @@ a { color: inherit; }
     nb.hidden = newCount === 0 && !state.onlyNew;
     nb.textContent = tt('✨ Nur Neues (', '✨ New only (') + newCount + ')';
     nb.setAttribute('aria-pressed', state.onlyNew ? 'true' : 'false');
-    $('status').textContent = state.onlyMine ? (list.length ? list.length + plural(list.length, ' gemerktes Event (alle Monate)', ' gemerkte Events (alle Monate)', ' saved event (all months)', ' saved events (all months)') : tt('Noch nichts gemerkt', 'Nothing saved yet'))
-      : state.onlyNew ? (list.length ? list.length + plural(list.length, ' neues Event seit deinem letzten Besuch (alle Monate)', ' neue Events seit deinem letzten Besuch (alle Monate)', ' new event since your last visit (all months)', ' new events since your last visit (all months)') : tt('Nichts Neues', 'Nothing new'))
-      : list.length ? list.length + plural(list.length, ' Event auf dieser Frequenz', ' Events auf dieser Frequenz', ' event on this frequency', ' events on this frequency') : tt('Keine Treffer', 'No matches');
-    var sfx = [];
-    if (rangeOn()) sfx.push(rangeLabel());
-    if (state.qRaw) sfx.push(quote(state.qRaw));
-    if (sfx.length) $('status').textContent += ' · ' + sfx.join(' · ');
+    $('status').textContent = state.onlyMine ? (list.length ? list.length + plural(list.length, ' gemerktes Event', ' gemerkte Events', ' saved event', ' saved events') : tt('Noch nichts gemerkt', 'Nothing saved yet'))
+      : state.onlyNew ? (list.length ? list.length + plural(list.length, ' neues Event', ' neue Events', ' new event', ' new events') : tt('Nichts Neues', 'Nothing new'))
+      : list.length ? list.length + plural(list.length, ' Event', ' Events', ' event', ' events') : tt('Keine Treffer', 'No matches');
 
     var extra = events.filter(function (e) { return matches(e, true, true) && (e.kind === 'course' || e.kind === 'tribute'); }).length;
     var ex = $('extras');
@@ -2366,17 +2700,14 @@ a { color: inherit; }
     var swingIdx = styleOpts.indexOf('Swing');
     var dance = (!state.onlyMine && !state.onlyNew && !state.qTok.length && state.style === 0 && swingIdx > 0) ? events.filter(function (e) { return e.dance && matches(e, true, false, true); }).length : 0;
     var showExtra = extra && !state.onlyMine && KIND_OPTS[state.kindSel].kinds.indexOf('course') < 0;
+    if (showExtra || dance) ex.appendChild(el('span', { text: tt('Dazu:', 'Plus:') }));
     if (showExtra) {
-      ex.appendChild(el('div', { class: 'xrow' }, [
-        el('span', { text: tt('Dazu gibt es ' + extra + (extra === 1 ? ' Extra' : ' Extras') + ' (Kurse und Tribute-Shows).', 'Plus ' + extra + (extra === 1 ? ' extra' : ' extras') + ' (courses and tribute shows).') }),
-        el('button', { type: 'button', class: 'pill', text: tt('Extras anzeigen', 'Show extras'), onclick: function () { state.kindSel = 3; state.active = null; refresh(); } })
-      ]));
+      ex.appendChild(el('button', { type: 'button', class: 'pill', onclick: function () { state.kindSel = 3; state.active = null; refresh(); } },
+        [extra + plural(extra, ' Extra', ' Extras', ' extra', ' extras'), el('span', { class: 'lg', text: tt(' (Kurse, Tribute-Shows)', ' (courses, tribute shows)') })]));
     }
     if (dance) {
-      ex.appendChild(el('div', { class: 'xrow' }, [
-        el('span', { text: tt('Dazu gibt es ' + dance + ' Swing-Tanztermine (Lindy Hop, Balboa, Charleston, Blues).', 'Plus ' + dance + ' swing dance events (Lindy Hop, Balboa, Charleston, Blues).') }),
-        el('button', { type: 'button', class: 'pill', text: tt('Swing-Tanz anzeigen', 'Show swing dancing'), onclick: function () { state.style = swingIdx; state.active = null; refresh(); } })
-      ]));
+      ex.appendChild(el('button', { type: 'button', class: 'pill', title: 'Lindy Hop, Balboa, Charleston, Blues', onclick: function () { state.style = swingIdx; state.active = null; refresh(); } },
+        [dance + tt(' × Swing-Tanz', ' × swing dance')]));
     }
     ex.hidden = !(showExtra || dance);
 
@@ -2387,7 +2718,8 @@ a { color: inherit; }
   /* ---------- Start ---------- */
   map = createMap($('map'), {
     onSelect: function (id) { selectEvent(id, false); },
-    onTiles: function (ok) { $('mapNote').hidden = ok; }
+    onTiles: function (ok) { $('mapNote').hidden = ok; },
+    onWidth: function () { if (state.active) map.focusOn(state.active); } /* nach dem Drehen wieder das gewählte Event zeigen */
   });
   (function () { /* Fußzeile: Datum der letzten Gesamt-Recherche aus pruefung.js */
     var d = isoToDe(PRUEFUNG.stand), f = document.querySelector('.foot');
@@ -2419,6 +2751,7 @@ a { color: inherit; }
   buildHome();
   renderPending();
   buildMinePanel();
+  buildHandy();
   refresh();
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
