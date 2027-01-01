@@ -1,9 +1,10 @@
 /*
   ROCKABILLY RADAR – Kartenpunkte zu den Adressen suchen
-  Liest die kommenden Termine, fragt jeden Veranstaltungsort EINMAL bei OpenStreetMap (Nominatim) ab
+  Nimmt die kommenden Termine, deren Punkt nur auf der Stadtmitte sitzt (Hinweis „(Stadtkoordinate)“), fragt jeden Veranstaltungsort EINMAL bei OpenStreetMap (Nominatim) ab
   und schreibt alle Treffer nach punkte/treffer.json. Ändert selbst keine Termine: Die Treffer werden danach geprüft.
   Regeln des Dienstes: höchstens eine Anfrage pro Sekunde, eigene Kennung, Quelle nennen (© OpenStreetMap-Mitwirkende).
-  Aufruf: node punkte/finde-punkte.mjs
+  Aufruf: node punkte/finde-punkte.mjs          (nur Termine mit „(Stadtkoordinate)“)
+          node punkte/finde-punkte.mjs --alle   (alle kommenden Termine mit Veranstaltungsort)
 */
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -16,9 +17,9 @@ const ctx = vm.createContext({ window: w });
 for (const f of ['events.js', 'events-country-1.js', 'events-country-2.js', 'events-country-3.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx);
 const heute = new Date().toISOString().slice(0, 10);
 const liste = [
-  ...w.RR_EVENTS.map((e) => ({ end: e.end || e.start, city: e.city, venue: e.venue, land: e.countryName, lat: e.lat, lng: e.lng })),
-  ...w.RR_MORE.map((r) => ({ end: r[1] || r[0], city: r[3], venue: r[4], land: r[12] || 'Deutschland', lat: r[10], lng: r[11] })),
-].filter((e) => e.venue && e.end >= heute);
+  ...w.RR_EVENTS.map((e) => ({ end: e.end || e.start, city: e.city, venue: e.venue, note: e.note, land: e.countryName, lat: e.lat, lng: e.lng })),
+  ...w.RR_MORE.map((r) => ({ end: r[1] || r[0], city: r[3], venue: r[4], note: r[14], land: r[12] || 'Deutschland', lat: r[10], lng: r[11] })),
+].filter((e) => e.venue && e.end >= heute && (process.argv.includes('--alle') || /Stadtkoordinate/.test(e.note || '')));
 
 const orte = new Map();
 for (const e of liste) { const k = e.venue + '|' + e.city; if (!orte.has(k)) orte.set(k, e); }

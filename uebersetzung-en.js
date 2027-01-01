@@ -100,6 +100,52 @@ window.RR_EN = {
 
   /* Hinweise zu Terminen (Feld "note"). Einfache Hinweise wie "Beginn 20:00 Uhr" übersetzt die App selbst. */
   notes: {
+    "Kartenreservierung: 03774 505851. Konzerttermin laut Homepage der Band.":
+      "Ticket reservation: 03774 505851. Concert date per the band's website.",
+    "Shotgun Jones spielt laut Homepage der Band. Die Seite nennt „US Car & Bike Evolution, F60“. Bitte den Ort beim Veranstalter prüfen.":
+      "Shotgun Jones play, per the band's website. The page says “US Car & Bike Evolution, F60”. Please check the venue with the organiser.",
+    "Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Starts 20:00. Concert date per the band's website.",
+    "Beginn 11:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Starts 11:00. Concert date per the band's website.",
+    "Einlass 18:30 Uhr, Beginn 19:00 Uhr. Mit den Boogie Banausen und DJ Boogiejunkie.":
+      "Doors 18:30, starts 19:00. With the Boogie Banausen and DJ Boogiejunkie.",
+    "26. Ausgabe. Party am Samstag, 4. September, im großen Lindensaal.":
+      "26th edition. Party on Saturday, 4 September, in the large Lindensaal hall.",
+    "20:00–24:00 Uhr, DJ Marcus, Eintritt 10 €. Um 19:30 Uhr kostenloser Crashkurs für Einsteiger. Boogie und Swing gemischt auf einer Tanzfläche.":
+      "20:00–24:00, DJ Marcus, admission €10. Free crash course for beginners at 19:30. Boogie and swing mixed on one dance floor.",
+    "Einlass 18:00 Uhr, Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Doors 18:00, starts 20:00. Concert date per the band's website.",
+    "Ausverkauft. Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Sold out. Starts 20:00. Concert date per the band's website.",
+    "Ausverkauft. Beginn 17:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Sold out. Starts 17:00. Concert date per the band's website.",
+    "Gastauftritt bei „Frau Jahnke hat eingeladen“. Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Guest appearance at “Frau Jahnke hat eingeladen”. Starts 20:00. Concert date per the band's website.",
+    "Beginn 18:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Starts 18:00. Concert date per the band's website.",
+    "Beginn 21:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Starts 21:00. Concert date per the band's website.",
+    "Ticketverkauf ab 05.01.2027. Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Tickets on sale from 5 January 2027. Starts 20:00. Concert date per the band's website.",
+    "Ticketverkauf ab 23.02.2027. Konzerttermin laut Homepage der Band.":
+      "Tickets on sale from 23 February 2027. Concert date per the band's website.",
+    "Weihnachtskonzert. Beginn 19:30 Uhr. Konzerttermin laut Homepage der Band.":
+      "Christmas concert. Starts 19:30. Concert date per the band's website.",
+    "Weihnachtskonzert. Beginn 18:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Christmas concert. Starts 18:00. Concert date per the band's website.",
+    "Weihnachtskonzert. Konzerttermin laut Homepage der Band.":
+      "Christmas concert. Concert date per the band's website.",
+    "Weihnachtskonzert. Beginn 16:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Christmas concert. Starts 16:00. Concert date per the band's website.",
+    "Beginn 19:30 Uhr. Uhrzeit laut Eventim.":
+      "Starts 19:30. Time according to Eventim.",
+    "Einlass 18:30 Uhr, Beginn 20:00 Uhr. Vorher Lindy-Hop-Schnupperkurs von 19:30 bis 20:00 Uhr. Vorverkauf 30 € (Soli 25 €, Sponsor 35 €), Abendkasse 35 €. Karten montags ab 18:15 Uhr im Subbotnik.":
+      "Doors 6:30 pm, start 8 pm. Lindy Hop taster class beforehand, 7:30 to 8 pm. Advance tickets €30 (solidarity €25, sponsor €35), €35 at the door. Tickets on Mondays from 6:15 pm at Subbotnik.",
+    "Beginn 19:30 Uhr. Eintritt 25 €. Konzerttermin laut Homepage der Band.":
+      "Starts 19:30. Admission €25. Concert date per the band's website.",
+    "Beginn 12:00 Uhr. Konzerttermin laut Homepage der Band.":
+      "Starts 12:00. Concert date per the band's website.",
     "Einlass 18:30 Uhr, Beginn 20:00 Uhr. Vorher Lindy-Hop-Schnupperkurs von 19:30 bis 20:00 Uhr. Vorverkauf 30 € (Soli 25 €, Sponsor 35 €), Abendkasse 35 €. Karten montags ab 18:15 Uhr im Subbotnik. (Stadtkoordinate)":
       "Doors 6:30 pm, start 8 pm. Lindy Hop taster class beforehand, 7:30 to 8 pm. Advance tickets €30 (solidarity €25, sponsor €35), €35 at the door. Tickets on Mondays from 6:15 pm at Subbotnik. (pin at city centre)",
     "Einlass 18:30 Uhr, Beginn 19:30 Uhr. Kostenloser Schnupperkurs Rockabilly-Jive von 17:30 bis 18:30 Uhr. Reservierung beim Veranstalter The Shaking Boogies.":

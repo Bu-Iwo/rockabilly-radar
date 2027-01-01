@@ -37,6 +37,7 @@ Die Hauptsitzung ist die **Leitstelle**: Sie nimmt den Auftrag an, verteilt ihn,
 - `uebersetzung-en.js`: englische Texte.
 - `abruf/quellen.json`: Seiten, die der wöchentliche Abruf auf GitHub liest. Ergebnis im Zweig `abruf-daten`.
 - `plz.js` (`RR_PLZ`): Postleitzahlen und Orte für die Ortseingabe (D, A, CH). Wird aus GeoNames erzeugt (`plz/erzeuge-plz.mjs`, Workflow „PLZ-Daten", Ergebnis als Zweig `plz-daten-…` mit Pull Request). Nicht von Hand ändern, nicht in der Sonntags-Pflege anfassen.
+- `punkte/finde-punkte.mjs` (Workflow „Kartenpunkte“, von Hand starten): sucht für Termine mit „(Stadtkoordinate)“ den genauen Punkt bei OpenStreetMap. Ergebnis als Zweig `punkte-treffer-…`. Treffer immer prüfen (richtiger Ort, Straße und Hausnummer oder Name des Hauses), erst dann eintragen und „(Stadtkoordinate)“ entfernen. Findet ein neuer Termin in einem Haus statt, das schon in den Daten steht, dessen Punkt übernehmen.
 - Jeder Termin braucht `lat` und `lng` (auch bei Ausland), sonst stimmen Umkreis und Sortierung nach Entfernung nicht.
 
 ## Feste Regeln
