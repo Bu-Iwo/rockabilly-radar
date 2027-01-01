@@ -9,6 +9,7 @@
             Beispiel: "jukeboxstompers.de": "2026-12-27"
   termine   Termine, die beim Veranstalter geprüft wurden. Der Schlüssel ist die id des Termins.
             art "veranstalter" = erscheint als "Termin bestätigt" und "beim Veranstalter geprüft".
+            art "kalender" = eigenes Prüfdatum, der Status bleibt wie beim Termin (Kalender, Band- oder Ticketseite gelesen).
             Beispiel: "rockin-race-2027": { datum: "2026-11-29", art: "veranstalter" }
 
   fehlt     Termine, die bei der letzten Prüfung in ihrer Quelle nicht mehr gefunden wurden. Die App zeigt sie weiter an, aber mit der
@@ -164,6 +165,36 @@ window.RR_PRUEFUNG = {
     "x-vc-20270102-muenchen-snowball-session": { datum: "2026-12-27", art: "veranstalter" },
     "sc-20261231-muenchen-silvester-party-im-vintage": { datum: "2026-12-27", art: "veranstalter" },
     "sc-20270527-konstanz-lakedance": { datum: "2026-12-27", art: "veranstalter" },
+    "x-wh-20270129-berlin-the-blue-velvets": { datum: "2027-01-01", art: "veranstalter" },
+    "x-bd-20270130-bautzen-the-firebirds": { datum: "2027-01-01", art: "kalender" },
+    "x-ga-20270227-weinboehla-goldene-20er-jahre-party": { datum: "2027-01-01", art: "kalender" },
+    "js-50er-jahre-party-ostrau-2027": { datum: "2026-12-27", art: "kalender" },
+    "x-bd-20270325-pirna-wirtschaftswunder-band": { datum: "2027-01-01", art: "kalender" },
+    "x-bd-20270501-dresden-elbonautics": { datum: "2027-01-01", art: "kalender" },
+    "x-bd-20270508-weissenfels-us-car-meeting": { datum: "2027-01-01", art: "kalender" },
+    "x-bd-20270509-radebeul-shotgun-jones": { datum: "2026-12-27", art: "kalender" },
+    "x-bd-20270521-weinboehla-wirtschaftswunder-band": { datum: "2027-01-01", art: "kalender" },
+    "x-bd-20270529-dippoldiswalde-elbonautics": { datum: "2027-01-01", art: "kalender" },
+    "x-bd-20270625-dresden-elbonautics": { datum: "2027-01-01", art: "kalender" },
+    "x-bd-20270629-meissen-ray-collins": { datum: "2026-12-27", art: "kalender" },
+    "x-mn-20270723-dresden-harley-days": { datum: "2027-01-01", art: "kalender" },
+    "x-bd-20270807-sinsheim-us-car-treffen": { datum: "2026-12-27", art: "kalender" },
+    "x-bd-20270828-coswig-elbonautics": { datum: "2027-01-01", art: "kalender" },
+    "x-bd-20271003-dresden-elbonautics": { datum: "2027-01-01", art: "kalender" },
+    "x-bd-20271113-wernigerode-elbonautics": { datum: "2027-01-01", art: "kalender" },
+    "w-20270115-costa-del-swing": { datum: "2027-01-01", art: "kalender" },
+    "w-20270202-2965": { datum: "2027-01-01", art: "kalender" },
+    "w-20270430-1903": { datum: "2027-01-01", art: "kalender" },
+    "w-20270505-elsass-rock-jive": { datum: "2027-01-01", art: "veranstalter" },
+    "w-20270507-3090": { datum: "2027-01-01", art: "kalender" },
+    "w-20270528-2812": { datum: "2027-01-01", art: "kalender" },
+    "w-20270602-2807": { datum: "2027-01-01", art: "kalender" },
+    "w-20270717-3801": { datum: "2027-01-01", art: "kalender" },
+    "w-20270901-2516": { datum: "2027-01-01", art: "kalender" },
+    "x-bd-20270618-lichterfeld-schacksdorf-us-car-bike-evolution-mi": { datum: "2027-01-01", art: "kalender" },
+    "x-ra-20270109-berlin-memphis-flash-b-day-bash": { datum: "2026-12-27", art: "kalender" },
+    "x-bd-20270313-berlin-ray-collins": { datum: "2027-01-01", art: "kalender" },
+    "x-bd-20270305-valkeakoski-cherry-casino": { datum: "2027-01-01", art: "kalender" },
   },
   fehlt: {
   }
