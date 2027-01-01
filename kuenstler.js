@@ -625,9 +625,9 @@ window.RR_KUENSTLER = {
    "alias": [
     "LenneBrothers Band"
    ],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.lennebrothersband.de",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 5,
    "stil": [
@@ -640,7 +640,8 @@ window.RR_KUENSTLER = {
     "Deutschland",
     "Großbritannien"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine als Text lesbar.",
+   "terminseite": "https://www.lennebrothersband.de/index.php?option=com_content&view=article&id=2&Itemid=102"
   },
   {
    "name": "Nashville",
@@ -974,20 +975,21 @@ window.RR_KUENSTLER = {
   },
   {
    "name": "Bloodsucking Zombies from Outer Space",
-   "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "alias": [
+    "BZFOS"
+   ],
+   "homepage": "https://www.zombies.at",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 2,
    "stil": [
     "Rockabilly"
    ],
    "land": [
-    "Deutschland",
     "Österreich"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine stehen auf der Startseite. Kürzel BZFOS."
   },
   {
    "name": "Bonny Tones",
@@ -1127,7 +1129,7 @@ window.RR_KUENSTLER = {
   {
    "name": "Jelly Roll",
    "alias": [],
-   "homepage": "",
+   "homepage": "https://jellyroll615.com",
    "lesbar": "offen",
    "geprueft": "",
    "naechste": "",
@@ -1136,15 +1138,15 @@ window.RR_KUENSTLER = {
     "Country"
    ],
    "land": [
-    "Deutschland"
+    "USA"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Seite noch nicht geprüft."
   },
   {
    "name": "Juke West & The Band",
    "alias": [],
    "homepage": "",
-   "lesbar": "offen",
+   "lesbar": "nur-facebook",
    "geprueft": "",
    "naechste": "",
    "termine": 2,
@@ -1154,7 +1156,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Nur Facebook bekannt (nicht lesbar). Eigene Homepage suchen."
   },
   {
    "name": "Little Roadhouse",
@@ -1207,9 +1209,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Nicolle Rochelle",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://nicollerochelle.com",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 2,
    "stil": [
@@ -1220,7 +1222,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Schweiz"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine auf der Startseite stehen ohne Jahreszahl, Datum immer gegenprüfen."
   },
   {
    "name": "Pick Up Ramblers",
@@ -1324,7 +1326,7 @@ window.RR_KUENSTLER = {
   {
    "name": "The Big Five",
    "alias": [],
-   "homepage": "",
+   "homepage": "https://www.thebigfiveswing.com",
    "lesbar": "offen",
    "geprueft": "",
    "naechste": "",
@@ -1335,25 +1337,25 @@ window.RR_KUENSTLER = {
     "Charleston"
    ],
    "land": [
-    "Schweiz"
+    "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Band aus Berlin. Seite noch nicht geprüft."
   },
   {
    "name": "The Ridin' Dudes",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.theridindudes.com",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 2,
    "stil": [
     "Country"
    ],
    "land": [
-    "Deutschland"
+    "Österreich"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine stehen auf der Startseite."
   },
   {
    "name": "The Washboard Union",
@@ -1390,9 +1392,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Two Faces",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.twofaces.net",
+   "lesbar": "nein",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 2,
    "stil": [
@@ -1401,7 +1403,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Akustik-Coverband. Seite zeigt keine Termine."
   },
   {
    "name": "Wild Country & Udo G.",
@@ -1635,10 +1637,12 @@ window.RR_KUENSTLER = {
   },
   {
    "name": "Big S",
-   "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "alias": [
+    "Big S. Fullband"
+   ],
+   "homepage": "https://www.bigsmusic.com",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -1647,14 +1651,14 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine stehen auf der Startseite."
   },
   {
    "name": "Big S. Trio",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.bigsmusic.com",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -1663,14 +1667,14 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Gleiche Seite wie Big S."
   },
   {
    "name": "Big T. & Friends",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://thorsten-schmitz.de",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -1679,7 +1683,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine als Text lesbar.",
+   "terminseite": "https://thorsten-schmitz.de/Termine-Tourdates/"
   },
   {
    "name": "Bill Conlon & Juke West & The Band",
@@ -1700,9 +1705,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Black Raven",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://blackraven.de",
+   "lesbar": "nein",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -1712,7 +1717,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Tourbereich vorhanden, Termine nicht als Text lesbar."
   },
   {
    "name": "Bourbon Street Stompers",
@@ -1800,9 +1805,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Catch",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.catch-country.de",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -1811,7 +1816,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine als Text lesbar.",
+   "terminseite": "https://www.catch-country.de/terminplan/catch/countryband"
   },
   {
    "name": "CCR Tribute Band",
@@ -1888,25 +1894,25 @@ window.RR_KUENSTLER = {
   {
    "name": "Cooper Alan",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://cooperalanmusic.com/",
+   "lesbar": "nein",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
     "Country"
    ],
    "land": [
-    "Deutschland"
+    "USA"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Nur ein Eingangsbild lesbar."
   },
   {
    "name": "Country Friends Duo",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://countryfriends-zirndorf.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -1915,7 +1921,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Gleiche Seite wie Country Friends.",
+   "terminseite": "https://countryfriends-zirndorf.de/konzerte"
   },
   {
    "name": "Country Music Award",
@@ -2003,9 +2010,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Daniel T. Coates Band",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://danieltcoates.jimdofree.com/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2014,14 +2021,15 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Terminseite trägt die Jahreszahl im Namen; ändert sie sich, über die Startseite gehen.",
+   "terminseite": "https://danieltcoates.jimdofree.com/schedule-termine-2026-2027/"
   },
   {
    "name": "Daniel T. Coates Duo",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://danieltcoates.jimdofree.com/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2030,7 +2038,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Terminseite trägt die Jahreszahl im Namen; ändert sie sich, über die Startseite gehen.",
+   "terminseite": "https://danieltcoates.jimdofree.com/schedule-termine-2026-2027/"
   },
   {
    "name": "Dee Dee & The Bel Airs",
@@ -2084,7 +2093,7 @@ window.RR_KUENSTLER = {
   {
    "name": "Drew Baldridge",
    "alias": [],
-   "homepage": "",
+   "homepage": "https://drewbaldridgemusic.com/",
    "lesbar": "offen",
    "geprueft": "",
    "naechste": "",
@@ -2093,15 +2102,15 @@ window.RR_KUENSTLER = {
     "Country"
    ],
    "land": [
-    "Deutschland"
+    "USA"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Seite noch nicht geprüft."
   },
   {
    "name": "Dynamite Dudes",
    "alias": [],
    "homepage": "",
-   "lesbar": "offen",
+   "lesbar": "nur-facebook",
    "geprueft": "",
    "naechste": "",
    "termine": 1,
@@ -2114,7 +2123,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Nur Facebook bekannt (nicht lesbar). Eigene Homepage suchen."
   },
   {
    "name": "Fairschärft",
@@ -2135,9 +2144,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Federolfs Syncopators",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.immofederolf.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2148,7 +2157,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Seite von Immo Federolf. Die Termine nennen jeweils die Besetzung.",
+   "terminseite": "https://www.immofederolf.de/termine"
   },
   {
    "name": "Flaggstaff",
@@ -2268,7 +2278,7 @@ window.RR_KUENSTLER = {
   {
    "name": "Heiligensetzer Boogie Trio",
    "alias": [],
-   "homepage": "",
+   "homepage": "https://mh-piano.de/",
    "lesbar": "offen",
    "geprueft": "",
    "naechste": "",
@@ -2279,7 +2289,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Seite ließ sich am 01.01.2027 nicht abrufen."
   },
   {
    "name": "IKS Bigband",
@@ -2319,8 +2329,10 @@ window.RR_KUENSTLER = {
   },
   {
    "name": "Jake Calypso Trio",
-   "alias": [],
-   "homepage": "",
+   "alias": [
+    "Jake Calypso"
+   ],
+   "homepage": "https://www.jakecalypso.com",
    "lesbar": "offen",
    "geprueft": "",
    "naechste": "",
@@ -2330,9 +2342,9 @@ window.RR_KUENSTLER = {
     "Rockabilly"
    ],
    "land": [
-    "Deutschland"
+    "Frankreich"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Seite noch nicht geprüft."
   },
   {
    "name": "Jeepers Creepers",
@@ -2401,9 +2413,9 @@ window.RR_KUENSTLER = {
   {
    "name": "JugendJazzOrchester Saar",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.lmr-saar.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2413,7 +2425,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Seite des Landesmusikrats, im Aufbau. Termine stehen auf der Startseite."
   },
   {
    "name": "Kämmerling Jazz Quartett",
@@ -2440,9 +2452,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Kapelle Federolf",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.immofederolf.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2452,7 +2464,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Seite von Immo Federolf. Die Termine nennen jeweils die Besetzung.",
+   "terminseite": "https://www.immofederolf.de/termine"
   },
   {
    "name": "Keep Calm",
@@ -2636,9 +2649,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Mountain Music Band",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.mountainmusicband.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2647,7 +2660,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine stehen auf der Startseite."
   },
   {
    "name": "New Hot Club of Zurich",
@@ -2669,9 +2682,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Pepi's Crew",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.pepihug.ch/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2680,7 +2693,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Schweiz"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine als Text lesbar.",
+   "terminseite": "https://www.pepihug.ch/TOUR/"
   },
   {
    "name": "Ramblin' Boots",
@@ -2734,9 +2748,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Ray Allen",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://c-a-t-enterprises.de",
+   "lesbar": "nein",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2746,7 +2760,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Gleicher Künstler wie Ray Allen and Band. Seite sperrt automatisches Lesen, nicht abrufen."
   },
   {
    "name": "Red River Band",
@@ -2767,9 +2781,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Reverent Juke",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://reverentjuke.be/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2778,14 +2792,16 @@ window.RR_KUENSTLER = {
     "Charleston"
    ],
    "land": [
-    "Deutschland"
+    "Belgien"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Band aus Belgien. Seite lesbar, am 01.01.2027 ohne Termine."
   },
   {
    "name": "Revolutionaires",
-   "alias": [],
-   "homepage": "",
+   "alias": [
+    "The Revolutionaires"
+   ],
+   "homepage": "https://revolutionaires.co.uk",
    "lesbar": "offen",
    "geprueft": "",
    "naechste": "",
@@ -2795,16 +2811,16 @@ window.RR_KUENSTLER = {
     "Rockabilly"
    ],
    "land": [
-    "Deutschland"
+    "Großbritannien"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Adresse laut Ents24, Seite noch nicht geprüft."
   },
   {
    "name": "Riffmen'n'Groove",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.riffmengroove.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2813,7 +2829,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine als Text lesbar.",
+   "terminseite": "https://www.riffmengroove.de/termine/"
   },
   {
    "name": "Ronny Nash",
@@ -2850,7 +2867,7 @@ window.RR_KUENSTLER = {
   {
    "name": "Ryan Eden",
    "alias": [],
-   "homepage": "",
+   "homepage": "https://ryaneden.wixsite.com/ryaneden",
    "lesbar": "offen",
    "geprueft": "",
    "naechste": "",
@@ -2861,7 +2878,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Zuordnung unsicher: Hardrock-Coverband aus Niederbayern, keine Termine eingetragen."
   },
   {
    "name": "Saddle n' Boots",
@@ -2898,9 +2915,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Skyline Riders",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.skylineriders.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2909,7 +2926,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine als Text lesbar.",
+   "terminseite": "https://www.skylineriders.de/tour.htm"
   },
   {
    "name": "Solitary Man & Pascal Goldt",
@@ -2962,9 +2980,9 @@ window.RR_KUENSTLER = {
   {
    "name": "Syncopation Society Orchestra",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://syncopation.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -2975,7 +2993,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Seite des Berliner Kollektivs, am 01.01.2027 ohne Termine."
   },
   {
    "name": "T-Bone-Country",
@@ -3079,9 +3097,9 @@ window.RR_KUENSTLER = {
   {
    "name": "The County Boys",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://thecountyboys.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -3090,14 +3108,15 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine als Text lesbar.",
+   "terminseite": "https://thecountyboys.de/tour/"
   },
   {
    "name": "The Crown Jewels",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.thecrownjewels.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -3106,7 +3125,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine stehen auf der Startseite."
   },
   {
    "name": "The Groovy Four",
@@ -3163,7 +3182,7 @@ window.RR_KUENSTLER = {
    "name": "The Open Range",
    "alias": [],
    "homepage": "",
-   "lesbar": "offen",
+   "lesbar": "nur-facebook",
    "geprueft": "",
    "naechste": "",
    "termine": 1,
@@ -3173,7 +3192,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Nur Facebook bekannt (nicht lesbar). Eigene Homepage suchen."
   },
   {
    "name": "The Rockin' Rudolphs",
@@ -3194,9 +3213,9 @@ window.RR_KUENSTLER = {
   {
    "name": "The Satelliters",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.thesatelliters.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -3206,14 +3225,14 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "60er-Garage. Termine stehen auf der Startseite."
   },
   {
    "name": "The Spikes",
    "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.the-spikes.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 1,
    "stil": [
@@ -3225,7 +3244,8 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Noch keine Adresse. Homepage suchen."
+   "hinweis": "Termine als Text lesbar.",
+   "terminseite": "https://www.the-spikes.de/veranstaltungen"
   },
   {
    "name": "The Spirit of the Twenties",
@@ -5273,9 +5293,9 @@ window.RR_KUENSTLER = {
    "alias": [
     "Smokestack Lightning"
    ],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://www.smokestacklightnin.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 0,
    "stil": [
@@ -5285,8 +5305,9 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Band aus Nürnberg. Noch keine Adresse. Homepage suchen.",
-   "von": "nutzer"
+   "hinweis": "Band aus Nürnberg. Die Terminseite enthält trotz 2026 im Namen auch 2027; ändert sich die Adresse, über die Startseite gehen.",
+   "von": "nutzer",
+   "terminseite": "https://www.smokestacklightnin.de/tourdates_2026/"
   },
   {
    "name": "The Swingin' Bluebirds",
