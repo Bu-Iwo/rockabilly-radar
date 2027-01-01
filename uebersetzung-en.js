@@ -108,8 +108,8 @@ window.RR_EN = {
 
   /* Hinweise zu Terminen (Feld "note"). Einfache Hinweise wie "Beginn 20:00 Uhr" übersetzt die App selbst. */
   notes: {
-    "Freitag Einlass ab 17:00 Uhr, erste Band gegen 18:30 Uhr. Samstag und Sonntag Einlass 11:00 Uhr, erste Band ca. 12:00 Uhr. Festivalticket für 3 Tage 90 € bis 28.02.2027, danach 100 €, ab 18.08. 110 €. Auch Tageskarten und Stellplätze. Die Bands für 2027 stehen noch nicht fest.":
-      "Friday doors from 5 pm, first band around 6:30 pm. Saturday and Sunday doors 11 am, first band around noon. 3-day festival ticket €90 until 28 Feb 2027, then €100, from 18 Aug €110. Day tickets and camping pitches also available. The bands for 2027 have not been announced yet.",
+    "Freitag Einlass ab 17:00 Uhr, erste Band gegen 18:30 Uhr. Samstag und Sonntag Einlass 11:00 Uhr, erste Band ca. 12:00 Uhr. Festivalticket für 3 Tage 90 € bis 28.02.2027, danach 100 €, ab 18.08. 110 €. Auch Tageskarten und Stellplätze. The Firebirds spielen am Samstag um 20:00 Uhr (laut Band), weitere Bands stehen noch nicht fest.":
+      "Friday doors from 5 pm, first band around 6:30 pm. Saturday and Sunday doors 11 am, first band around noon. 3-day festival ticket €90 until 28 Feb 2027, then €100, from 18 Aug €110. Day tickets and camping pitches also available. The Firebirds play on Saturday at 20:00 (according to the band); further bands have not been announced yet.",
     "Kartenreservierung: 03774 505851. Konzerttermin laut Homepage der Band.":
       "Ticket reservation: 03774 505851. Concert date per the band's website.",
     "Shotgun Jones spielt laut Homepage der Band. Die Seite nennt „US Car & Bike Evolution, F60“. Bitte den Ort beim Veranstalter prüfen.":
@@ -436,6 +436,40 @@ window.RR_EN = {
       "Oldies and rock. Please ask beforehand whether the event is open to everyone. (pin at city centre)",
     "Oldies und Rock. Uhrzeit und Preis noch nicht bekannt. Reservierung: 0341 9117158. (Stadtkoordinate)":
       "Oldies and rock. Time and price not announced yet. Reservations: +49 341 9117158. (pin at city centre)",
+    "Sieben Abende: 7., 8., 9., 14., 15., 16. und 17.01.2027, jeweils 19:30 Uhr. Dinnershow. (Stadtkoordinate)":
+      "Seven evenings: 7, 8, 9, 14, 15, 16 and 17 January 2027, each at 19:30. Dinner show. (pin at city centre)",
+    "Beginn 20:30 Uhr. Show für Tänzer und Partygäste. (Stadtkoordinate)":
+      "Starts at 20:30. Show for dancers and party people. (pin at city centre)",
+    "Beginn 20:00 Uhr. Show für Tänzer und Partygäste. (Stadtkoordinate)":
+      "Starts at 20:00. Show for dancers and party people. (pin at city centre)",
+    "Beginn 21:30 Uhr. Show für Tänzer und Partygäste. (Stadtkoordinate)":
+      "Starts at 21:30. Show for dancers and party people. (pin at city centre)",
+    "Beginn 20:15 Uhr. Show für Tänzer und Partygäste. (Stadtkoordinate)":
+      "Starts at 20:15. Show for dancers and party people. (pin at city centre)",
+    "Beginn 20:00 Uhr. Show für Tänzer und Partygäste, mit DJ Christian Bieselt. (Stadtkoordinate)":
+      "Starts at 20:00. Show for dancers and party people, with DJ Christian Bieselt. (pin at city centre)",
+    "Beginn 20:00 Uhr. Konzert mit Hits der 50er und 60er Jahre. (Stadtkoordinate)":
+      "Starts at 20:00. Concert with hits of the 50s and 60s. (pin at city centre)",
+    "Beginn 19:30 Uhr. Show mit Hits der 50er und 60er Jahre. (Stadtkoordinate)":
+      "Starts at 19:30. Show with hits of the 50s and 60s. (pin at city centre)",
+    "Beginn 16:00 Uhr. (Stadtkoordinate)":
+      "Starts at 16:00. (pin at city centre)",
+    "Zwei Abende: 13. und 14.09.2027, jeweils 20:00 Uhr. Jubiläumsshow: 35 Jahre Firebirds, 10 Jahre Boogie Banausen. (Stadtkoordinate)":
+      "Two evenings: 13 and 14 September 2027, each at 20:00. Anniversary show: 35 years of the Firebirds, 10 years of the Boogie Banausen. (pin at city centre)",
+    "Beginn 20:00 Uhr. Jubiläumsshow: 35 Jahre Firebirds, 10 Jahre Boogie Banausen. (Stadtkoordinate)":
+      "Starts at 20:00. Anniversary show: 35 years of the Firebirds, 10 years of the Boogie Banausen. (pin at city centre)",
+    "Beginn 20:15 Uhr. (Stadtkoordinate)":
+      "Starts at 20:15. (pin at city centre)",
+    "Vier Abende: 19., 20., 26. und 27.11.2027, jeweils 19:30 Uhr. Dinnershow. (Stadtkoordinate)":
+      "Four evenings: 19, 20, 26 and 27 November 2027, each at 19:30. Dinner show. (pin at city centre)",
+    "Beginn 20:00 Uhr laut Band, 19:30 Uhr laut Ticketportal. (Stadtkoordinate)":
+      "Starts at 20:00 according to the band, 19:30 according to the ticket site. (pin at city centre)",
+    "Beginn 20:00 Uhr. Die Band nennt das Carlowitz Congresscenter, das Ticketportal den Großen Saal der Stadthalle. (Stadtkoordinate)":
+      "Starts at 20:00. The band names the Carlowitz Congresscenter, the ticket site the large hall of the Stadthalle. (pin at city centre)",
+    "Zwei Abende: 30.05.2027 um 18:00 Uhr und 31.05.2027 um 19:30 Uhr. Karten ab 46 €.":
+      "Two evenings: 30 May 2027 at 18:00 and 31 May 2027 at 19:30. Tickets from €46.",
+    "Beginn 19:30 Uhr laut Band, laut Watzke ab 18:00 Uhr. Eintritt 39,50 €, online zuzüglich Gebühr. (Stadtkoordinate)":
+      "Starts at 19:30 according to the band, from 18:00 according to Watzke. Admission €39.50, plus a fee online. (pin at city centre)",
     "Oldies und Rock, von 10:00 bis etwa 18:00 Uhr, mit Bierwagen und Grill. Reservierung: 0341 9117158. (Stadtkoordinate)":
       "Oldies and rock, from 10:00 to about 18:00, with beer wagon and barbecue. Reservations: +49 341 9117158. (pin at city centre)",
     "Classic Rock, kein reiner Rock'n'Roll-Abend. Beginn 19:00 Uhr. Eintritt 25,90 €, online zuzüglich Gebühr. (Stadtkoordinate)":
