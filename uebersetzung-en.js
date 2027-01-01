@@ -100,6 +100,8 @@ window.RR_EN = {
 
   /* Hinweise zu Terminen (Feld "note"). Einfache Hinweise wie "Beginn 20:00 Uhr" übersetzt die App selbst. */
   notes: {
+    "Einlass 18:30 Uhr, Beginn 20:00 Uhr. Vorher Lindy-Hop-Schnupperkurs (30 Minuten), Beginn laut Flyer 19:00 Uhr, laut Ankündigung 19:30 Uhr. Vorverkauf 30 € (Soli 25 €, Sponsor 35 €), Abendkasse 35 €. Karten montags ab 18:15 Uhr im Subbotnik. (Stadtkoordinate)":
+      "Doors 6:30 pm, start 8 pm. Lindy Hop taster class beforehand (30 minutes), starting 7 pm according to the flyer, 7:30 pm according to the announcement. Advance tickets €30 (solidarity €25, sponsor €35), €35 at the door. Tickets on Mondays from 6:15 pm at Subbotnik. (pin at city centre)",
     "Einlass 18:30 Uhr, Beginn 19:30 Uhr. Kostenloser Schnupperkurs Rockabilly-Jive von 17:30 bis 18:30 Uhr. Reservierung beim Veranstalter The Shaking Boogies.":
       "Doors 6:30 pm, start 7:30 pm. Free Rockabilly Jive taster class from 5:30 to 6:30 pm. Reservations via the organiser The Shaking Boogies.",
     'Beginn 12:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
