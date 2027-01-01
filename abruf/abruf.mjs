@@ -129,7 +129,9 @@ async function mitBrowser(url) {
   }
   const page = await browser.newPage({ userAgent: UA });
   try {
-    await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+    await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+    // Manche Seiten laden nie ganz zu Ende: dann nach 15 Sekunden mit dem arbeiten, was da ist
+    await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
     return await page.content();
   } finally { await page.close(); }
 }
