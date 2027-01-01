@@ -89,6 +89,20 @@ window.RR_EVENTS = [
     status: "ok",
     note: "Freitag 16.7. ab 19:00 Uhr, Samstag 17.7. 11:00–22:00 Uhr, Sonntag 18.7. 11:00–18:00 Uhr. Vorprogramm am Donnerstag 15.7. um 19:30 Uhr mit Elvis-Film in den Kronen Lichtspielen. Weitere Bands folgen. Pin ungefähr im Kurpark."
   },
+  {
+    id: "rocknroll-festival-ganderkesee-2027", kind: "festival",
+    title: "Rock'n'Roll Festival Ganderkesee",
+    start: "2027-08-20", end: "2027-08-22",
+    city: "Ganderkesee", countryName: "Deutschland",
+    venue: "Flugplatz Ganderkesee, Otto-Lilienthal-Str. 23",
+    lat: 53.0361, lng: 8.5056,
+    styles: ["Rock'n'Roll", "Rockabilly"],
+    features: ["Live-Musik", "Tanzkurse", "Oldtimer", "Vintage-Markt", "Camping"],
+    info: "https://rocknroll-festival.de/",
+    tickets: "https://tickets.rocknroll-festival.de/rnr27/",
+    status: "ok",
+    note: "Freitag Einlass ab 17:00 Uhr, erste Band gegen 18:30 Uhr. Samstag und Sonntag Einlass 11:00 Uhr, erste Band ca. 12:00 Uhr. Festivalticket für 3 Tage 90 € bis 28.02.2027, danach 100 €, ab 18.08. 110 €. Auch Tageskarten und Stellplätze. Die Bands für 2027 stehen noch nicht fest."
+  },
 
   /* ---------- Aus dem Kalender der Jukebox Stompers (jukeboxstompers.de) ---------- */
   { id: "js-sdn-burg-1229", kind: "local", title: "Swing Dance Night", start: "2026-12-29", end: "2026-12-29", city: "Burgstädt", countryName: "Deutschland", venue: "Hotel Goldener Löwe, Burkersdorfer Str. 122", lat: 50.9159, lng: 12.8008, styles: ["Swing", "Boogie"], features: ["Lindy Hop", "Balboa"], info: "https://www.loewe-burgstaedt.de/VORSCHAU-TERMINE-TANZ-2026/", status: "kalender", src: "jukeboxstompers.de", note: "" },

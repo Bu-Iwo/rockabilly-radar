@@ -100,6 +100,8 @@ window.RR_EN = {
 
   /* Hinweise zu Terminen (Feld "note"). Einfache Hinweise wie "Beginn 20:00 Uhr" übersetzt die App selbst. */
   notes: {
+    "Freitag Einlass ab 17:00 Uhr, erste Band gegen 18:30 Uhr. Samstag und Sonntag Einlass 11:00 Uhr, erste Band ca. 12:00 Uhr. Festivalticket für 3 Tage 90 € bis 28.02.2027, danach 100 €, ab 18.08. 110 €. Auch Tageskarten und Stellplätze. Die Bands für 2027 stehen noch nicht fest.":
+      "Friday doors from 5 pm, first band around 6:30 pm. Saturday and Sunday doors 11 am, first band around noon. 3-day festival ticket €90 until 28 Feb 2027, then €100, from 18 Aug €110. Day tickets and camping pitches also available. The bands for 2027 have not been announced yet.",
     "Kartenreservierung: 03774 505851. Konzerttermin laut Homepage der Band.":
       "Ticket reservation: 03774 505851. Concert date per the band's website.",
     "Shotgun Jones spielt laut Homepage der Band. Die Seite nennt „US Car & Bike Evolution, F60“. Bitte den Ort beim Veranstalter prüfen.":
