@@ -497,7 +497,7 @@
    "id": "v-dontforgetyourdancingshoes-eu",
    "url": "https://dontforgetyourdancingshoes.eu/",
    "typ": "veranstalter",
-   "js": false
+   "js": true
   },
   {
    "id": "v-istherehop-ch",
@@ -527,13 +527,13 @@
    "id": "v-yodelhop-at",
    "url": "https://yodelhop.at/",
    "typ": "veranstalter",
-   "js": false
+   "js": true
   },
   {
    "id": "v-familyhop-de",
    "url": "https://www.familyhop.de/",
    "typ": "veranstalter",
-   "js": false
+   "js": true
   },
   {
    "id": "v-veloswingfestival-com",
@@ -659,13 +659,13 @@
    "id": "v-app-lindyharbour-ch",
    "url": "https://app.lindyharbour.ch/",
    "typ": "veranstalter",
-   "js": false
+   "js": true
   },
   {
    "id": "v-lhsb-kb3-swingdance-services",
    "url": "https://lhsb-kb3.swingdance.services/",
    "typ": "veranstalter",
-   "js": false
+   "js": true
   },
   {
    "id": "v-shop-kinoweinheim-de",
@@ -755,7 +755,7 @@
    "id": "v-lh-saarbruecken-swingdance-services",
    "url": "https://lh-saarbruecken.swingdance.services/",
    "typ": "veranstalter",
-   "js": false
+   "js": true
   },
   {
    "id": "v-rattlesnake-saloon-com-programm",
@@ -1338,6 +1338,26 @@
    "url": "https://rockabilly-wildstreak.de/photos-3/",
    "js": false,
    "typ": "veranstalter"
+  },
+  {
+   "id": "b-jumpinup-it-js",
+   "url": "https://www.jumpinup.it",
+   "js": true,
+   "typ": "band"
+  },
+  {
+   "id": "b-rocknrodeo-de-js",
+   "url": "https://www.rocknrodeo.de",
+   "js": true,
+   "typ": "band",
+   "bilder": "."
+  },
+  {
+   "id": "v-rockabilly-wildstreak-flyer-neu",
+   "url": "https://rockabilly-wildstreak.de/photos-3/files/page4-1000-full.html",
+   "js": false,
+   "typ": "veranstalter",
+   "bilder": "."
   }
  ]
 }

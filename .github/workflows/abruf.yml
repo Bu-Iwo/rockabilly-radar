@@ -6,7 +6,12 @@ name: Abruf
 on:
   schedule:
     - cron: '30 10 * * 0'   # Sonntag 10:30 UTC = 11:30 (Winter) bzw. 12:30 (Sommer) deutsche Zeit
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      nur:
+        description: 'Testlauf: nur diese ids lesen (mit Komma getrennt). Leer = alles lesen und speichern.'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -28,9 +33,17 @@ jobs:
         with: { node-version: 20 }
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
+      - name: Texterkennung fuer Programm-Bilder
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-deu imagemagick
       - name: Seiten lesen
+        env:
+          NUR: ${{ inputs.nur }}
         run: PREV=prev REPO=. node abruf/abruf.mjs out
+      - name: Testlauf anzeigen (speichert nichts)
+        if: ${{ inputs.nur != '' }}
+        run: cat out/_index.json; for f in out/*.txt; do echo "##### $f"; head -c 12000 "$f"; done
       - name: Ergebnisse in den Zweig abruf-daten schreiben
+        if: ${{ inputs.nur == '' || inputs.nur == null }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
