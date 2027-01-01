@@ -5201,13 +5201,13 @@ window.RR_KUENSTLER = {
    "name": "The Marvellous Magpies",
    "alias": [],
    "homepage": "",
-   "lesbar": "offen",
+   "lesbar": "nur-facebook",
    "geprueft": "",
    "naechste": "",
    "termine": 0,
    "stil": [],
    "land": [],
-   "hinweis": "Laut Nutzer beim BCB Part 7 in Hohenleipisch am 07.08.2027, noch nicht bestätigt. Homepage suchen.",
+   "hinweis": "Nur Facebook bekannt (nicht lesbar). Laut Nutzer beim BCB Part 7 in Hohenleipisch am 07.08.2027, noch nicht bestätigt.",
    "von": "nutzer"
   },
   {
@@ -5343,16 +5343,19 @@ window.RR_KUENSTLER = {
   },
   {
    "name": "The Mischiefs",
-   "alias": [],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "alias": [
+    "Mischief!"
+   ],
+   "homepage": "https://mischief.nl/Home/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 0,
    "stil": [],
    "land": [],
-   "hinweis": "Noch keine Adresse. Homepage suchen.",
-   "von": "nutzer"
+   "hinweis": "Adresse vom Nutzer. Seite der Band Mischief!, am 01.01.2027 standen dort keine Termine.",
+   "von": "nutzer",
+   "terminseite": "https://mischief.nl/Events/"
   },
   {
    "name": "The Novikents",
@@ -5458,9 +5461,9 @@ window.RR_KUENSTLER = {
    "alias": [
     "WiWu"
    ],
-   "homepage": "",
-   "lesbar": "offen",
-   "geprueft": "",
+   "homepage": "https://wirtschaftswunderband.de/",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 0,
    "stil": [
@@ -5470,7 +5473,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Dresden. Noch keine Adresse. Homepage suchen.",
+   "hinweis": "Dresden. Termine stehen auf der Startseite.",
    "von": "nutzer"
   },
   {

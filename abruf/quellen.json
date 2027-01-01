@@ -1326,6 +1326,18 @@
    "url": "https://www.rockin-resort.nl/rockin-resort/",
    "js": false,
    "typ": "veranstalter"
+  },
+  {
+   "id": "v-rockabilly-wildstreak-de",
+   "url": "https://rockabilly-wildstreak.de/",
+   "js": false,
+   "typ": "veranstalter"
+  },
+  {
+   "id": "v-rockabilly-wildstreak-de-flyer",
+   "url": "https://rockabilly-wildstreak.de/photos-3/",
+   "js": false,
+   "typ": "veranstalter"
   }
  ]
 }
