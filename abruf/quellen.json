@@ -727,8 +727,7 @@
    "id": "v-roadrunners-paradise-de",
    "url": "http://www.roadrunners-paradise.de/",
    "typ": "veranstalter",
-   "js": true,
-   "bilder": "."
+   "js": false
   },
   {
    "id": "v-hasseroeder-burghotel-de",
@@ -1410,6 +1409,13 @@
    "url": "https://honkytonkfive.de",
    "js": true,
    "typ": "band",
+   "bilder": "."
+  },
+  {
+   "id": "v-roadrunners-programm",
+   "url": "http://www.roadrunners-paradise.de/programm.html",
+   "js": false,
+   "typ": "veranstalter",
    "bilder": "."
   }
  ]
