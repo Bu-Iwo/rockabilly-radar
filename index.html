@@ -7,6 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Rockabilly Radar</title>
 <meta name="theme-color" content="#43261a">
+<meta name="color-scheme" content="dark">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -41,6 +42,7 @@
   --f-label: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
   --f-body: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
   color-scheme: dark;
+  color-scheme: only dark; /* Die App ist schon dunkel: Browser sollen die Farben im Dunkelmodus nicht umfärben (Samsung, Chrome) */
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
