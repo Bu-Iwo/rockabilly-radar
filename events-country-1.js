@@ -4,7 +4,7 @@
 
   Jede Zeile ist ein Event:
   [Start, Ende, Titel, Ort, Veranstaltungsort, [Stile], [Besonderes], Art, Info-Link, Ticket-Link, Breite, Länge, Land, Bands, Hinweis]
-  Art: festival = Festival/Großevent, local = lokaler Abend, course = Kurs/Workshop, tribute = Tribute-Show
+  Art: festival = Festival/Großevent, local = lokaler Abend, course = Kurs/Workshop, tribute = Tribute-Show, show = andere Show (Extra)
   Land "" bedeutet Deutschland.
 */
 window.RR_MORE = (window.RR_MORE || []).concat([
