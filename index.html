@@ -165,8 +165,9 @@ a { color: inherit; }
   background: #1c110a; border: 2px solid var(--amber-dim); color: var(--text); font: 600 17px var(--f-body); color-scheme: dark;
 }
 .home input[type="text"]::placeholder { color: var(--text); opacity: .6; }
-.home-pick { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.home-pick { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; outline: none; }
 .home-pick .pill { padding: 8px 14px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.home-pick .pill.leise { background: none; border-style: dashed; font-weight: 400; }
 .geo-msg { flex-basis: 100%; min-width: 0; margin: 0; text-align: center; font-size: 15px; overflow-wrap: anywhere; }
 
 /* Hauptbereich */
@@ -437,11 +438,11 @@ a { color: inherit; }
           <button type="button" class="pill home-del" id="homeDel" aria-label="Ort entfernen" data-en-aria-label="Remove place" hidden>✕</button>
         </div>
         <form id="placeForm" role="search" aria-label="Ort oder PLZ suchen" data-en-aria-label="Search for a place or postcode" autocomplete="off">
-          <input type="text" id="placeIn" aria-label="PLZ oder Ort" data-en-aria-label="Postcode or place" placeholder="PLZ oder Ort" data-en-placeholder="Postcode or place" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+          <input type="text" id="placeIn" maxlength="100" aria-label="PLZ oder Ort" data-en-aria-label="Postcode or place" placeholder="PLZ oder Ort" data-en-placeholder="Postcode or place" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
           <button type="submit" class="pill" data-en="Search">Suchen</button>
         </form>
-        <div class="home-pick" id="homePick" role="group" aria-label="Gefundene Orte" data-en-aria-label="Places found" hidden></div>
         <p class="geo-msg" id="geoMsg" role="status" hidden></p>
+        <div class="home-pick" id="homePick" tabindex="-1" role="group" aria-label="Gefundene Orte" data-en-aria-label="Places found" hidden></div>
         <button type="button" class="pill" id="geoBtn" data-en="Use my location">Standort nutzen</button>
         <button type="button" class="pill" id="sortBtn" aria-pressed="false" data-en="Nearest first">Nächste zuerst</button>
       </div>
@@ -1328,6 +1329,7 @@ a { color: inherit; }
 
   /* ---------- Mein Ort: Standort, PLZ- und Ortssuche ---------- */
   var PLZ = { state: 0, waiting: [], rows: null }; /* state: 0 nicht geladen, 1 lädt, 2 da, 3 nicht verfügbar */
+  var ORTE = { state: 0, waiting: [], text: {}, nochmal: true }; /* Ortsteile und Dörfer; nochmal: nach einem Ladefehler bei der nächsten Suche neu versuchen */
   var searchSeq = 0, searchCtrl = null;
   var PLZ_LAENDER = ['DE', 'AT', 'CH'];
 
@@ -1360,7 +1362,7 @@ a { color: inherit; }
     $('homeName').focus();
   }
   function locLabel(c) { /* „Mein Standort“ ist ein fester Name im Speicher und wird erst hier übersetzt */
-    if (c.name !== 'Mein Standort') return c.name;
+    if (c.name !== 'Mein Standort') return c.near ? c.name + tt(' (bei ', ' (near ') + c.near + ')' : c.name; /* „Crossen (bei Zwickau)“ */
     return c.near ? tt('Mein Standort (bei ', 'My location (near ') + c.near + ')' : tt('Mein Standort', 'My location');
   }
   function needPlace() {
@@ -1369,54 +1371,68 @@ a { color: inherit; }
     f.focus({ preventScroll: true });
     f.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
-  function showPicks(list) {
+  function showPicks(list, raw) { /* raw (optional): Eingabe für den Knopf „Online suchen“ */
     var box = $('homePick');
     box.textContent = '';
     list.forEach(function (c) {
       box.appendChild(el('button', { type: 'button', class: 'pill', text: c.btn || c.name, onclick: function () { choose(c); } }));
     });
-    box.hidden = !list.length;
+    if (raw) {
+      var on = el('button', { type: 'button', class: 'pill leise', text: list.length ? tt('Nicht dabei? Online suchen', 'Not listed? Search online') : tt('Online suchen', 'Search online'), onclick: function () {
+        var seq = stopSearch();
+        box.removeChild(on); /* eine Anfrage je Tippen; die übrigen Knöpfe bleiben, falls online nichts kommt */
+        box.focus({ preventScroll: true });
+        searchOnline(raw, seq, true);
+      } });
+      box.appendChild(on);
+    }
+    box.hidden = !box.firstChild;
   }
   function choose(c) {
     stopSearch();
-    saveLoc({ name: c.name, lat: c.lat, lng: c.lng });
+    beschrifte(c);
+    saveLoc({ name: c.name, near: c.near || '', lat: c.lat, lng: c.lng });
     msg('');
     $('placeIn').value = '';
     showPicks([]);
     refresh();
     $('homeName').focus();
   }
-  function present(list) {
+  function present(list, raw) {
     if (list.length === 1) { choose(list[0]); return; }
-    showPicks(list);
+    showPicks(list, raw);
     msg(tt('Mehrere Treffer. Bitte wähle:', 'Several matches. Please choose:'));
   }
 
-  /* plz.js wird erst beim ersten Bedarf geladen; fehlt sie, greift die Online-Suche */
-  function plzLoad(cb) {
-    if (PLZ.state === 2) { cb(true); return; }
-    if (PLZ.state === 3) { cb(false); return; }
-    PLZ.waiting.push(cb);
-    if (PLZ.state === 1) return;
-    PLZ.state = 1;
-    function done(ok) {
-      if (PLZ.state !== 1) return;
-      PLZ.state = ok ? 2 : 3;
-      var w = PLZ.waiting; PLZ.waiting = [];
+  /* plz.js wird erst beim ersten Bedarf geladen; fehlt sie, greift die Online-Suche.
+     orte.js ist groß und wird nur geladen, wenn jemand nach einem Namen sucht; fehlt sie, zählt nur plz.js. */
+  function datLoad(D, src, key, cb) {
+    if (D.state === 2) { cb(true); return; }
+    if (D.state === 3) { cb(false); return; }
+    D.waiting.push(cb);
+    if (D.state === 1) return;
+    D.state = 1;
+    function done(ok, weg) {
+      if (D.state !== 1) return;
+      D.state = ok ? 2 : (weg && D.nochmal ? 0 : 3);
+      var w = D.waiting; D.waiting = [];
       w.forEach(function (f) { f(ok); });
     }
-    var s = document.createElement('script');
+    var s = document.createElement('script'), timer;
     s.async = true;
     s.onload = function () {
-      var ok = !!(window.RR_PLZ && typeof window.RR_PLZ === 'object');
-      if (ok && PLZ.state === 3) PLZ.state = 2;
+      clearTimeout(timer);
+      var ok = !!(window[key] && typeof window[key] === 'object');
+      if (ok && D.state === 3) D.state = 2;
       done(ok);
     };
-    s.onerror = function () { done(false); if (s.parentNode) s.parentNode.removeChild(s); };
-    s.src = 'plz.js';
+    s.onerror = function () { clearTimeout(timer); done(false, true); if (s.parentNode) s.parentNode.removeChild(s); };
+    s.src = src;
     document.head.appendChild(s);
-    setTimeout(function () { done(false); }, 10000);
+    timer = setTimeout(function () { done(false); }, 10000);
   }
+  function plzLoad(cb) { datLoad(PLZ, 'plz.js', 'RR_PLZ', cb); }
+  function orteLoad(cb) { datLoad(ORTE, 'orte.js', 'RR_ORTE', cb); }
   /* Die Tabelle enthält auch Firmen und Behörden mit eigener PLZ. Sie sind keine Orte: nicht in der Namenssuche, nicht bei „Mein Standort“.
      In Deutschland gehört so eine PLZ nie zu einem Ort, darum zählt dort die ganze PLZ. Österreich und Schweiz: nur die einzelne Zeile. */
   var FIRMA_DE = /^(?!stadt wehlen|freigericht|linsengericht).*(?:gmbh|finanz(?:amt|ämt)|\bmbh|aktiengesellschaft|handelsgesellschaft|genossenschaft|versicher(ung|er)|sparkasse|agentur|verlag|universität|hochschul|institut|verwaltung|klinik|krankenhaus|krankenanst|apotheke|ministeri|bundes(amt|zentralamt|netz|archiv|druck|knapp|anstalt)|(finanz|gericht|landrat|bezirk|patent|jugend|präsidial|versorgung|lande|ort|zoll)s?amt\b|amt für|auswärtiges amt|gericht|anwaltschaft|rundfunk|radio|stiftung|telekom|job-?center|inkasso|lotterie|versand|(handwerk|handel|ärzte|versorgung)s?kammer|vereinigung|versorgung|anstalt|schaftsverband|landesbetrieb|betriebe\b|präsidium|regierung |direktion|stadtwerke|landkreis|landtag|landeshauptstadt|landesbibliothek|zentrum (bayern|der)|regionalbahn|flughafen |service|paketermitt|feldpost|logistikzentrum|schadenbüro|schadenzentrum|zulagenstelle|signal iduna|magistrat|landrat$|ordinariat|diözese|coburg [gl]|vertretung|feuerwehr|forschungs|helmholtz|deutschland|germany|europe\b|allianz |zalando|volkswagen|[&+!@Ã])/i;
@@ -1434,8 +1450,7 @@ a { color: inherit; }
         var la = parseFloat(f[2]), lo = parseFloat(f[3]);
         if (!isFinite(la) || !isFinite(lo)) return;
         if (cc === 'DE') { if (FIRMA_DE.test(f[1]) || FIRMA_DE2.test(f[1])) firmen[f[0]] = 1; } else if (FIRMA_X.test(f[1])) return;
-        var n = fold(f[1]);
-        rows.push({ cc: cc, plz: f[0], name: f[1], lat: la, lng: lo, f1: n, f2: fold2(n) });
+        rows.push({ cc: cc, plz: f[0], name: f[1], lat: la, lng: lo });
       });
     });
     PLZ.rows = rows.filter(function (r) { return r.cc !== 'DE' || !firmen[r.plz]; });
@@ -1448,7 +1463,36 @@ a { color: inherit; }
       var d = haversine(p, r);
       if (d < min) { min = d; best = r; }
     });
-    return best ? best.name.replace(/,\s*\d+\.\s*Bez.*$/, '').replace(/ \d+( .*)?$/, '') : '';
+    return best ? ortKurz(best.name) : '';
+  }
+  function ortKurz(n) { return n.replace(/,\s*\d+\.\s*Bez.*$/, '').replace(/ \d+( .*)?$/, ''); }
+  /* Nachbarort für „Crossen (bei Zwickau)“: eine Stadt mit mehreren PLZ bis 6 km, sonst der nächste Ort bis 30 km; nie der eigene Name */
+  function nachbar(p) {
+    var own = fold(p.name), best = null, min = 30, nah = {}, stadt = null;
+    plzRows().forEach(function (r) {
+      if (Math.abs(r.lat - p.lat) > 0.3 || Math.abs(r.lng - p.lng) > 0.5 || r.cc !== p.cc) return;
+      var d = haversine(p, r);
+      if (d >= min && d >= 6) return;
+      var n = ortKurz(r.name).split(/,|\s*\(/)[0];
+      if (fold(n) === own) return;
+      if (d < min) { min = d; best = n; }
+      if (d < 6) {
+        if (!nah[n]) nah[n] = { name: n, plz: {}, d: d };
+        nah[n].plz[r.plz] = 1;
+        nah[n].d = Math.min(nah[n].d, d);
+      }
+    });
+    Object.keys(nah).forEach(function (k) { if (Object.keys(nah[k].plz).length >= 3 && (!stadt || nah[k].d < stadt.d)) stadt = nah[k]; });
+    return stadt ? stadt.name : best || '';
+  }
+  function beschrifte(h) { /* Ortsteile aus orte.js erst beim Anzeigen beschriften, das spart Zeit */
+    if (!h.ort || h.fertig) return h;
+    h.fertig = true;
+    var n = h.name.indexOf('(') < 0 ? nachbar(h) : '', land = h.cc === 'DE' ? '' : h.cc;
+    h.btn = h.name + (n ? tt(' (bei ', ' (near ') + n + ')' : '') + ' · ' + h.cc;
+    h.bei = n;
+    if (n) h.near = n + (land ? ', ' + land : ''); else if (land) h.name += ' (' + land + ')';
+    return h;
   }
   function r2(x) { return Math.round(x * 100) / 100; }
   function centroid(rs) {
@@ -1482,34 +1526,120 @@ a { color: inherit; }
     });
     return hits;
   }
-  function searchName(q, exactOnly) {
-    var q1 = fold(q), q2 = fold2(q1);
-    if (!q1) return [];
-    var exact = {}, prefix = {}, exactKeys = [], prefixKeys = [];
+  /* Namenssuche über plz.js (Gemeinden) und orte.js (Ortsteile). Der große Text wird nur durchsucht, nicht zerlegt:
+     Aus „gossnitz“ wird ein Muster, das auch Gößnitz und Goessnitz findet. */
+  var FORMEN = { a: '[aàáâãäå]e?', o: '[oòóôõö]e?', u: '[uùúûü]e?', c: '[cçč]', e: '[eèéêë]', i: '[iìíîï]', n: '[nñ]', s: '[sš]', y: '[yýÿ]', z: '[zž]', ' ': '[^a-z0-9\\u00c0-\\u024f;\\n]+' };
+  function muster(q) { return fold2(q).replace(/ss|./g, function (x) { return x === 'ss' ? '(?:ss|ß)' : FORMEN[x] || x; }); }
+  function foldAe(t) { return fold(t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')); }
+  /* „Halle (Westfalen)“, „Frankfurt am Main“, „Hofstetten b. Brienz“, „Wil SG“ */
+  var ZUSATZ = /^(?:\s*[\/(]|\s+(?:an|am|auf|bei|beim|im|in|ob|unter|vor|zu|zum|zur|a|b|i|o|u|v)[.\s]|\s+d\.)/i, KANTON = /^\s+[A-Z]{2}$/;
+  function buendel(rows, km, ganz) { /* Zeilen gleichen Namens zusammenfassen, die nahe beieinander liegen; ganz: alle auf einmal, wenn keine so weit von der Mitte liegt */
+    var out = [], byName = {}, order = [];
+    rows.forEach(function (r) {
+      var k = r.cc + '|' + fold(r.name);
+      if (!byName[k]) { byName[k] = []; order.push(k); }
+      byName[k].push(r);
+    });
+    order.forEach(function (k) {
+      var rs = byName[k], list = [], c = ganz ? centroid(rs) : null;
+      if (c && rs.every(function (r) { return haversine(c, r) < ganz; })) list = [rs];
+      else rs.forEach(function (r) {
+        var ziel = [r];
+        list = list.filter(function (b) {
+          if (!b.some(function (x) { return haversine(x, r) < km; })) return true;
+          ziel = b.concat(ziel);
+          return false;
+        });
+        list.push(ziel);
+      });
+      list.forEach(function (b) { out.push({ rows: b, allein: list.length === 1 }); });
+    });
+    return out;
+  }
+  function plzHits(rows) {
+    return buendel(rows, 7, 15).map(function (b) {
+      var plz = {}, n, h;
+      b.rows.forEach(function (r) { plz[r.plz] = 1; });
+      n = Object.keys(plz).length;
+      h = hitFor(b.rows, !b.allein && n < 5);
+      h.n = n; /* Anzahl PLZ = grobe Größe */
+      h.weit = Math.max.apply(null, b.rows.map(function (r) { return haversine(h, r); }));
+      h.f = fold(b.rows[0].name);
+      h.rest = b.rows[0].rest;
+      h.gleich = b.rows[0].gleich;
+      if (h.n === 1) h.btn = b.rows[0].name + ' · ' + b.rows[0].plz + ' · ' + h.cc;
+      return h;
+    }).sort(function (a, b) { return (b.n > 2 ? b.n : 0) - (a.n > 2 ? a.n : 0); }); /* Städte zuerst, sonst D, A, CH */
+  }
+  function ortHits(rows) {
+    return buendel(rows, 6).map(function (b) {
+      var c = centroid(b.rows), r = b.rows[0];
+      return { name: r.name, lat: c.lat, lng: c.lng, cc: r.cc, f: fold(r.name), ort: true, gleich: r.gleich };
+    });
+  }
+  function nahe(h, list, km) { /* km: Zahl oder Funktion des Vergleichstreffers */
+    return list.some(function (p) { return p.cc === h.cc && haversine(h, p) < (typeof km === 'function' ? km(p) : km); });
+  }
+  /* Ergebnis: pg/og = genauer Name (plz.js/orte.js), pz/oz = Name mit Zusatz, pa/oa = Wortanfang */
+  function findName(q, nurPlz) {
+    var q1 = fold(q), q3 = foldAe(q), mu = muster(q1), leer = { pg: [], og: [], pz: [], oz: [], pa: [], oa: [] };
+    if (!q1) return leer;
+    function fach() { return { g: [], z: [], lg: [], lz: [], a: [] }; }
+    function sortiere(f, r, kopf, rest) { /* l… = nur ungefähr gleich geschrieben („Neunkirchen“/„Neuenkirchen“), zählt nur ohne echten Treffer */
+      var echt = fold(kopf) === q1 || foldAe(kopf) === q1;
+      r.rest = rest;
+      r.gleich = foldAe(kopf) === q3; /* auch die Umlaute stimmen: „Hof“ vor „Höf“ */
+      if (!fold(rest)) f[echt ? 'g' : 'lg'].push(r);
+      else if (ZUSATZ.test(rest) || KANTON.test(rest)) f[echt ? 'z' : 'lz'].push(r);
+      else f.a.push(r);
+    }
+    var P = fach(), O = fach(), rx = new RegExp('^(' + mu + ')(.*)$', 'i');
     plzRows().forEach(function (r) {
-      var k = r.cc + '|' + r.f1;
-      if (r.f1 === q1 || r.f2 === q2) {
-        if (!exact[k]) { exact[k] = []; exactKeys.push(k); }
-        exact[k].push(r);
-      } else if (!exactOnly && !exactKeys.length && (r.f1.indexOf(q1) === 0 || r.f2.indexOf(q2) === 0)) {
-        if (!prefix[k]) { prefix[k] = []; prefixKeys.push(k); }
-        prefix[k].push(r);
-      }
+      var m = rx.exec(r.name);
+      if (m) sortiere(P, { cc: r.cc, plz: r.plz, name: r.name, lat: r.lat, lng: r.lng }, m[1], m[2]);
     });
-    var groups = exactKeys.length ? exactKeys.map(function (k) { return exact[k]; }) : prefixKeys.map(function (k) { return prefix[k]; });
-    var hits = [];
-    groups.forEach(function (rs) {
-      if (!exactOnly && hits.length >= 8) return;
-      var c = centroid(rs), near = rs.every(function (r) { return haversine(c, r) < 15; });
-      if (near) { hits.push(hitFor(rs, false)); return; }
-      var byPlz = {}, order = [];
-      rs.forEach(function (r) { if (!byPlz[r.plz]) { byPlz[r.plz] = []; order.push(r.plz); } byPlz[r.plz].push(r); });
-      order.forEach(function (p) { hits.push(hitFor(byPlz[p], true)); });
+    if (!nurPlz && ORTE.state === 2) PLZ_LAENDER.forEach(function (cc) {
+      var t = window.RR_ORTE[cc], m;
+      if (typeof t !== 'string') return;
+      t = ORTE.text[cc] || (ORTE.text[cc] = '\n' + t);
+      var ro = new RegExp('\\n(' + mu + ')([^;\\n]*);([\\d.]+);([\\d.]+)', 'gi');
+      while ((m = ro.exec(t))) sortiere(O, { cc: cc, name: m[1] + m[2], lat: parseFloat(m[3]), lng: parseFloat(m[4]) }, m[1], m[2]);
     });
-    return exactOnly ? hits : hits.slice(0, 8);
+    if (!P.g.length && !O.g.length && !P.z.length && !O.z.length) { P.g = P.lg; O.g = O.lg; P.z = P.lz; O.z = O.lz; }
+    var e = leer;
+    function neu(h) { /* steht derselbe Ort schon in plz.js? */
+      return !nahe(h, e.pg.concat(e.pz, e.pa).filter(function (p) { return p.f === h.f; }), function (p) { return 6 + p.weit; }) && !nahe(h, e.pz, 3);
+    }
+    e.pg = plzHits(P.g); e.pz = plzHits(P.z);
+    e.og = ortHits(O.g).filter(neu);
+    e.oz = ortHits(O.z).filter(neu).filter(function (h) { return !nahe(h, e.pg, function (p) { return p.n >= 5 ? 6 + p.weit : 3; }) && !nahe(h, e.og, 3); });
+    if (!e.pg.length && !e.og.length && !e.pz.length && !e.oz.length) {
+      e.pa = plzHits(P.a.slice(0, 400));
+      e.oa = ortHits(O.a.slice(0, 400)).filter(neu);
+    }
+    return e;
+  }
+  function genaue(f) {
+    var a = f.pg.concat(f.og, f.pz, f.oz);
+    if (a.length > 8) a = f.pg.concat(f.pz, f.og, f.oz); /* sehr häufige Namen: „Neustadt an der Weinstraße“ vor den vielen Ortsteilen */
+    a = a.filter(function (h) { return h.n >= 3; }).concat(a.filter(function (h) { return !(h.n >= 3); })); /* Städte zuerst: Frankfurt am Main vor einem Dorf Frankfurt */
+    return a.filter(function (h) { return h.gleich; }).concat(a.filter(function (h) { return !h.gleich; }));
+  }
+  function grossstadt(f) { /* genau ein Treffer mit mindestens 5 PLZ: ohne Nachfrage nehmen */
+    var da = f.pg.some(function (h) { return h.gleich; }), g = f.pg.filter(function (h) { return h.n >= 5 && (h.n >= 10 || h.weit < 9) && (h.gleich || !da); }); /* weit verstreut = mehrere Dörfer; „Munster“ ist nicht Münster */
+    return g.length === 1 ? g[0] : null;
+  }
+  function kurzeListe(hits) { /* höchstens 8 Knöpfe, jeder mit eigener Beschriftung */
+    var out = [], seen = {}, i;
+    for (i = 0; i < hits.length && out.length < 8; i++) {
+      var b = beschrifte(hits[i]).btn;
+      if (!seen[b]) { seen[b] = 1; out.push(hits[i]); }
+    }
+    out.mehr = i < hits.length;
+    return out;
   }
   /* PLZ mit weiterem Text. Passt der Ort zur PLZ („08064 Zwickau“) oder steht das Land davor („D-08064 …“), gilt die PLZ sofort.
-     Sonst („08064 Cainsdorf“, „75015 Paris“) wird erst online gesucht; die deutsche PLZ ist dann nur der Rückfall mit Hinweis. */
+     Sonst („08064 Cainsdorf“, „75015 Paris“) kommt erst der Ortsteil nahe dieser PLZ, dann die Online-Suche; die deutsche PLZ ist nur der Rückfall mit Hinweis. */
   function splitPlz(raw) {
     var m = /^(?:(D|DE|A|AT|CH)[\s\-]*)?(\d{4,5})[\s,]+(.+)$/i.exec(raw), c, d, t;
     if (m) { c = m[1]; d = m[2]; t = m[3]; }
@@ -1517,13 +1647,6 @@ a { color: inherit; }
     else return null;
     c = (c || '').toUpperCase();
     return { plz: d, text: t, rest: fold(t), fest: !!c, cc: d.length === 5 ? (!c || c.charAt(0) === 'D' ? ['DE'] : []) : c === 'CH' ? ['CH'] : c.charAt(0) === 'A' ? ['AT'] : c ? [] : ['AT', 'CH'] };
-  }
-  function searchPlzText(raw) {
-    var p = splitPlz(raw), hits;
-    if (!p) return null;
-    hits = p.rest ? searchPlz(p.plz, p.cc, p.rest) : [];
-    if (!hits.length && (p.fest || !p.rest)) hits = searchPlz(p.plz, p.cc);
-    return hits;
   }
   /* „Cainsdorf bei Zwickau“, „Cainsdorf, Zwickau“, „Cainsdorf (Zwickau)“, „Cainsdorf/Zwickau“, „Zwickau-Cainsdorf“:
      small = kleiner Ort, big = größerer Ort, q = Text für die Online-Suche, swap = Reihenfolge unsicher */
@@ -1536,7 +1659,37 @@ a { color: inherit; }
     return m ? { small: m[2], big: m[1], q: raw, swap: true } : null;
   }
   var KEIN_ORT = /^(sachsen|hessen|thuringen|schwaben|elbe|lahn|inn)$/; /* Länder und Flüsse, die auch als kleiner Ort in der Tabelle stehen */
-  function exactPlace(t) { return KEIN_ORT.test(fold(t)) ? [] : searchName(t, true); }
+  function exactPlace(t, nurPlz) { var f; if (KEIN_ORT.test(fold(t))) return []; f = findName(t, nurPlz); return f.pg.concat(f.og); }
+  function nahBei(small, bigs) { /* zu jedem größeren Ort den nächstgelegenen kleinen Ort bis 25 km */
+    var f = findName(small), out = [];
+    bigs.forEach(function (b) {
+      var best = null;
+      [f.pg.concat(f.og), f.pz.concat(f.oz)].forEach(function (list) {
+        var min = 25;
+        if (best) return;
+        list.forEach(function (h) { var d = haversine(h, b); if (h.cc === b.cc && d < min) { min = d; best = h; } });
+      });
+      if (best && out.indexOf(best) < 0) out.push(best);
+    });
+    return out;
+  }
+  function grosse(t) { /* der größere Ort steht meist in plz.js */
+    if (KEIN_ORT.test(fold(t))) return [];
+    var f = findName(t), g = grossstadt(f);
+    return g ? [g] : f.pg.length ? f.pg : f.pz.length ? f.pz : f.og;
+  }
+  function loeseOrt(p) { /* „Crossen bei Zwickau“, „Zwickau-Crossen“ ohne Internet */
+    if (!p) return [];
+    var hits = nahBei(p.small, grosse(p.big));
+    return hits.length || !p.swap ? hits : nahBei(p.big, grosse(p.small));
+  }
+  function loesePlz(z) { /* „08064 Cainsdorf“ */
+    var bigs = [], p = splitPlace(z.text);
+    z.cc.forEach(function (cc) { bigs = bigs.concat(searchPlz(z.plz, [cc])); });
+    if (!bigs.length) return [];
+    var hits = nahBei(z.text, bigs);
+    return hits.length || !p ? hits : nahBei(p.small, bigs);
+  }
   /* Online nichts gefunden oder nicht erreichbar: mit der Tabelle weiterhelfen. Gibt true zurück, wenn es geklappt hat. */
   function useBigger(p, raw) {
     if (PLZ.state !== 2) return false;
@@ -1548,16 +1701,16 @@ a { color: inherit; }
       return true;
     }
     if (!p) return false;
-    var small = p.small, big = exactPlace(p.big);
-    if (!big.length && p.swap) { small = p.big; big = exactPlace(p.small); }
-    var own = exactPlace(small);
+    var small = p.small, big = exactPlace(p.big, true);
+    if (!big.length && p.swap) { small = p.big; big = exactPlace(p.small, true); }
+    var own = exactPlace(small).slice(0, 60);
     if (big.length) own = own.filter(function (h) { return big.some(function (b) { return haversine(h, b) < 40; }); });
     if (own.length && !big.length) { /* Zusatz unbekannt: nachfragen, sonst landet „Planitz, Sachsen“ still in Österreich */
-      showPicks(own.slice(0, 8));
+      showPicks(kurzeListe(own));
       msg(tt('Meinst du diesen Ort?', 'Do you mean this place?'));
       return true;
     }
-    if (own.length) { present(own.slice(0, 8)); return true; }
+    if (own.length) { present(kurzeListe(own)); return true; }
     if (!big.length) return false;
     var s = small.length > 40 ? small.slice(0, 40) + '…' : small;
     if (big.length > 1) {
@@ -1569,15 +1722,73 @@ a { color: inherit; }
     msg(tt(s + ' habe ich nicht gefunden, ich nehme ' + big[0].name + '.', 'I could not find ' + s + ', so I am using ' + big[0].name + '.'));
     return true;
   }
-  function searchOffline(raw) {
+  function searchDigits(raw) { /* reine PLZ; null = es steht noch Text dabei */
     var m = /^(?:(D|DE|A|AT|CH)[\s\-]*)?(\d{4,5})$/i.exec(raw);
-    if (!m) return searchPlzText(raw) || searchName(raw);
+    if (!m) return null;
     var cc = m[1] ? m[1].toUpperCase() : '', digits = m[2];
     if (cc === 'D') cc = 'DE';
     if (cc === 'A') cc = 'AT';
     if (cc === 'DE' && digits.length === 4) digits = '0' + digits;
     if (digits.length === 5) return (!cc || cc === 'DE') ? searchPlz(digits, ['DE']) : [];
     return searchPlz(digits, cc && cc !== 'DE' ? [cc] : (cc ? [] : ['AT', 'CH']));
+  }
+  function beispiel(hits, liste) { /* „Neustadt bei Coburg“: nur vorschlagen, was die Suche auch wirklich findet */
+    var ort = hits.filter(function (h) { return h.ort && liste.indexOf(h) < 0; }).slice(0, 6).concat(liste.filter(function (h) { return h.ort; })).slice(0, 6);
+    for (var i = 0; i < ort.length; i++) {
+      var h = beschrifte(ort[i]);
+      if (!h.bei || h.bei.length > 25) continue;
+      var t = h.name.replace(/ \((?:AT|CH)\)$/, ''), r = genaue(findName(t + ' bei ' + h.bei)).length ? [] : loeseOrt({ small: t, big: h.bei });
+      if (r.length === 1 && haversine(r[0], h) < 1) return t + tt(' bei ', ' near ') + h.bei;
+    }
+    return '';
+  }
+  /* Nach einem Namen suchen. Gibt false zurück, wenn nur noch die Online-Suche hilft. */
+  function searchByName(raw) {
+    var z = splitPlz(raw), f, hits, liste;
+    if (z) {
+      hits = loesePlz(z);
+      if (!hits.length && (z.fest || !z.rest)) hits = searchPlz(z.plz, z.cc);
+      if (!hits.length) return false;
+      present(kurzeListe(hits), raw);
+      return true;
+    }
+    f = findName(raw);
+    hits = genaue(f);
+    if (!hits.length) {
+      hits = loeseOrt(splitPlace(raw));
+      if (hits.length) { present(kurzeListe(hits), raw); return true; }
+      hits = f.pa.concat(f.oa);
+      if (!hits.length) return false;
+      /* „Garmisch“ → Garmisch-Partenkirchen direkt, aber „Paris“ nicht still zu Parisdorf machen */
+      if (hits.length === 1 && !hits[0].ort && (fold(raw).indexOf(' ') > 0 || /^[\s\-\/(,]/.test(hits[0].rest))) { choose(hits[0]); return true; }
+      showPicks(kurzeListe(hits), raw);
+      msg(hits.length === 1 ? tt('Meinst du diesen Ort?', 'Do you mean this place?') : tt('Mehrere Treffer. Bitte wähle:', 'Several matches. Please choose:'));
+      return true;
+    }
+    liste = kurzeListe(hits);
+    if (liste.length === 1) {
+      var h1 = liste[0];
+      /* Nur eine Gemeinde mit genau diesem Namen wird sofort gesetzt. Sonst nachfragen: „Venedig“ ist auch ein Ortsteil, „Bozen“ ist nicht Bözen. */
+      if (!h1.ort && h1.gleich && !fold(h1.rest || '') && !KEIN_ORT.test(fold(raw))) {
+        choose(h1);
+        if (ORTE.state !== 2) andere([], raw); /* ohne orte.js kann ein gleichnamiger Ortsteil fehlen */
+        return true;
+      }
+      showPicks(liste, raw);
+      msg(tt('Meinst du diesen Ort?', 'Do you mean this place?'));
+      return true;
+    }
+    present(liste, raw);
+    if (liste.mehr) {
+      var b = beispiel(hits, liste);
+      msg(b ? tt('Diesen Namen gibt es oft. Nimm am besten die PLZ oder schreib zum Beispiel „' + b + '“.', 'There are many places with this name. Best use the postcode, or type for example “' + b + '”.')
+        : tt('Diesen Namen gibt es oft. Nimm am besten die PLZ.', 'There are many places with this name. Best use the postcode.'));
+    }
+    return true;
+  }
+  function andere(hits, raw) { /* Ort ist schon gesetzt, weitere Treffer nur anbieten */
+    showPicks(kurzeListe(hits), raw);
+    msg(tt('Anderen Ort gemeint?', 'Did you mean another place?'));
   }
 
   /* Rückfall: OpenStreetMap Nominatim, nur nach dem Absenden */
@@ -1590,10 +1801,10 @@ a { color: inherit; }
     var t = head.join(', ');
     return t.length > 70 ? t.slice(0, 67).replace(/[,\s]+$/, '') + '…' : t;
   }
-  function searchOnline(raw, seq) {
+  function searchOnline(raw, seq, vomKnopf) { /* vomKnopf: die Offline-Treffer stehen noch da und bleiben, wenn online nichts kommt */
     var parts = splitPlace(raw);
     function notReachable() {
-      if (useBigger(parts, raw)) return;
+      if (!vomKnopf && useBigger(parts, raw)) return;
       var off = navigator.onLine === false;
       if (/^[\d\s]+$/.test(raw)) { msg(tt('Diese PLZ kenne ich nicht, und die Online-Suche ist gerade nicht erreichbar.', 'I do not know this postcode, and the online search is not reachable right now.')); return; }
       msg((off ? tt('Ohne Internet finde ich diesen Ort nicht.', 'Without internet I cannot find this place.') : tt('Die Online-Suche ist gerade nicht erreichbar.', 'The online search is not reachable right now.')) +
@@ -1621,7 +1832,7 @@ a { color: inherit; }
         seen[label] = 1;
         hits.push({ name: label, btn: label, lat: r2(la), lng: r2(lo) });
       });
-      if (!hits.length) { if (!useBigger(parts, raw)) msg(tt('Nichts gefunden. Prüfe die Schreibweise oder gib die PLZ ein.', 'Nothing found. Check the spelling or enter the postcode.')); return; }
+      if (!hits.length) { if (vomKnopf || !useBigger(parts, raw)) msg(tt('Nichts gefunden. Prüfe die Schreibweise oder gib die PLZ ein.', 'Nothing found. Check the spelling or enter the postcode.')); return; }
       present(hits);
     }).catch(function () {
       clearTimeout(timer);
@@ -1638,9 +1849,23 @@ a { color: inherit; }
     msg('');
     plzLoad(function (ok) {
       if (seq !== searchSeq) return;
-      var hits = ok ? searchOffline(raw) : [];
-      if (hits.length) { present(hits); return; }
-      searchOnline(raw, seq);
+      if (!ok) { searchOnline(raw, seq); return; }
+      var hits = searchDigits(raw), z = splitPlz(raw);
+      if (hits) { if (hits.length) present(hits, raw); else searchOnline(raw, seq); return; }
+      if (z && z.rest) hits = searchPlz(z.plz, z.cc, z.rest); /* „08064 Zwickau“ */
+      if (hits && hits.length) { present(hits, raw); return; }
+      var stadt = z ? null : grossstadt(findName(raw, true));
+      if (stadt) { choose(stadt); seq = searchSeq; } else if (ORTE.state !== 2) msg(tt('Orte werden geladen …', 'Loading places …'));
+      orteLoad(function () { /* fehlt orte.js, geht es nur mit plz.js weiter */
+        if (seq !== searchSeq) return;
+        if (stadt) {
+          var rest = genaue(findName(raw)).filter(function (h) { return h.ort || h.name !== stadt.name; });
+          if (rest.length) andere(rest, raw);
+          return;
+        }
+        msg('');
+        if (!searchByName(raw)) searchOnline(raw, seq);
+      });
     });
   }
 
@@ -1681,7 +1906,7 @@ a { color: inherit; }
       refresh();
     });
     $('placeForm').addEventListener('submit', function (ev) { ev.preventDefault(); submitPlace(); });
-    $('placeIn').addEventListener('focus', function () { plzLoad(function () { /* nur vorladen */ }); });
+    $('placeIn').addEventListener('focus', function () { plzLoad(function (ok) { if (ok && !PLZ.rows) setTimeout(plzRows, 30); /* nur vorbereiten, damit die Suche gleich flott ist */ }); });
   }
   function msg(t) { var m = $('geoMsg'); m.textContent = t; m.hidden = !t; }
   function updateHome() {

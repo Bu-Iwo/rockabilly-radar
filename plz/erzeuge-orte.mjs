@@ -9,7 +9,7 @@ import path from 'node:path';
 
 const [ordner, ziel] = process.argv.slice(2);
 if (!ordner || !ziel) { console.error('Aufruf: node plz/erzeuge-orte.mjs <Ordner> <Ausgabedatei>'); process.exit(1); }
-const MINDEST = { DE: 20000, AT: 5000, CH: 2000 };
+const MINDEST = { DE: 60000, AT: 15000, CH: 9000 };
 const GRENZEN = { DE: [47, 55.2, 5.5, 15.5], AT: [46.3, 49.1, 9.4, 17.3], CH: [45.7, 47.9, 5.8, 10.6] };
 const WEG = new Set(['PPLH', 'PPLCH', 'PPLQ', 'PPLW']); /* frühere, verlassene oder zerstörte Orte */
 const aus = { stand: new Date().toISOString().slice(0, 10) };
