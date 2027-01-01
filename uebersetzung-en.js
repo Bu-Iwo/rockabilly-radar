@@ -392,8 +392,8 @@ window.RR_EN = {
       "6th edition, organised by the Dresden Hepcats. Venues, times and prices are not yet known. (pin at city centre)",
     "Konzerttermin laut Homepage der Band. Uhrzeit und Bühne sind noch nicht bekannt. (Stadtkoordinate)":
       "Concert date per the band's website. Time and stage are not yet known. (pin at city centre)",
-    "Samstag ab 10:00 Uhr, Sonntag bis 13:00 Uhr. Datum bitte beim Verein prüfen. Die Bands sind noch nicht bekannt. (Stadtkoordinate)":
-      "Saturday from 10:00, Sunday until 13:00. Please check the date with the club. The bands are not yet known. (pin at city centre)",
+    "Haupttag ist Samstag, 7. August, ab 10:00 Uhr. Einzelne Kalender nennen auch Freitag und Sonntag. Show & Shine, dB-Contest, Camperbereich mit Frühstück. Bands laut Vorankündigung, weitere können folgen. (Stadtkoordinate)":
+      "The main day is Saturday, 7 August, from 10:00. Some calendars also list Friday and Sunday. Show & shine, dB contest, camper area with breakfast. Bands as announced so far, more may follow. (pin at city centre)",
     "Uhrzeit und Preis sind noch nicht bekannt. Auskunft: 034322 695200. (Stadtkoordinate)":
       "Time and price are not yet known. Information: +49 34322 695200. (pin at city centre)",
     "Die Bands, Uhrzeiten und Preise sind noch nicht bekannt. (Stadtkoordinate)":
