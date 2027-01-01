@@ -340,8 +340,24 @@ window.RR_EN = {
       "Doors 19:30, starts 20:30. Tickets from €39, ages 18 and over. Swing and electro swing. (pin at city centre)",
     "Einlass 19:00 Uhr, Beginn 20:00 Uhr. Tanz im großen Ballsaal, dazu Plattenbörse. Die genaue Straße ist noch nicht bekannt. (Stadtkoordinate)":
       "Doors 19:00, starts 20:00. Dancing in the large ballroom, plus a record fair. The exact street is not yet known. (pin at city centre)",
-    "Das Datum ergibt sich nur aus dem Buchungslink, im Text der Seite steht es nicht. Bitte beim Veranstalter prüfen. Vorverkauf 28 €, Abendkasse 31 €, Telefon 03501 506800. Uhrzeit noch nicht bekannt. (Stadtkoordinate)":
-      "The date only comes from the booking link; the page text does not state it. Please check with the organiser. Advance tickets €28, box office €31, phone +49 3501 506800. Start time not yet known. (pin at city centre)",
+    "Beginn 20:00 Uhr. Vorverkauf ab 27,50 €, Abendkasse 31 €, Telefon 03501 506800. (Stadtkoordinate)":
+      "Starts 20:00. Advance tickets from €27.50, box office €31, phone +49 3501 506800. (pin at city centre)",
+    "Beginn 20:00 Uhr. Karten ab 35,95 €. (Stadtkoordinate)":
+      "Starts 20:00. Tickets from €35.95. (pin at city centre)",
+    "Beginn 19:30 Uhr. Karten über Eventim. (Stadtkoordinate)":
+      "Starts 19:30. Tickets via Eventim. (pin at city centre)",
+    "Beginn 19:30 Uhr. Karten ab 47,95 €. (Stadtkoordinate)":
+      "Starts 19:30. Tickets from €47.95. (pin at city centre)",
+    "Open Air. Uhrzeit noch nicht bekannt. (Stadtkoordinate)":
+      "Open air. Time not yet known. (pin at city centre)",
+    "Einlass 18:00 Uhr, Beginn 20:00 Uhr. (Stadtkoordinate)":
+      "Doors 18:00, starts 20:00. (pin at city centre)",
+    "Einlass 18:30 Uhr, Abfahrt 19:30 Uhr. Karten ab 1. Mai 2027 bei Treibholz, höchstens 6 pro Person. (Stadtkoordinate)":
+      "Boarding 18:30, departure 19:30. Tickets from 1 May 2027 at Treibholz, no more than 6 per person. (pin at city centre)",
+    "Beginn 16:00 Uhr. Eintritt 20 €. (Stadtkoordinate)":
+      "Starts 16:00. Admission €20. (pin at city centre)",
+    "Beginn 20:00 Uhr. Eintritt 29 €, begrenzte Kartenzahl. (Stadtkoordinate)":
+      "Starts 20:00. Admission €29, limited tickets. (pin at city centre)",
     "Abfahrt 10:00 Uhr am Terrassenufer. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
       "Departs 10:00 from Terrassenufer. Concert date per the band's website. (pin at city centre)",
     "Uhrzeiten noch nicht bekannt. Termin laut Homepage der Band. (Stadtkoordinate)":
