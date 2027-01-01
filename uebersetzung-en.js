@@ -414,6 +414,10 @@ window.RR_EN = {
       "Time and price are not yet known. Information: +49 34322 695200. (pin at city centre)",
     "Die Bands, Uhrzeiten und Preise sind noch nicht bekannt. (Stadtkoordinate)":
       "Bands, times and prices are not yet known. (pin at city centre)",
+    "Samstag ab 20:00 Uhr im Saloon. Eintritt 16 €. Warme Speisen und Getränke. Telefon 035971 51381. (Stadtkoordinate)":
+      "Saturday from 20:00 in the saloon. Admission €16. Hot food and drinks. Phone +49 35971 51381. (pin at city centre)",
+    "Freitag ab 19:00 Uhr Disco mit DJ Hoss. Samstag ab 11:00 Uhr Rodeo, ab 20:00 Uhr Country-Konzert, die Band wird noch bekannt gegeben. Telefon 035971 51381. (Stadtkoordinate)":
+      "Friday from 19:00 disco with DJ Hoss. Saturday from 11:00 rodeo, from 20:00 country concert, band to be announced. Phone +49 35971 51381. (pin at city centre)",
     "Einlass 18:00 Uhr, Musik von 19:00 bis 23:00 Uhr. Eintritt 15 €. Reservierung: 0341 9117158. (Stadtkoordinate)":
       "Doors 18:00, music from 19:00 to 23:00. Admission €15. Reservations: +49 341 9117158. (pin at city centre)",
     "Oldies, Country, Rock und Pop. Einlass 18:30 Uhr, Beginn 20:00 Uhr. Eintritt 29 €. Reservierung: 0341 9117158. (Stadtkoordinate)":
