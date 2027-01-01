@@ -85,7 +85,7 @@ window.RR_KUENSTLER = {
    "lesbar": "nein",
    "geprueft": "2027-01-01",
    "naechste": "",
-   "termine": 33,
+   "termine": 65,
    "stil": [
     "Rock'n'Roll",
     "Rockabilly"

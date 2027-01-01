@@ -470,6 +470,22 @@ window.RR_EN = {
       "Two evenings: 30 May 2027 at 18:00 and 31 May 2027 at 19:30. Tickets from €46.",
     "Beginn 19:30 Uhr laut Band, laut Watzke ab 18:00 Uhr. Eintritt 39,50 €, online zuzüglich Gebühr. (Stadtkoordinate)":
       "Starts at 19:30 according to the band, from 18:00 according to Watzke. Admission €39.50, plus a fee online. (pin at city centre)",
+    "Sieben Vorstellungen: Mi 17.2. um 19:30, Do 18.2. um 19:30, Fr 19.2. um 19:30, Sa 20.2. um 15:00 und 19:30, So 21.2. um 14:00 und 18:00 Uhr. Burlesque-Show von The Firebirds mit internationaler Besetzung.":
+      "Seven shows: Wed 17 Feb at 19:30, Thu 18 Feb at 19:30, Fri 19 Feb at 19:30, Sat 20 Feb at 15:00 and 19:30, Sun 21 Feb at 14:00 and 18:00. Burlesque show by The Firebirds with an international cast.",
+    "Beginn 20:00 Uhr. Burlesque-Show von The Firebirds mit internationaler Besetzung. (Stadtkoordinate)":
+      "Starts at 20:00. Burlesque show by The Firebirds with an international cast. (pin at city centre)",
+    "Drei Abende: 24., 25. und 26.02.2027, jeweils 19:30 Uhr. Burlesque-Show von The Firebirds mit internationaler Besetzung. (Stadtkoordinate)":
+      "Three evenings: 24, 25 and 26 Feb 2027, each at 19:30. Burlesque show by The Firebirds with an international cast. (pin at city centre)",
+    "Beginn 18:00 Uhr. Burlesque-Show von The Firebirds mit internationaler Besetzung. (Stadtkoordinate)":
+      "Starts at 18:00. Burlesque show by The Firebirds with an international cast. (pin at city centre)",
+    "Beginn 20:00 Uhr. Burlesque-Show von The Firebirds mit internationaler Besetzung.":
+      "Starts at 20:00. Burlesque show by The Firebirds with an international cast.",
+    "Beginn 19:00 Uhr. Burlesque-Show von The Firebirds mit internationaler Besetzung. (Stadtkoordinate)":
+      "Starts at 19:00. Burlesque show by The Firebirds with an international cast. (pin at city centre)",
+    "Beginn 19:30 Uhr. Burlesque-Show von The Firebirds mit internationaler Besetzung. (Stadtkoordinate)":
+      "Starts at 19:30. Burlesque show by The Firebirds with an international cast. (pin at city centre)",
+    "Zwei Abende: 15. und 16.03.2027, jeweils 20:00 Uhr. Burlesque-Show von The Firebirds mit internationaler Besetzung. (Stadtkoordinate)":
+      "Two evenings: 15 and 16 Mar 2027, each at 20:00. Burlesque show by The Firebirds with an international cast. (pin at city centre)",
     "Oldies und Rock, von 10:00 bis etwa 18:00 Uhr, mit Bierwagen und Grill. Reservierung: 0341 9117158. (Stadtkoordinate)":
       "Oldies and rock, from 10:00 to about 18:00, with beer wagon and barbecue. Reservations: +49 341 9117158. (pin at city centre)",
     "Classic Rock, kein reiner Rock'n'Roll-Abend. Beginn 19:00 Uhr. Eintritt 25,90 €, online zuzüglich Gebühr. (Stadtkoordinate)":

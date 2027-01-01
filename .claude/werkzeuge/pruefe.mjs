@@ -34,7 +34,7 @@ for (const e of alle) {
   if (!e.title) f('Titel fehlt');
   if (!e.city) f('Ort fehlt');
   if (!tagOk(e.start) || !tagOk(e.end)) f('Datum ungültig'); else if (e.end < e.start) f('Ende liegt vor dem Beginn');
-  if (!['festival', 'local', 'course', 'tribute'].includes(e.kind)) f(`unbekannte Art "${e.kind}"`);
+  if (!['festival', 'local', 'course', 'tribute', 'show'].includes(e.kind)) f(`unbekannte Art "${e.kind}"`);
   if (!['ok', 'kalender', 'check'].includes(e.status)) f(`unbekannter Status "${e.status}"`);
   if (!Number.isFinite(e.lat) || !Number.isFinite(e.lng) || Math.abs(e.lat) > 90 || Math.abs(e.lng) > 180) f('Koordinaten ungültig');
   if (!Array.isArray(e.styles) || !e.styles.length) f('Stil fehlt');

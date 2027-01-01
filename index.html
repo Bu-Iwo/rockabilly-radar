@@ -393,12 +393,13 @@ a { color: inherit; }
   font: 400 18px var(--f-label); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
 }
 .pin::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
-.pin.k-local, .pin.k-course, .pin.k-tribute { left: -11px; top: -11px; width: 22px; height: 22px; font-size: 13px; }
+.pin.k-local, .pin.k-course, .pin.k-tribute, .pin.k-show { left: -11px; top: -11px; width: 22px; height: 22px; font-size: 13px; }
 .pin.k-local { background: #2f6f62; }
 .pin.k-course { background: #6b4a8a; }
 .pin.k-tribute { background: #1d4f8a; }
+.pin.k-show { background: #7d5200; }
 .pin.w3 { font-size: 15px; letter-spacing: -1px; }
-.pin.k-local.w3, .pin.k-course.w3, .pin.k-tribute.w3 { font-size: 11px; letter-spacing: -1px; }
+.pin.k-local.w3, .pin.k-course.w3, .pin.k-tribute.w3, .pin.k-show.w3 { font-size: 11px; letter-spacing: -1px; }
 .pin.on { background: var(--ink); transform: scale(1.25); }
 .pin.on + .pin-label { display: block !important; }
 .map:not(.zoomed) .pinbox.lk .pin-label { display: none; }
@@ -456,6 +457,7 @@ a { color: inherit; }
 .kindtag.k-local { color: #2f6f62; }
 .kindtag.k-course { color: #6b4a8a; }
 .kindtag.k-tribute { color: #1d4f8a; }
+.kindtag.k-show { color: #7d5200; }
 .extras { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 16px; }
 .extras .pill { padding: 0 14px; border-style: dashed; }
 .more { align-self: center; }
@@ -653,6 +655,7 @@ a { color: inherit; }
         <li><i style="background:#2f6f62"></i><span data-en="Local night">Lokaler Abend</span></li>
         <li><i style="background:#6b4a8a"></i><span data-en="Course (extra)">Kurs (Extra)</span></li>
         <li><i style="background:#1d4f8a"></i><span data-en="Tribute show (extra)">Tribute-Show (Extra)</span></li>
+        <li><i style="background:#7d5200"></i><span data-en="Show (extra)">Show (Extra)</span></li>
       </ul>
     </section>
 
@@ -770,13 +773,13 @@ a { color: inherit; }
   var MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var RADII = [0, 50, 100, 200, 300, 600, 1000, 2000];
   var PAGE = 40;
-  var KINDS = { festival: tt('Festival / Großevent', 'Festival / major event'), local: tt('Lokaler Abend', 'Local night'), course: tt('Kurs / Workshop', 'Course / workshop'), tribute: tt('Tribute-Show', 'Tribute show') };
+  var KINDS = { festival: tt('Festival / Großevent', 'Festival / major event'), local: tt('Lokaler Abend', 'Local night'), course: tt('Kurs / Workshop', 'Course / workshop'), tribute: tt('Tribute-Show', 'Tribute show'), show: 'Show' };
   var KIND_OPTS = [
     { label: 'Events', kinds: ['festival', 'local'] },
     { label: 'Festivals', kinds: ['festival'] },
     { label: tt('Lokal', 'Local'), kinds: ['local'] },
-    { label: 'Extras', kinds: ['course', 'tribute'] },
-    { label: tt('Alles', 'Everything'), kinds: ['festival', 'local', 'course', 'tribute'] }
+    { label: 'Extras', kinds: ['course', 'tribute', 'show'] },
+    { label: tt('Alles', 'Everything'), kinds: ['festival', 'local', 'course', 'tribute', 'show'] }
   ];
   var NS = 'http://www.w3.org/2000/svg';
 
@@ -850,7 +853,9 @@ a { color: inherit; }
     var curMap = {}, knownMap = {};
     cur.forEach(function (id) { curMap[id] = 1; });
     known = known.filter(function (id) { if (!curMap[id] || knownMap[id]) return false; knownMap[id] = 1; return true; });
-    cur.forEach(function (id) { if (!knownMap[id]) { newIds[id] = 1; newCount++; } });
+    cur.forEach(function (id) { if (!knownMap[id]) newIds[id] = 1; });
+    /* Extras (Kurse, Shows) zählen nicht mit, sie stehen auch nicht in der normalen Liste */
+    events.forEach(function (e) { if (newIds[e.id] && (e.kind === 'festival' || e.kind === 'local')) newCount++; });
     storeSet('rr_known', JSON.stringify(known));
     storeSet('rr_all', JSON.stringify(cur));
     if (advanced) storeSet('rr_ts', String(Date.now()));
@@ -2175,7 +2180,7 @@ a { color: inherit; }
     else {
       if (state.onlyNew) teile.push(tt('Neues seit deinem letzten Besuch', 'New since your last visit'));
       teile.push(stil || tt('alle Stile', 'all styles'));
-      if (state.kindSel > 0) teile.push(['', tt('nur Festivals', 'festivals only'), tt('nur lokale Abende', 'local nights only'), tt('nur Extras (Kurse, Tribute-Shows)', 'extras only (courses, tribute shows)'), tt('auch Kurse und Tribute-Shows', 'courses and tribute shows too')][state.kindSel]);
+      if (state.kindSel > 0) teile.push(['', tt('nur Festivals', 'festivals only'), tt('nur lokale Abende', 'local nights only'), tt('nur Extras (Kurse, Shows)', 'extras only (courses, shows)'), tt('auch Kurse und Shows', 'courses and shows too')][state.kindSel]);
     }
     if (rangeOn()) teile.push(q ? klein(q.label) + ' (' + rangeLabel() + ')' : rangeLabel());
     else if (!state.onlyMine) teile.push(state.onlyNew || (state.qTok.length && state.month < 0) ? tt('alle Monate', 'all months') : state.month < 0 ? tt('ganzes Jahr ', 'whole year ') + state.year : MONTHS_LONG[state.month] + ' ' + state.year);
@@ -2694,7 +2699,7 @@ a { color: inherit; }
       : state.onlyNew ? (list.length ? list.length + plural(list.length, ' neues Event', ' neue Events', ' new event', ' new events') : tt('Nichts Neues', 'Nothing new'))
       : list.length ? list.length + plural(list.length, ' Event', ' Events', ' event', ' events') : tt('Keine Treffer', 'No matches');
 
-    var extra = events.filter(function (e) { return matches(e, true, true) && (e.kind === 'course' || e.kind === 'tribute'); }).length;
+    var extra = events.filter(function (e) { return matches(e, true, true) && (e.kind === 'course' || e.kind === 'tribute' || e.kind === 'show'); }).length;
     var ex = $('extras');
     ex.textContent = '';
     var swingIdx = styleOpts.indexOf('Swing');
@@ -2703,7 +2708,7 @@ a { color: inherit; }
     if (showExtra || dance) ex.appendChild(el('span', { text: tt('Dazu:', 'Plus:') }));
     if (showExtra) {
       ex.appendChild(el('button', { type: 'button', class: 'pill', onclick: function () { state.kindSel = 3; state.active = null; refresh(); } },
-        [extra + plural(extra, ' Extra', ' Extras', ' extra', ' extras'), el('span', { class: 'lg', text: tt(' (Kurse, Tribute-Shows)', ' (courses, tribute shows)') })]));
+        [extra + plural(extra, ' Extra', ' Extras', ' extra', ' extras'), el('span', { class: 'lg', text: tt(' (Kurse, Shows)', ' (courses, shows)') })]));
     }
     if (dance) {
       ex.appendChild(el('button', { type: 'button', class: 'pill', title: 'Lindy Hop, Balboa, Charleston, Blues', onclick: function () { state.style = swingIdx; state.active = null; refresh(); } },
