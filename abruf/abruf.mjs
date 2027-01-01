@@ -223,6 +223,8 @@ for (const s of alle) {
     else {
       const html = await holen(s);
       const { text: seitentext, links } = htmlZuText(html, s.url);
+      // Pruefseite statt Inhalt (Schutz vor Programmen): nicht umgehen, als Fehler melden, letzten guten Text behalten
+      if (seitentext.length < 600 && /w(ä|ae)hrend Ihre Anfrage gepr(ü|ue)ft wird|checking your browser|verify you are human|just a moment/i.test(seitentext)) throw new Error('Pruefseite statt Inhalt');
       let text = seitentext;
       if (s.bilder) {
         const b = await bilderLesen(s, html);
