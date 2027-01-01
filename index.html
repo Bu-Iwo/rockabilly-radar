@@ -57,7 +57,7 @@ body {
   font-size: 17px;
   min-height: 100%;
 }
-button, select { font: inherit; color: inherit; }
+button { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -154,12 +154,11 @@ a { color: inherit; }
 .knob-label { font: 400 14px var(--f-label); letter-spacing: 2px; color: var(--amber); }
 .knob-val { font: 600 16px var(--f-body); text-align: center; max-width: 80px; overflow-wrap: anywhere; }
 .home { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; border-top: 1px solid rgba(243, 230, 200, 0.18); padding-top: 10px; }
-.home label { font: 400 14px var(--f-label); letter-spacing: 2px; color: var(--amber); }
-.home select {
-  min-height: 44px; padding: 0 10px; border-radius: 10px; cursor: pointer;
-  background: #1c110a; border: 2px solid var(--amber-dim); color: var(--text);
-}
-.home select { max-width: 100%; min-width: 0; }
+.home-now { flex-basis: 100%; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; }
+.home-lab { flex: none; font: 400 14px var(--f-label); letter-spacing: 2px; color: var(--amber); }
+.home-name { min-width: 0; font: 600 17px/1.3 var(--f-body); color: var(--text); overflow-wrap: anywhere; outline: none; }
+.home-name.set { color: #ffe9a8; text-shadow: 0 0 8px rgba(242, 184, 75, 0.5); }
+.home-del { flex: none; min-width: 44px; padding: 0; }
 .home form { flex-basis: 100%; min-width: 0; display: flex; justify-content: center; gap: 8px; margin: 0; }
 .home input[type="text"] {
   flex: 1 1 140px; max-width: 320px; min-width: 0; min-height: 44px; padding: 0 10px; border-radius: 10px;
@@ -168,7 +167,7 @@ a { color: inherit; }
 .home input[type="text"]::placeholder { color: var(--text); opacity: .6; }
 .home-pick { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .home-pick .pill { padding: 8px 14px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
-.geo-msg { flex-basis: 100%; margin: 0; text-align: center; font-size: 14px; }
+.geo-msg { flex-basis: 100%; min-width: 0; margin: 0; text-align: center; font-size: 15px; overflow-wrap: anywhere; }
 
 /* Hauptbereich */
 .main { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
@@ -432,16 +431,19 @@ a { color: inherit; }
       <div class="knob-row" id="knobRow"></div>
       <ul class="knob-list" id="knobList" role="listbox" hidden></ul>
       <div class="home">
-        <label for="homeSel" data-en="My location">Mein Ort</label>
-        <select id="homeSel"></select>
-        <button type="button" class="pill" id="geoBtn" data-en="Use my location">Standort nutzen</button>
-        <button type="button" class="pill" id="sortBtn" aria-pressed="false" data-en="Nearest first">Nächste zuerst</button>
+        <div class="home-now" role="group" aria-labelledby="homeLab">
+          <span class="home-lab" id="homeLab" data-en="My location">Mein Ort</span>
+          <span class="home-name" id="homeName" tabindex="-1"></span>
+          <button type="button" class="pill home-del" id="homeDel" aria-label="Ort entfernen" data-en-aria-label="Remove place" hidden>✕</button>
+        </div>
         <form id="placeForm" role="search" aria-label="Ort oder PLZ suchen" data-en-aria-label="Search for a place or postcode" autocomplete="off">
           <input type="text" id="placeIn" aria-label="PLZ oder Ort" data-en-aria-label="Postcode or place" placeholder="PLZ oder Ort" data-en-placeholder="Postcode or place" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
           <button type="submit" class="pill" data-en="Search">Suchen</button>
         </form>
         <div class="home-pick" id="homePick" role="group" aria-label="Gefundene Orte" data-en-aria-label="Places found" hidden></div>
         <p class="geo-msg" id="geoMsg" role="status" hidden></p>
+        <button type="button" class="pill" id="geoBtn" data-en="Use my location">Standort nutzen</button>
+        <button type="button" class="pill" id="sortBtn" aria-pressed="false" data-en="Nearest first">Nächste zuerst</button>
       </div>
     </section>
   </div>
@@ -591,20 +593,6 @@ a { color: inherit; }
   var MONTHS = tt(['JAN', 'FEB', 'MÄR', 'APR', 'MAI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEZ'], ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']);
   var MONTHS_LONG = tt(['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']);
   var MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var HOMES = [
-    { name: 'Berlin', lat: 52.52, lng: 13.405 },
-    { name: 'Hamburg', lat: 53.5511, lng: 9.9937 },
-    { name: 'Köln', lat: 50.9375, lng: 6.9603 },
-    { name: 'Frankfurt', lat: 50.1109, lng: 8.6821 },
-    { name: 'München', lat: 48.1351, lng: 11.582 },
-    { name: 'Stuttgart', lat: 48.7758, lng: 9.1829 },
-    { name: 'Leipzig', lat: 51.3397, lng: 12.3731 },
-    { name: 'Hannover', lat: 52.3759, lng: 9.732 },
-    { name: 'Dresden', lat: 51.0504, lng: 13.7373 },
-    { name: 'Nürnberg', lat: 49.4521, lng: 11.0767 },
-    { name: 'Dortmund', lat: 51.5136, lng: 7.4653 },
-    { name: 'Bremen', lat: 53.0793, lng: 8.8017 }
-  ];
   var RADII = [0, 50, 100, 200, 300, 600, 1000, 2000];
   var PAGE = 40;
   var KINDS = { festival: tt('Festival / Großevent', 'Festival / major event'), local: tt('Lokaler Abend', 'Local night'), course: tt('Kurs / Workshop', 'Course / workshop'), tribute: tt('Tribute-Show', 'Tribute show') };
@@ -725,7 +713,6 @@ a { color: inherit; }
   }
   computeOpts();
 
-  var savedHome = parseInt(storeGet('rr_home'), 10);
   var state = {
     year: years.length ? years[0] : today.getFullYear(),
     month: -1,
@@ -740,8 +727,7 @@ a { color: inherit; }
     to: '',
     qRaw: '',
     qTok: [],
-    home: (savedHome >= 0 && savedHome < HOMES.length) ? savedHome : 3,
-    custom: null,
+    custom: null, /* eigener Ort oder null = kein Ort gesetzt */
     sortDist: false,
     active: null
   };
@@ -753,16 +739,17 @@ a { color: inherit; }
   (function () { /* gespeicherten Standort und die Sortierung wiederherstellen (rr_loc, rr_sort) */
     try {
       var o = JSON.parse(storeGet('rr_loc') || 'null');
-      if (locOk(o)) state.custom = { name: (typeof o.name === 'string' && o.name) ? o.name.slice(0, 80) : 'Mein Standort', lat: o.lat, lng: o.lng };
+      if (locOk(o)) state.custom = { name: (typeof o.name === 'string' && o.name) ? o.name.slice(0, 80) : 'Mein Standort', lat: o.lat, lng: o.lng, near: typeof o.near === 'string' ? o.near.slice(0, 80) : '' };
     } catch (err) { /* kaputter Eintrag: ignorieren */ }
-    state.sortDist = storeGet('rr_sort') === 'dist';
+    state.sortDist = !!state.custom && storeGet('rr_sort') === 'dist'; /* ohne Ort gibt es keine Entfernung */
+    storeDel('rr_home'); /* Auswahl aus der früheren Städteliste, wird nicht mehr benutzt */
   })();
   var mine = {};
   (function () {
     try { JSON.parse(storeGet('rr_mine') || '[]').forEach(function (id) { mine[id] = 1; }); } catch (err) { /* ohne Merkliste weiter */ }
   })();
-  function home() { return state.custom || HOMES[state.home]; }
-  function dist(e) { return haversine(home(), e); }
+  function home() { return state.custom; } /* null = kein Ort gesetzt */
+  function dist(e) { var h = home(); return h ? haversine(h, e) : null; }
 
   function kindOk(e) { return KIND_OPTS[state.kindSel].kinds.indexOf(e.kind) >= 0; }
   function isNew(e) { return !!newIds[e.id]; }
@@ -787,7 +774,7 @@ a { color: inherit; }
     if (state.country > 0 && e.countryName !== countryOpts[state.country]) return false;
     if (!ignoreKind && !kindOk(e)) return false;
     var r = RADII[state.radius];
-    if (r > 0 && dist(e) > r) return false;
+    if (r > 0 && home() && dist(e) > r) return false;
     if (withMonth && state.month >= 0 && !state.onlyNew && !rangeOn()) {
       var ms = new Date(state.year, state.month, 1), me = new Date(state.year, state.month + 1, 0);
       if (e.startD > me || e.endD < ms) return false;
@@ -1008,8 +995,9 @@ a { color: inherit; }
           });
           if (maxx - minx <= w - 2 * pad && maxy - miny <= h - 2 * pad) break;
         }
+        z = Math.max(z, MINZ); /* passt nichts, gilt die kleinste Stufe - damit wurden die Grenzen zuletzt berechnet */
         var cc = fromPx((minx + maxx) / 2, (miny + maxy) / 2, z);
-        view.lng = cc.lng; view.lat = cc.lat; view.z = Math.max(z, MINZ);
+        view.lng = cc.lng; view.lat = cc.lat; view.z = z;
       }
       clampView();
       render();
@@ -1198,6 +1186,7 @@ a { color: inherit; }
     openKnob = null;
   }
   function chooseKnob(k, i) {
+    if (k.key === 'radius' && i > 0 && !home()) { closeKnobList(false); needPlace(); return; } /* Umkreis braucht einen Ort */
     state[k.key] = i;
     state.active = null;
     closeKnobList(true);
@@ -1337,16 +1326,48 @@ a { color: inherit; }
     });
   }
 
-  /* ---------- Mein Ort: Liste, Standort, PLZ- und Ortssuche ---------- */
+  /* ---------- Mein Ort: Standort, PLZ- und Ortssuche ---------- */
   var PLZ = { state: 0, waiting: [], rows: null }; /* state: 0 nicht geladen, 1 lädt, 2 da, 3 nicht verfügbar */
   var searchSeq = 0, searchCtrl = null;
   var PLZ_LAENDER = ['DE', 'AT', 'CH'];
 
+  function storeLoc(c) {
+    var o = { name: c.name, lat: c.lat, lng: c.lng };
+    if (c.near) o.near = c.near;
+    if (locOk(c)) storeSet('rr_loc', JSON.stringify(o)); else storeDel('rr_loc');
+  }
   function saveLoc(c) {
     state.custom = c;
     state.sortDist = true;
-    if (locOk(c)) storeSet('rr_loc', JSON.stringify({ name: c.name, lat: c.lat, lng: c.lng })); else storeDel('rr_loc');
+    storeLoc(c);
     storeSet('rr_sort', 'dist');
+  }
+  function stopSearch() { /* laufende Suche verwerfen, neue Nummer vergeben */
+    if (searchCtrl) { try { searchCtrl.abort(); } catch (e) { /* egal */ } searchCtrl = null; }
+    return ++searchSeq;
+  }
+  function removeLoc() {
+    stopSearch();
+    state.custom = null;
+    state.sortDist = false;
+    state.radius = 0;
+    state.active = null;
+    storeDel('rr_loc');
+    storeSet('rr_sort', 'date');
+    showPicks([]);
+    msg('');
+    refresh();
+    $('homeName').focus();
+  }
+  function locLabel(c) { /* „Mein Standort“ ist ein fester Name im Speicher und wird erst hier übersetzt */
+    if (c.name !== 'Mein Standort') return c.name;
+    return c.near ? tt('Mein Standort (bei ', 'My location (near ') + c.near + ')' : tt('Mein Standort', 'My location');
+  }
+  function needPlace() {
+    var f = $('placeIn');
+    msg(tt('Gib zuerst deine PLZ oder deinen Ort ein.', 'First enter your postcode or place.'));
+    f.focus({ preventScroll: true });
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   function showPicks(list) {
     var box = $('homePick');
@@ -1357,14 +1378,13 @@ a { color: inherit; }
     box.hidden = !list.length;
   }
   function choose(c) {
-    searchSeq++;
-    if (searchCtrl) { try { searchCtrl.abort(); } catch (e) { /* egal */ } searchCtrl = null; }
+    stopSearch();
     saveLoc({ name: c.name, lat: c.lat, lng: c.lng });
     msg('');
     $('placeIn').value = '';
     showPicks([]);
     refresh();
-    $('homeSel').focus();
+    $('homeName').focus();
   }
   function present(list) {
     if (list.length === 1) { choose(list[0]); return; }
@@ -1397,9 +1417,14 @@ a { color: inherit; }
     document.head.appendChild(s);
     setTimeout(function () { done(false); }, 10000);
   }
+  /* Die Tabelle enthält auch Firmen und Behörden mit eigener PLZ. Sie sind keine Orte: nicht in der Namenssuche, nicht bei „Mein Standort“.
+     In Deutschland gehört so eine PLZ nie zu einem Ort, darum zählt dort die ganze PLZ. Österreich und Schweiz: nur die einzelne Zeile. */
+  var FIRMA_DE = /^(?!stadt wehlen|freigericht|linsengericht).*(?:gmbh|finanz(?:amt|ämt)|\bmbh|aktiengesellschaft|handelsgesellschaft|genossenschaft|versicher(ung|er)|sparkasse|agentur|verlag|universität|hochschul|institut|verwaltung|klinik|krankenhaus|krankenanst|apotheke|ministeri|bundes(amt|zentralamt|netz|archiv|druck|knapp|anstalt)|(finanz|gericht|landrat|bezirk|patent|jugend|präsidial|versorgung|lande|ort|zoll)s?amt\b|amt für|auswärtiges amt|gericht|anwaltschaft|rundfunk|radio|stiftung|telekom|job-?center|inkasso|lotterie|versand|(handwerk|handel|ärzte|versorgung)s?kammer|vereinigung|versorgung|anstalt|schaftsverband|landesbetrieb|betriebe\b|präsidium|regierung |direktion|stadtwerke|landkreis|landtag|landeshauptstadt|landesbibliothek|zentrum (bayern|der)|regionalbahn|flughafen |service|paketermitt|feldpost|logistikzentrum|schadenbüro|schadenzentrum|zulagenstelle|signal iduna|magistrat|landrat$|ordinariat|diözese|coburg [gl]|vertretung|feuerwehr|forschungs|helmholtz|deutschland|germany|europe\b|allianz |zalando|volkswagen|[&+!@Ã])/i;
+  var FIRMA_DE2 = /\b(AG|aG|KG|KGaA|OHG|oHG|SE|eG|CO|S\.A|B\.V|b\.v|Ltd|LLP|LLC|AVM|AOK|BARMER|BASF|BMW|BIG|DAK|IKK|BKK|ADAC|ARD|GEMA|GEZ|RTL|SWR|ZDF|DB|HUK|HUK24|ARAG|NRW|RWTH|IHK|LB|ABB|LHB|BZA|BZ|FC|FDP|UNICEF|IG|VIT|OFFIS|PATRIZIA|ETEM)\b|e\. ?V\b|e\. K\b|[Bb]ank\b|BANK\b|[Kk]asse\b|[Ww]erke\b|WERKE|Deutsche[rs]?\b|Post\b|Center\b|Holding|Shop\b|Stadt (?!Wehlen)[A-Z]|^Kreis |Otto |Möbel|Werbes|Pharm|Group\b|^(hkk|mhplus|TASSO|PS-Team|Tchibo|Miele|Heycom|Praktiker|Bauhaus|Siemens|Hilti|Gummi-Mayer|Castrum|Schneefernerhaus|Bußgeldstelle|Salzlandkreis|Schwalm-Eder-Kreis|SOS-Kinderdörfer|StädteRegion Aachen|Aktion Mensch|Münchener Verein|Alte Leipziger|Erwin Müller|Walter Günther|Brigitta Winter .*|Wahl Finance|American Express .*|Sigloch Distribution|Triaz .*|Office Discount|creation L|Tiefbauamt|Christkindspostamt)$/;
+  var FIRMA_X = /Postfach|Post[Ff]inance|[Vv]ersich|\b(PF|UBS|SBB|UPD|KATA|OFS|SSF|SPI|SPILOG|PSI|AAL|D4|VZ|CS|SC|MS|ETH|IBRS|EKZ|PZ|K AG|Adm cant|Services|Votations?|Polyval|Mutuel|Verarb|Weihnachten|Swisscom|Fächer|Ringier|Caselle?|Helsana|Voice|R Digest|Tessi|Ifolor|Künzler)\b|Reader's|Sonderdienste|Kant\. Verw|Vögele|Mona Versand|Presse-Serv|Verarbeitungszentrum|Einkaufszentrum|Businesszentrum|Paraplegikerzentrum|centre de traitement|Vereinte Nationen/;
   function plzRows() { /* Namensliste einmal aufbauen */
     if (PLZ.rows) return PLZ.rows;
-    var rows = [];
+    var rows = [], firmen = {};
     PLZ_LAENDER.forEach(function (cc) {
       var t = window.RR_PLZ && window.RR_PLZ[cc];
       if (typeof t !== 'string') return;
@@ -1408,12 +1433,22 @@ a { color: inherit; }
         if (f.length < 4) return;
         var la = parseFloat(f[2]), lo = parseFloat(f[3]);
         if (!isFinite(la) || !isFinite(lo)) return;
+        if (cc === 'DE') { if (FIRMA_DE.test(f[1]) || FIRMA_DE2.test(f[1])) firmen[f[0]] = 1; } else if (FIRMA_X.test(f[1])) return;
         var n = fold(f[1]);
         rows.push({ cc: cc, plz: f[0], name: f[1], lat: la, lng: lo, f1: n, f2: fold2(n) });
       });
     });
-    PLZ.rows = rows;
-    return rows;
+    PLZ.rows = rows.filter(function (r) { return r.cc !== 'DE' || !firmen[r.plz]; });
+    return PLZ.rows;
+  }
+  function nearestPlace(p) { /* nächstgelegener Ort bis 30 km, sonst leer */
+    var best = null, min = 30;
+    plzRows().forEach(function (r) {
+      if (Math.abs(r.lat - p.lat) > 0.3) return;
+      var d = haversine(p, r);
+      if (d < min) { min = d; best = r; }
+    });
+    return best ? best.name.replace(/,\s*\d+\.\s*Bez.*$/, '').replace(/ \d+( .*)?$/, '') : '';
   }
   function r2(x) { return Math.round(x * 100) / 100; }
   function centroid(rs) {
@@ -1426,7 +1461,7 @@ a { color: inherit; }
     var label = (withPlz ? r.plz + ' ' : '') + r.name + (r.cc === 'DE' ? '' : ' (' + r.cc + ')');
     return { name: label, btn: (withPlz ? r.name + ' · ' + r.plz : r.name) + ' · ' + r.cc, lat: c.lat, lng: c.lng, cc: r.cc };
   }
-  function searchPlz(digits, countries) {
+  function searchPlz(digits, countries, rest) { /* rest (optional): nur Zeilen, deren Ort zu diesem Text passt */
     var hits = [];
     countries.forEach(function (cc) {
       var t = window.RR_PLZ && window.RR_PLZ[cc];
@@ -1440,11 +1475,14 @@ a { color: inherit; }
         if (f.length >= 4 && isFinite(la) && isFinite(lo)) rs.push({ cc: cc, plz: f[0], name: f[1], lat: la, lng: lo });
         pos = end < 0 ? -1 : t.indexOf(key, end - 1);
       }
+      if (rest) {
+        rs = rs.filter(function (r) { return fold(r.name) === rest; }).concat(rs.filter(function (r) { var n = fold(r.name); return n !== rest && (n.indexOf(rest) >= 0 || (n.length > 2 && rest.indexOf(n) >= 0)); }));
+      }
       if (rs.length) hits.push(hitFor(rs, true));
     });
     return hits;
   }
-  function searchName(q) {
+  function searchName(q, exactOnly) {
     var q1 = fold(q), q2 = fold2(q1);
     if (!q1) return [];
     var exact = {}, prefix = {}, exactKeys = [], prefixKeys = [];
@@ -1453,7 +1491,7 @@ a { color: inherit; }
       if (r.f1 === q1 || r.f2 === q2) {
         if (!exact[k]) { exact[k] = []; exactKeys.push(k); }
         exact[k].push(r);
-      } else if (!exactKeys.length && (r.f1.indexOf(q1) === 0 || r.f2.indexOf(q2) === 0)) {
+      } else if (!exactOnly && !exactKeys.length && (r.f1.indexOf(q1) === 0 || r.f2.indexOf(q2) === 0)) {
         if (!prefix[k]) { prefix[k] = []; prefixKeys.push(k); }
         prefix[k].push(r);
       }
@@ -1461,18 +1499,79 @@ a { color: inherit; }
     var groups = exactKeys.length ? exactKeys.map(function (k) { return exact[k]; }) : prefixKeys.map(function (k) { return prefix[k]; });
     var hits = [];
     groups.forEach(function (rs) {
-      if (hits.length >= 8) return;
+      if (!exactOnly && hits.length >= 8) return;
       var c = centroid(rs), near = rs.every(function (r) { return haversine(c, r) < 15; });
       if (near) { hits.push(hitFor(rs, false)); return; }
       var byPlz = {}, order = [];
       rs.forEach(function (r) { if (!byPlz[r.plz]) { byPlz[r.plz] = []; order.push(r.plz); } byPlz[r.plz].push(r); });
       order.forEach(function (p) { hits.push(hitFor(byPlz[p], true)); });
     });
-    return hits.slice(0, 8);
+    return exactOnly ? hits : hits.slice(0, 8);
+  }
+  /* PLZ mit weiterem Text. Passt der Ort zur PLZ („08064 Zwickau“) oder steht das Land davor („D-08064 …“), gilt die PLZ sofort.
+     Sonst („08064 Cainsdorf“, „75015 Paris“) wird erst online gesucht; die deutsche PLZ ist dann nur der Rückfall mit Hinweis. */
+  function splitPlz(raw) {
+    var m = /^(?:(D|DE|A|AT|CH)[\s\-]*)?(\d{4,5})[\s,]+(.+)$/i.exec(raw), c, d, t;
+    if (m) { c = m[1]; d = m[2]; t = m[3]; }
+    else if ((m = /^(.+?)[\s,(]+(?:(D|DE)[\s\-]*)?(\d{5})\)?$/i.exec(raw))) { c = m[2]; d = m[3]; t = m[1]; }
+    else return null;
+    c = (c || '').toUpperCase();
+    return { plz: d, text: t, rest: fold(t), fest: !!c, cc: d.length === 5 ? (!c || c.charAt(0) === 'D' ? ['DE'] : []) : c === 'CH' ? ['CH'] : c.charAt(0) === 'A' ? ['AT'] : c ? [] : ['AT', 'CH'] };
+  }
+  function searchPlzText(raw) {
+    var p = splitPlz(raw), hits;
+    if (!p) return null;
+    hits = p.rest ? searchPlz(p.plz, p.cc, p.rest) : [];
+    if (!hits.length && (p.fest || !p.rest)) hits = searchPlz(p.plz, p.cc);
+    return hits;
+  }
+  /* „Cainsdorf bei Zwickau“, „Cainsdorf, Zwickau“, „Cainsdorf (Zwickau)“, „Cainsdorf/Zwickau“, „Zwickau-Cainsdorf“:
+     small = kleiner Ort, big = größerer Ort, q = Text für die Online-Suche, swap = Reihenfolge unsicher */
+  function splitPlace(raw) {
+    var m = /^(.+?)\s*\(\s*([^()]+?)\s*\)$/.exec(raw) || /^(.+?)[\s,]+(?:bei|b\.|nahe|near)\s+(.+)$/i.exec(raw) || /^([^\/]+?)\s*\/\s*([^\/]+)$/.exec(raw);
+    if (m) return { small: m[1], big: m[2], q: m[1] + ', ' + m[2] };
+    m = /^([^,]+?)\s*,\s*([^,]+)/.exec(raw);
+    if (m) return { small: m[1], big: m[2].trim(), q: raw };
+    m = /^([^\-]+?)\s*-\s*([^\-]+)$/.exec(raw);
+    return m ? { small: m[2], big: m[1], q: raw, swap: true } : null;
+  }
+  var KEIN_ORT = /^(sachsen|hessen|thuringen|schwaben|elbe|lahn|inn)$/; /* Länder und Flüsse, die auch als kleiner Ort in der Tabelle stehen */
+  function exactPlace(t) { return KEIN_ORT.test(fold(t)) ? [] : searchName(t, true); }
+  /* Online nichts gefunden oder nicht erreichbar: mit der Tabelle weiterhelfen. Gibt true zurück, wenn es geklappt hat. */
+  function useBigger(p, raw) {
+    if (PLZ.state !== 2) return false;
+    var z = splitPlz(raw), zh = z && z.plz.length === 5 ? searchPlz(z.plz, z.cc) : [];
+    if (zh.length) {
+      var zt = z.text.length > 40 ? z.text.slice(0, 40) + '…' : z.text;
+      choose(zh[0]);
+      msg(tt(zt + ' habe ich nicht gefunden, ich nehme ' + zh[0].name + '.', 'I could not find ' + zt + ', so I am using ' + zh[0].name + '.'));
+      return true;
+    }
+    if (!p) return false;
+    var small = p.small, big = exactPlace(p.big);
+    if (!big.length && p.swap) { small = p.big; big = exactPlace(p.small); }
+    var own = exactPlace(small);
+    if (big.length) own = own.filter(function (h) { return big.some(function (b) { return haversine(h, b) < 40; }); });
+    if (own.length && !big.length) { /* Zusatz unbekannt: nachfragen, sonst landet „Planitz, Sachsen“ still in Österreich */
+      showPicks(own.slice(0, 8));
+      msg(tt('Meinst du diesen Ort?', 'Do you mean this place?'));
+      return true;
+    }
+    if (own.length) { present(own.slice(0, 8)); return true; }
+    if (!big.length) return false;
+    var s = small.length > 40 ? small.slice(0, 40) + '…' : small;
+    if (big.length > 1) {
+      showPicks(big.slice(0, 8));
+      msg(tt(s + ' habe ich nicht gefunden. Bitte wähle:', 'I could not find ' + s + '. Please choose:'));
+      return true;
+    }
+    choose(big[0]);
+    msg(tt(s + ' habe ich nicht gefunden, ich nehme ' + big[0].name + '.', 'I could not find ' + s + ', so I am using ' + big[0].name + '.'));
+    return true;
   }
   function searchOffline(raw) {
     var m = /^(?:(D|DE|A|AT|CH)[\s\-]*)?(\d{4,5})$/i.exec(raw);
-    if (!m) return searchName(raw);
+    if (!m) return searchPlzText(raw) || searchName(raw);
     var cc = m[1] ? m[1].toUpperCase() : '', digits = m[2];
     if (cc === 'D') cc = 'DE';
     if (cc === 'A') cc = 'AT';
@@ -1492,13 +1591,20 @@ a { color: inherit; }
     return t.length > 70 ? t.slice(0, 67).replace(/[,\s]+$/, '') + '…' : t;
   }
   function searchOnline(raw, seq) {
-    var offlineMsg = tt('Ohne Internet finde ich nur PLZ und Orte in Deutschland, Österreich und der Schweiz.', 'Without internet I can only find postcodes and places in Germany, Austria and Switzerland.');
-    if (navigator.onLine === false || typeof fetch !== 'function') { msg(offlineMsg); return; }
+    var parts = splitPlace(raw);
+    function notReachable() {
+      if (useBigger(parts, raw)) return;
+      var off = navigator.onLine === false;
+      if (/^[\d\s]+$/.test(raw)) { msg(tt('Diese PLZ kenne ich nicht, und die Online-Suche ist gerade nicht erreichbar.', 'I do not know this postcode, and the online search is not reachable right now.')); return; }
+      msg((off ? tt('Ohne Internet finde ich diesen Ort nicht.', 'Without internet I cannot find this place.') : tt('Die Online-Suche ist gerade nicht erreichbar.', 'The online search is not reachable right now.')) +
+        tt(' Gib bitte deine PLZ ein (Deutschland, Österreich, Schweiz).', ' Please enter your postcode (Germany, Austria, Switzerland).'));
+    }
+    if (navigator.onLine === false || typeof fetch !== 'function') { notReachable(); return; }
     msg(tt('Suche bei OpenStreetMap …', 'Searching OpenStreetMap …'));
     var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
     searchCtrl = ctrl;
     var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) { /* egal */ } } }, 8000);
-    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&accept-language=' + (LANG === 'en' ? 'en' : 'de') + '&q=' + encodeURIComponent(raw);
+    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&accept-language=' + (LANG === 'en' ? 'en' : 'de') + '&q=' + encodeURIComponent(parts ? parts.q : raw);
     fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
       if (!r.ok) throw new Error('http');
       return r.json();
@@ -1515,20 +1621,19 @@ a { color: inherit; }
         seen[label] = 1;
         hits.push({ name: label, btn: label, lat: r2(la), lng: r2(lo) });
       });
-      if (!hits.length) { msg(tt('Nichts gefunden. Prüfe die Schreibweise oder gib die PLZ ein.', 'Nothing found. Check the spelling or enter the postcode.')); return; }
+      if (!hits.length) { if (!useBigger(parts, raw)) msg(tt('Nichts gefunden. Prüfe die Schreibweise oder gib die PLZ ein.', 'Nothing found. Check the spelling or enter the postcode.')); return; }
       present(hits);
     }).catch(function () {
       clearTimeout(timer);
       if (seq !== searchSeq) return;
       searchCtrl = null;
-      msg(navigator.onLine === false ? offlineMsg : tt('Die Online-Suche ist gerade nicht erreichbar. Gib eine PLZ oder einen Ort aus Deutschland, Österreich oder der Schweiz ein.', 'The online search is not reachable right now. Enter a postcode or place in Germany, Austria or Switzerland.'));
+      notReachable();
     });
   }
   function submitPlace() {
     var raw = $('placeIn').value.replace(/\s+/g, ' ').trim();
     if (!raw) { $('placeIn').focus(); return; }
-    var seq = ++searchSeq;
-    if (searchCtrl) { try { searchCtrl.abort(); } catch (e) { /* egal */ } searchCtrl = null; }
+    var seq = stopSearch();
     showPicks([]);
     msg('');
     plzLoad(function (ok) {
@@ -1540,37 +1645,36 @@ a { color: inherit; }
   }
 
   function buildHome() {
-    var sel = $('homeSel');
-    sel.addEventListener('change', function () {
-      if (sel.value === 'custom') return;
-      state.home = parseInt(sel.value, 10);
-      state.custom = null;
-      state.sortDist = true;
-      storeSet('rr_home', String(state.home));
-      storeDel('rr_loc');
-      storeSet('rr_sort', 'dist');
-      searchSeq++;
-      showPicks([]);
-      msg('');
-      refresh();
-    });
+    $('homeDel').addEventListener('click', removeLoc);
     $('geoBtn').addEventListener('click', function () {
+      var seq = stopSearch();
       msg(tt('Standort wird gesucht …', 'Finding your location …'));
       showPicks([]);
       var fail = function () {
+        if (seq !== searchSeq) return; /* inzwischen wurde ein Ort eingegeben */
         msg(tt('Der Standort ist hier nicht verfügbar. Gib einfach deine PLZ oder deinen Ort ein.', 'Your location is not available here. Just enter your postcode or place.'));
         $('placeIn').focus();
       };
       try {
         if (!navigator.geolocation) { fail(); return; }
         navigator.geolocation.getCurrentPosition(function (p) {
-          saveLoc({ name: 'Mein Standort', lat: r2(p.coords.latitude), lng: r2(p.coords.longitude) });
+          if (seq !== searchSeq) return;
+          var c = { name: 'Mein Standort', lat: r2(p.coords.latitude), lng: r2(p.coords.longitude), near: '' };
+          saveLoc(c);
           msg('');
           refresh();
+          plzLoad(function (ok) { /* Der Ort wirkt sofort, der Name kommt nach */
+            if (!ok || state.custom !== c) return;
+            c.near = nearestPlace(c);
+            if (!c.near) return;
+            storeLoc(c);
+            updateHome();
+          });
         }, fail, { timeout: 8000 });
       } catch (e) { fail(); }
     });
     $('sortBtn').addEventListener('click', function () {
+      if (!home()) { needPlace(); return; }
       state.sortDist = !state.sortDist;
       storeSet('rr_sort', state.sortDist ? 'dist' : 'date');
       state.active = null;
@@ -1581,13 +1685,10 @@ a { color: inherit; }
   }
   function msg(t) { var m = $('geoMsg'); m.textContent = t; m.hidden = !t; }
   function updateHome() {
-    var sel = $('homeSel');
-    sel.textContent = '';
-    HOMES.forEach(function (h, i) { sel.appendChild(el('option', { value: String(i), text: cityDisp(h.name) })); });
-    if (state.custom) {
-      sel.appendChild(el('option', { value: 'custom', text: state.custom.name === 'Mein Standort' ? tt('Mein Standort', 'My location') : state.custom.name }));
-      sel.value = 'custom';
-    } else { sel.value = String(state.home); }
+    var h = home(), n = $('homeName');
+    n.textContent = h ? locLabel(h) : tt('Bitte PLZ oder Ort eingeben', 'Please enter a postcode or place');
+    n.classList.toggle('set', !!h);
+    $('homeDel').hidden = !h;
     $('sortBtn').setAttribute('aria-pressed', state.sortDist ? 'true' : 'false');
   }
 
@@ -1895,7 +1996,7 @@ a { color: inherit; }
 
   function card(e, n) {
     var d = dist(e);
-    var meta = cityDisp(e.city) + ', ' + countryDisp(e.countryName) + tt(' · Luftlinie ca. ', ' · approx. ') + fmtNum(Math.round(d / 10) * 10) + tt(' km', ' km as the crow flies');
+    var meta = cityDisp(e.city) + ', ' + countryDisp(e.countryName) + (d === null ? '' : tt(' · Luftlinie ca. ', ' · approx. ') + fmtNum(Math.round(d / 10) * 10) + tt(' km', ' km as the crow flies'));
     var multi = e.endD > e.startD;
     var stub = el('div', { class: 'stub' }, [
       el('span', { class: 'd', text: String(e.startD.getDate()) }),
@@ -2006,7 +2107,7 @@ a { color: inherit; }
   function refresh() {
     state.limit = PAGE;
     var list = events.filter(function (e) { return matches(e, true); });
-    if (state.sortDist) { /* Nächste zuerst: nach ganzen km, dann nach Datum */
+    if (state.sortDist && home()) { /* Nächste zuerst: nach ganzen km, dann nach Datum */
       var hp = home();
       list = list.map(function (e, i) { return { e: e, k: Math.round(haversine(hp, e)), i: i }; })
         .sort(function (a, b) { return a.k - b.k || a.e.startD - b.e.startD || a.i - b.i; })
