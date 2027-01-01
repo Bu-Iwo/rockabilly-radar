@@ -19,6 +19,8 @@ const quellen = JSON.parse(fs.readFileSync(process.env.QUELLEN || new URL('./que
 // ---- Automatische Liste: Veranstalter-Links aus events*.js und Band-Seiten aus kuenstler.js ----
 const kalenderRegex = /(swingcalendar|we-love-country|boogietanzen|rock-and-roll-termine|brokensilence|jukeboxstompers)/i;
 const nichtLesen = /(facebook|instagram|fb\.me|youtube|twitter|x\.com|tiktok|google\.|wa\.me|whatsapp)/i;
+// Seiten, die nie gelesen werden (gilt auch fuer eingebettete Fenster und Weiterleitungen)
+const blockiert = new Set((process.env.NICHT_LESEN || 'the-firebirds.de,c-a-t-enterprises.de,boozebombs.de,reach-country.de').split(','));
 function kurz(u) { const x = new URL(u); return (x.hostname.replace(/^www\./, '') + x.pathname).replace(/[^a-z0-9]+/gi, '-').replace(/-+$/, '').slice(0, 50) + '-' + crypto.createHash('md5').update(u).digest('hex').slice(0, 6); }
 function ladeJs(datei) {
   const f = path.join(REPO, datei);
@@ -48,7 +50,6 @@ function autoSeiten() {
     if (b.lesbar === 'nur-facebook') continue;
     nimm(b.terminseite, 'band'); nimm(b.homepage, 'band');
   }
-  const blockiert = new Set((process.env.NICHT_LESEN || 'the-firebirds.de,c-a-t-enterprises.de,boozebombs.de,reach-country.de').split(','));
   return [...urls].filter(([u]) => !blockiert.has(hostOf(u))).map(([url, typ]) => ({ id: typ[0] + '-' + kurz(url), url, typ, js: false, auto: true }));
 }
 let alle = quellen.seiten.map(s => ({ ...s, typ: s.typ || 'kalender' }));
@@ -148,12 +149,27 @@ async function holen(s) {
   for (let versuch = 1; versuch <= 3; versuch++) {
     try {
       if (s.js) return await mitBrowser(s.url);
-      const r = await fetch(s.url, { headers: { 'User-Agent': UA, 'Accept-Language': 'de,en;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(45000) });
+      // Weiterleitungen einzeln folgen, damit keine gesperrte Seite ueber einen Umweg gelesen wird
+      let ziel = s.url, r;
+      for (let schritt = 0; ; schritt++) {
+        if (blockiert.has(hostOf(ziel))) throw Object.assign(new Error('Seite steht auf der Sperrliste'), { endgueltig: true });
+        r = await fetch(ziel, { headers: { 'User-Agent': UA, 'Accept-Language': 'de,en;q=0.8' }, redirect: 'manual', signal: AbortSignal.timeout(45000) });
+        const weiter = r.status >= 300 && r.status < 400 && r.headers.get('location');
+        if (!weiter) break;
+        if (schritt >= 10) throw Object.assign(new Error('zu viele Weiterleitungen'), { endgueltig: true });
+        await r.body?.cancel(); ziel = new URL(weiter, ziel).href;
+      }
       if (r.status === 403 || r.status === 401 || r.status === 404 || r.status === 410) throw Object.assign(new Error('HTTP ' + r.status), { endgueltig: true });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const typ = r.headers.get('content-type') || '';
       if (!/text|html|xml|json/i.test(typ) && typ) throw Object.assign(new Error('kein Text: ' + typ), { endgueltig: true });
-      return await r.text();
+      // Zuerst streng als UTF-8 lesen; nur wenn das nicht passt, gilt der angegebene Zeichensatz (aeltere Seiten)
+      const roh = Buffer.from(await r.arrayBuffer());
+      try { return new TextDecoder('utf-8', { fatal: true }).decode(roh); } catch { /* kein UTF-8 */ }
+      const satz = (typ.match(/charset=["']?([\w-]+)/i) || roh.subarray(0, 3000).toString('latin1').match(/<meta[^>]+charset=["']?([\w-]+)/i) || [])[1] || 'windows-1252';
+      // Angeblich UTF-8, aber vereinzelt fehlerhaft: wie bisher lesen, wenn die meisten Umlaute stimmen
+      if (/^utf-?8$/i.test(satz)) { const t = roh.toString('utf8'); return /[äöüßÄÖÜ]/.test(t) ? t : new TextDecoder('windows-1252').decode(roh); }
+      try { return new TextDecoder(satz).decode(roh); } catch { return new TextDecoder('windows-1252').decode(roh); }
     } catch (e) {
       letzterFehler = String(e.message || e);
       if (e.endgueltig) break;
@@ -218,6 +234,25 @@ async function bilderLesen(s, html) {
   return { text: teile.join('\n'), gelesen, fehler };
 }
 
+// ---- Eingebettete Fenster (frame/iframe): aeltere Seiten zeigen ihren Inhalt oft nur darin ----
+async function fensterLesen(html, basis, fehler = [], tiefe = 1, gesehen = new Set([basis])) {
+  const teile = [];
+  for (const m of html.matchAll(/<i?frame\s[^>]*?src=["']?([^"'\s>]+)/gi)) {
+    let u; try { u = new URL(m[1].replace(/&amp;/g, '&'), basis).href; } catch { continue; }
+    if (!/^https?:/.test(u) || gesehen.has(u) || gesehen.size > 8 || nichtLesen.test(u) || blockiert.has(hostOf(u))) continue;
+    gesehen.add(u);
+    try {
+      if (!(await robotsErlaubt(u))) continue;
+      await sleep(PAUSE_MS);
+      const innen = await holen({ url: u, js: false });
+      const { text, links } = htmlZuText(innen, u);
+      if (text) teile.push({ text: '=== EINGEBETTETES FENSTER [' + u + '] ===\n' + text, links });
+      if (tiefe < 3) teile.push(...await fensterLesen(innen, u, fehler, tiefe + 1, gesehen));
+    } catch (e) { if (/^<frame/i.test(m[0])) fehler.push(u + ': ' + String(e.message || e).slice(0, 80)); }
+  }
+  return teile;
+}
+
 for (const s of alle) {
   const eintrag = { id: s.id, url: s.url, typ: s.typ, status: 'fehler', bytes: 0, fehler: '', ok_seit: '' };
   try {
@@ -228,6 +263,13 @@ for (const s of alle) {
       // Pruefseite statt Inhalt (Schutz vor Programmen): nicht umgehen, als Fehler melden, letzten guten Text behalten
       if (seitentext.length < 600 && /w(ä|ae)hrend Ihre Anfrage gepr(ü|ue)ft wird|checking your browser|verify you are human|just a moment/i.test(seitentext)) throw new Error('Pruefseite statt Inhalt');
       let text = seitentext;
+      if (seitentext.length < 1500) {
+        const fensterFehler = [];
+        const fenster = await fensterLesen(html, s.url, fensterFehler);
+        // Seite besteht aus Fenstern und eines fehlt: als Fehler melden, damit der letzte gute Text bleibt
+        if (fensterFehler.length) throw new Error('Fenster nicht lesbar: ' + fensterFehler[0]);
+        if (fenster.length) { eintrag.fenster = fenster.length; text += '\n' + fenster.map(f => f.text).join('\n'); for (const f of fenster) links.push(...f.links); }
+      }
       if (s.bilder) {
         const b = await bilderLesen(s, html);
         eintrag.bilder_gelesen = b.gelesen;

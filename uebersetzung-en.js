@@ -424,6 +424,18 @@ window.RR_EN = {
       "Doors 18:00, music from 19:00 to 23:00. Admission €15. Reservations: +49 341 9117158. (pin at city centre)",
     "Oldies, Country, Rock und Pop. Einlass 18:30 Uhr, Beginn 20:00 Uhr. Eintritt 29 €. Reservierung: 0341 9117158. (Stadtkoordinate)":
       "Oldies, country, rock and pop. Doors 18:30, starts 20:00. Admission €29. Reservations: +49 341 9117158. (pin at city centre)",
+    "Beginn 17:00 Uhr, im Wintergarten. Oldies und Rock. (Stadtkoordinate)":
+      "Starts at 5 pm, in the winter garden. Oldies and rock. (pin at city centre)",
+    "Oldies und Rock. Uhrzeit noch nicht bekannt. (Stadtkoordinate)":
+      "Oldies and rock. Time not announced yet. (pin at city centre)",
+    "Oldies und Rock bei der Personenschifffahrt. Uhrzeit und Karten bitte beim Veranstalter erfragen. (Stadtkoordinate)":
+      "Oldies and rock with the passenger boat service. Please ask the organiser about time and tickets. (pin at city centre)",
+    "Beginn 18:00 Uhr. Oldies und Rock. (Stadtkoordinate)":
+      "Starts at 6 pm. Oldies and rock. (pin at city centre)",
+    "Oldies und Rock. Ob das Fest für alle offen ist, bitte vorher erfragen. (Stadtkoordinate)":
+      "Oldies and rock. Please ask beforehand whether the event is open to everyone. (pin at city centre)",
+    "Oldies und Rock. Uhrzeit und Preis noch nicht bekannt. Reservierung: 0341 9117158. (Stadtkoordinate)":
+      "Oldies and rock. Time and price not announced yet. Reservations: +49 341 9117158. (pin at city centre)",
     "Oldies und Rock, von 10:00 bis etwa 18:00 Uhr, mit Bierwagen und Grill. Reservierung: 0341 9117158. (Stadtkoordinate)":
       "Oldies and rock, from 10:00 to about 18:00, with beer wagon and barbecue. Reservations: +49 341 9117158. (pin at city centre)",
     "Classic Rock, kein reiner Rock'n'Roll-Abend. Beginn 19:00 Uhr. Eintritt 25,90 €, online zuzüglich Gebühr. (Stadtkoordinate)":
