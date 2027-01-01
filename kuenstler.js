@@ -5244,8 +5244,8 @@ window.RR_KUENSTLER = {
     "Round Up Boys"
    ],
    "homepage": "http://www.theroundupboys.de/",
-   "lesbar": "offen",
-   "geprueft": "",
+   "lesbar": "ja",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 0,
    "stil": [
@@ -5254,7 +5254,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Seite ließ sich am 01.01.2027 nicht abrufen.",
+   "hinweis": "Termine stehen auf der Startseite. Der GitHub-Abruf kann die Seite lesen, WebFetch nicht.",
    "von": "nutzer"
   },
   {
@@ -5471,8 +5471,8 @@ window.RR_KUENSTLER = {
     "Mike and Friends"
    ],
    "homepage": "http://www.maikundfriends.de/maikandfriends.htm",
-   "lesbar": "offen",
-   "geprueft": "",
+   "lesbar": "nein",
+   "geprueft": "2027-01-01",
    "naechste": "",
    "termine": 0,
    "stil": [
@@ -5481,7 +5481,7 @@ window.RR_KUENSTLER = {
    "land": [
     "Deutschland"
    ],
-   "hinweis": "Oldies und Rock, Raum Leipzig. Seite ließ sich am 01.01.2027 nicht abrufen.",
+   "hinweis": "Oldies und Rock, Raum Leipzig. Die Seite zeigt keine Termine als Text.",
    "von": "nutzer"
   },
   {

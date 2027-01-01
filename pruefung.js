@@ -233,6 +233,8 @@ window.RR_PRUEFUNG = {
     "x-sb-20270522-dresden-swingin-bluebirds": { datum: "2027-01-01", art: "kalender" },
     "x-rb-20270411-dresden-tea-time-dance": { datum: "2027-01-01", art: "kalender" },
     "x-eb-20270220-wurzen-die-eis-boys": { datum: "2026-12-09", art: "kalender" },
+    "x-ru-20270529-teterow-rust-n-dust": { datum: "2027-01-01", art: "kalender" },
+    "w-20270220-amsterdam-round-up-boys": { datum: "2027-01-01", art: "kalender" },
     "x-pb-20270206-leipzig-boots-n-boogie": { datum: "2027-01-01", art: "veranstalter" },
     "x-pb-20270430-leipzig-tanz-in-den-mai": { datum: "2027-01-01", art: "veranstalter" },
     "x-pb-20270506-leipzig-himmelfahrt": { datum: "2027-01-01", art: "veranstalter" },

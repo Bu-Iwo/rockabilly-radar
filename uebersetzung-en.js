@@ -388,8 +388,8 @@ window.RR_EN = {
       "Times and prices not yet known.",
     "12:00–23:45 Uhr, Eintritt frei. Dazu Autoschau und Kinderspielplatz.":
       "12:00–23:45, free admission. Plus a car show and a children's playground.",
-    "Das vollständige Programm war im Oktober 2026 noch nicht bekannt. Cherry Casino and the Gamblers spielen laut eigener Homepage am 5. September.":
-      "The full line-up was not yet known in October 2026. Cherry Casino and the Gamblers play on 5 September, per their own website.",
+    "Das vollständige Programm war im Oktober 2026 noch nicht bekannt. Laut den Homepages der Bands: The Round Up Boys am 2. September, Cherry Casino and the Gamblers am 5. September.":
+      "The full line-up was not yet known in October 2026. Per the bands' websites: The Round Up Boys on 2 September, Cherry Casino and the Gamblers on 5 September.",
     "Einlass Freitag und Samstag 9–22 Uhr, Sonntag 9–14 Uhr. Freitag: Shotgun Jones 20:30 Uhr, Lucy & Hangover 22:30 Uhr. Samstag: Caitlin Cracker & The Dynamite T. Orchestra 20:30 Uhr, The AC/DCs 22:30 Uhr. Camper können ab Donnerstag, 17.06., 16:00 Uhr anreisen, La Stibo spielt dann um 21:00 Uhr. Shotgun Jones nennt den Freitag auch auf der eigenen Homepage.":
       "Entry Friday and Saturday 9:00–22:00, Sunday 9:00–14:00. Friday: Shotgun Jones 20:30, Lucy & Hangover 22:30. Saturday: Caitlin Cracker & The Dynamite T. Orchestra 20:30, The AC/DCs 22:30. Campers can arrive from Thursday 17 June, 16:00; La Stibo play that evening at 21:00. Shotgun Jones also list the Friday on their own website.",
     "Einlass 21:00 Uhr. Elvis-Geburtstagsfeier des Louisiana Rhythm Club.":
@@ -486,8 +486,12 @@ window.RR_EN = {
       "Starts 19:30. (pin at city centre)",
     "5. Treffen der US Car Drivers Gera, erstmals ein ganzes Wochenende. Live-Band am Freitag- und Samstagabend, Prämierung am Samstag, Brunch am Sonntag bis Mittag. Bands, Musikrichtung, Uhrzeiten und Preise sind noch nicht bekannt.":
       "5th meet of the US Car Drivers Gera, for the first time a whole weekend. Live band on Friday and Saturday evening, awards on Saturday, brunch on Sunday until noon. Bands, music style, times and prices are not yet known.",
-    "Freitag 18:00 Uhr bis Sonntag 12:00 Uhr. Sieben Bands und DJs sind angekündigt, die Namen fehlen noch. Bisher steht der Termin nur in einem Terminportal, dort ist auch die Ortsangabe nicht ganz eindeutig. Die Musikrichtung ist noch nicht bestätigt. Bitte beim Veranstalter prüfen. (Stadtkoordinate)":
-      "Friday 18:00 to Sunday 12:00. Seven bands and DJs are announced, names still to come. So far the event is listed on one event portal only, where the location is not entirely clear either. The music style is not yet confirmed. Please check with the organiser. (pin at city centre)",
+    "The Round Up Boys spielen dort laut eigener Homepage am 29. Mai. Eingetragen ist nur dieser Tag, das Treffen kann länger dauern. Bitte beim Veranstalter prüfen. (Stadtkoordinate)":
+      "The Round Up Boys play there on 29 May, per their own website. Only this day is listed; the meeting may last longer. Please check with the organiser. (pin at city centre)",
+    "Konzerttermin laut Homepage der Band. Uhrzeit noch nicht bekannt. (Stadtkoordinate)":
+      "Concert date per the band's website. Time not yet known. (pin at city centre)",
+    "Freitag 18:00 Uhr bis Sonntag 12:00 Uhr. Sieben Bands und DJs sind angekündigt. The Round Up Boys spielen laut eigener Homepage am Samstag, 19. Juni, in Fulgenstadt. (Stadtkoordinate)":
+      "Friday 18:00 to Sunday 12:00. Seven bands and DJs are announced. The Round Up Boys play in Fulgenstadt on Saturday, 19 June, per their own website. (pin at city centre)",
     "Samstag 11:00–22:00 Uhr, Sonntag 11:00–18:00 Uhr. US-Cars und Harleys. Bands und Musikrichtung sind noch nicht bekannt. (Stadtkoordinate)":
       "Saturday 11:00–22:00, Sunday 11:00–18:00. US cars and Harleys. Bands and music style are not yet known. (pin at city centre)",
     "Beginn 20:00 Uhr. Karten ab 39,66 €. (Stadtkoordinate)":
@@ -506,8 +510,8 @@ window.RR_EN = {
       "Dance weekend at the hotel, from £299 for 3 nights with half board. Day ticket £30 (from 10:30, including dance classes), evening ticket £25 (from 20:00).",
     "Bisher ist nur der Freitag veröffentlicht, weitere Festivaltage können noch dazukommen. Mike Sanchez spielt mit Gone Hepsville. Uhrzeit und Preis noch nicht bekannt.":
       "So far only the Friday has been published; more festival days may follow. Mike Sanchez plays with Gone Hepsville. Time and price not yet known.",
-    "Cherry Casino and the Gamblers spielen laut eigener Homepage am 25. Juni. Weitere Bands sind noch nicht bekannt.":
-      "Cherry Casino and the Gamblers play on 25 June, per their own website. Other bands are not yet known.",
+    "Laut den Homepages der Bands: Cherry Casino and the Gamblers am 25. Juni, The Round Up Boys am 26. Juni. Weitere Bands sind noch nicht bekannt.":
+      "Per the bands' websites: Cherry Casino and the Gamblers on 25 June, The Round Up Boys on 26 June. Other bands are not yet known.",
     "Mittwoch: Roll'n'Rock (18:00 Uhr, Mainstreet). Donnerstag: Juke West & The Band (Mainstreet, Uhrzeit bitte prüfen), De Waltons (20:00 Uhr, Hudson Bay). Freitag: Black Snake (13:00 Uhr, Mainstreet), Juke West & The Band (20:00 Uhr, Hudson Bay), All Star Band (21:30 Uhr, Music Hall). Samstag: LenneBrothers Band (18:30 Uhr, Music Hall), Marc Miner & Last Heroes (20:00 Uhr, Hudson Bay). Einlass Mittwoch und Donnerstag ab 14:00 Uhr, Freitag und Samstag ab 9:00 Uhr.":
       "Wednesday: Roll'n'Rock (18:00, Mainstreet). Thursday: Juke West & The Band (Mainstreet, please check the time), De Waltons (20:00, Hudson Bay). Friday: Black Snake (13:00, Mainstreet), Juke West & The Band (20:00, Hudson Bay), All Star Band (21:30, Music Hall). Saturday: LenneBrothers Band (18:30, Music Hall), Marc Miner & Last Heroes (20:00, Hudson Bay). Doors Wednesday and Thursday from 14:00, Friday and Saturday from 9:00."
   }

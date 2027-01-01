@@ -1358,20 +1358,6 @@
    "js": false,
    "typ": "veranstalter",
    "bilder": "."
-  },
-  {
-   "id": "b-maik-start",
-   "url": "http://www.maikundfriends.de/",
-   "js": true,
-   "typ": "band",
-   "bilder": "."
-  },
-  {
-   "id": "b-maik-js",
-   "url": "http://www.maikundfriends.de/maikandfriends.htm",
-   "js": true,
-   "typ": "band",
-   "bilder": "."
   }
  ]
 }
