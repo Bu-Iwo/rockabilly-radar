@@ -277,12 +277,11 @@ window.RR_KUENSTLER = {
    "termine": 0,
    "stil": [],
    "land": [],
-   "hinweis": "Termine auf den Seiten konzerte-2026 und konzerte-2027. Abgelehnt: 05.12.2026 Thalheim, 05.06.2027 Marienberg (Bergmannstag).",
+   "hinweis": "Termine auf den Seiten konzerte-2026 und konzerte-2027. Abgelehnt: 05.12.2026 Thalheim. Am 01.01.2027 vom Nutzer wieder gewünscht: 05.06.2027 Marienberg (Bergmannstag).",
    "terminseite": "https://www.shotgunjones.de/konzerte-2027",
    "von": "nutzer",
    "ignorieren": [
-    "2026-12-05",
-    "2027-06-05"
+    "2026-12-05"
    ]
   },
   {
