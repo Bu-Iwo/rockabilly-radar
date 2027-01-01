@@ -36,7 +36,8 @@ window.RR_EN = {
     'Japan': 'Japan',
     'Chile': 'Chile',
     'Mexiko': 'Mexico',
-    'Argentinien': 'Argentina'
+    'Argentinien': 'Argentina',
+    'Ungarn': 'Hungary'
   },
 
   /* Nur Städte mit gebräuchlichem englischem Namen. Zusammengesetzte Namen wie "München-Allach" werden automatisch mit übersetzt. */
@@ -380,6 +381,66 @@ window.RR_EN = {
     "Beginn 21:00 Uhr. 22. Club-Jubiläum des Roadrunner's. Datum und Haus stehen auch auf der Homepage der Band.":
       "Starts 21:00. 22nd anniversary of the Roadrunner's club. Date and venue are also on the band's website.",
     "Nur ab 18 Jahren. Tanzkurs am Samstagnachmittag. Uhrzeiten noch nicht bekannt. (Stadtkoordinate)":
-      "Ages 18 and over only. Dance class on Saturday afternoon. Times not yet known. (pin at city centre)"
+      "Ages 18 and over only. Dance class on Saturday afternoon. Times not yet known. (pin at city centre)",
+    "Uhrzeit und Musik sind noch nicht bekannt, bitte in der Gaststätte nachfragen. (Stadtkoordinate)":
+      "Times and music are not yet known, please ask at the venue. (pin at city centre)",
+    "Classic Rock, kein reiner Rock'n'Roll-Abend. Beginn 19:00 Uhr. Eintritt 25,90 €, online zuzüglich Gebühr. (Stadtkoordinate)":
+      "Classic rock, not a pure rock'n'roll night. Starts 19:00. Admission €25.90, plus a fee when booked online. (pin at city centre)",
+    "Beginn 18:00 Uhr. Eintritt 39,50 €, online zuzüglich Gebühr. (Stadtkoordinate)":
+      "Starts 18:00. Admission €39.50, plus a fee when booked online. (pin at city centre)",
+    "Beginn 12:00 Uhr. Eintritt frei. Die Bands sind noch nicht bekannt. (Stadtkoordinate)":
+      "Starts 12:00. Free admission. The bands are not yet known. (pin at city centre)",
+    "Beginn 19:00 Uhr. Eintritt 20 €, nur Stehplätze, danach Aftershow-Party. Karten an der Abendkasse oder mit Reservierung, die drei Tage vorher schließt. (Stadtkoordinate)":
+      "Starts 19:00. Admission €20, standing room only, followed by an after-show party. Tickets at the door or by reservation, which closes three days before. (pin at city centre)",
+    "Psychobilly. Uhrzeit noch nicht bekannt.":
+      "Psychobilly. Start time not yet known.",
+    "Einlass 18:00 Uhr, Beginn 19:00 Uhr. Karten ab 27,40 €, feste Sitzplätze. (Stadtkoordinate)":
+      "Doors 18:00, starts 19:00. Tickets from €27.40, reserved seating. (pin at city centre)",
+    "Einlass 18:00 Uhr, Beginn 20:00 Uhr. Der Termin steht auf der Homepage der Band, im Programm des Hauses war er am 01.01.2027 noch nicht zu finden. Bitte dort prüfen.":
+      "Doors 18:00, starts 20:00. The date is on the band's website, but was not yet in the venue's programme on 1 Jan 2027. Please check with the venue.",
+    "Einlass 20:00 Uhr. Der Vorverkauf startet noch. Konzerttermin laut Homepage der Band.":
+      "Doors 20:00. Advance sales have not started yet. Concert date per the band's website.",
+    "Einlass 18:00 Uhr, Beginn 19:00 Uhr. Eintritt 22 €, Karten gibt es noch nicht. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Doors 18:00, starts 19:00. Admission €22, tickets not yet on sale. Concert date per the band's website. (pin at city centre)",
+    "Samstag und Sonntag 10:00–18:00 Uhr, dazu Live-Shows, Workshops und BBQ Masters. Karten im Vorverkauf ab 18,02 €. Bands und Musikrichtung sind noch nicht bekannt. (Stadtkoordinate)":
+      "Saturday and Sunday 10:00–18:00, with live shows, workshops and BBQ Masters. Advance tickets from €18.02. Bands and music style are not yet known. (pin at city centre)",
+    "Beginn 19:30 Uhr. Karten ab 49,90 €.":
+      "Starts 19:30. Tickets from €49.90.",
+    "Beginn 20:30 Uhr. (Stadtkoordinate)":
+      "Starts 20:30. (pin at city centre)",
+    "Einlass 20:00 Uhr. Konzerttermin laut Homepage der Band. (Stadtkoordinate)":
+      "Doors 20:00. Concert date per the band's website. (pin at city centre)",
+    "Die Band nennt Einlass 20:00 Uhr, markiert die Angabe aber als noch offen. Eingetragen ist nur der Auftrittstag der Band, die Dauer des Treffens ist noch nicht bekannt. Bitte beim Veranstalter prüfen. (Stadtkoordinate)":
+      "The band states doors at 20:00 but marks this as still to be confirmed. Only the day the band plays is listed; how long the meet lasts is not yet known. Please check with the organiser. (pin at city centre)",
+    "Einlass 19:00 Uhr, Beginn 20:00 Uhr, Ende 02:00 Uhr. Karten 49 €, dazu eventuell Gebühren. Swing, Charleston und Electroswing. Einlass nur mit eigener Porzellantasse. Veranstalter ist das Internationale Dixieland Festival Dresden. (Stadtkoordinate)":
+      "Doors 19:00, starts 20:00, ends 02:00. Tickets €49, fees may apply. Swing, Charleston and electro swing. Entry only with your own china cup. Organised by the International Dixieland Festival Dresden. (pin at city centre)",
+    "Beginn 19:30 Uhr. (Stadtkoordinate)":
+      "Starts 19:30. (pin at city centre)",
+    "5. Treffen der US Car Drivers Gera, erstmals ein ganzes Wochenende. Live-Band am Freitag- und Samstagabend, Prämierung am Samstag, Brunch am Sonntag bis Mittag. Bands, Musikrichtung, Uhrzeiten und Preise sind noch nicht bekannt.":
+      "5th meet of the US Car Drivers Gera, for the first time a whole weekend. Live band on Friday and Saturday evening, awards on Saturday, brunch on Sunday until noon. Bands, music style, times and prices are not yet known.",
+    "Freitag 18:00 Uhr bis Sonntag 12:00 Uhr. Sieben Bands und DJs sind angekündigt, die Namen fehlen noch. Bisher steht der Termin nur in einem Terminportal, dort ist auch die Ortsangabe nicht ganz eindeutig. Die Musikrichtung ist noch nicht bestätigt. Bitte beim Veranstalter prüfen. (Stadtkoordinate)":
+      "Friday 18:00 to Sunday 12:00. Seven bands and DJs are announced, names still to come. So far the event is listed on one event portal only, where the location is not entirely clear either. The music style is not yet confirmed. Please check with the organiser. (pin at city centre)",
+    "Samstag 11:00–22:00 Uhr, Sonntag 11:00–18:00 Uhr. US-Cars und Harleys. Bands und Musikrichtung sind noch nicht bekannt. (Stadtkoordinate)":
+      "Saturday 11:00–22:00, Sunday 11:00–18:00. US cars and Harleys. Bands and music style are not yet known. (pin at city centre)",
+    "Beginn 20:00 Uhr. Karten ab 39,66 €. (Stadtkoordinate)":
+      "Starts 20:00. Tickets from €39.66. (pin at city centre)",
+    "Beginn 19:00 Uhr. (Stadtkoordinate)":
+      "Starts 19:00. (pin at city centre)",
+    "14:00–21:00 Uhr, Eintritt 10 £ an der Tür. Plattenparty mit DJ Strop und drei Gast-DJanes, Livebands sind nicht genannt.":
+      "14:00–21:00, admission £10 at the door. Record party with DJ Strop and three female guest DJs; no live bands are named.",
+    "Tanzwochenende im Hotel, ab 312 £ für 3 Nächte mit Halbpension. Uhrzeiten noch nicht bekannt.":
+      "Dance weekend at the hotel, from £312 for 3 nights with half board. Times not yet known.",
+    "Abend des Plattenlabels Sleazy Records. Uhrzeit und Preis noch nicht bekannt.":
+      "A night by the record label Sleazy Records. Time and price not yet known.",
+    "Zwei einzelne Abende mit gleichem Programm, jeweils 19:30–23:00 Uhr. Karten für Freitag 27,50 £ inklusive Gebühr, ab 18 Jahren. The Firebirds sind hier die englische Band aus Bristol, nicht die deutsche.":
+      "Two separate nights with the same line-up, 19:30–23:00 each. Friday tickets £27.50 including fee, ages 18 and over. The Firebirds here are the English band from Bristol, not the German one.",
+    "Tanzwochenende im Hotel, ab 299 £ für 3 Nächte mit Halbpension. Tageskarte 30 £ (ab 10:30 Uhr, mit Tanzkursen), Abendkarte 25 £ (ab 20:00 Uhr).":
+      "Dance weekend at the hotel, from £299 for 3 nights with half board. Day ticket £30 (from 10:30, including dance classes), evening ticket £25 (from 20:00).",
+    "Bisher ist nur der Freitag veröffentlicht, weitere Festivaltage können noch dazukommen. Mike Sanchez spielt mit Gone Hepsville. Uhrzeit und Preis noch nicht bekannt.":
+      "So far only the Friday has been published; more festival days may follow. Mike Sanchez plays with Gone Hepsville. Time and price not yet known.",
+    "Cherry Casino and the Gamblers spielen laut eigener Homepage am 25. Juni. Weitere Bands sind noch nicht bekannt.":
+      "Cherry Casino and the Gamblers play on 25 June, per their own website. Other bands are not yet known.",
+    "Mittwoch: Roll'n'Rock (18:00 Uhr, Mainstreet). Donnerstag: Juke West & The Band (Mainstreet, Uhrzeit bitte prüfen), De Waltons (20:00 Uhr, Hudson Bay). Freitag: Black Snake (13:00 Uhr, Mainstreet), Juke West & The Band (20:00 Uhr, Hudson Bay), All Star Band (21:30 Uhr, Music Hall). Samstag: LenneBrothers Band (18:30 Uhr, Music Hall), Marc Miner & Last Heroes (20:00 Uhr, Hudson Bay). Einlass Mittwoch und Donnerstag ab 14:00 Uhr, Freitag und Samstag ab 9:00 Uhr.":
+      "Wednesday: Roll'n'Rock (18:00, Mainstreet). Thursday: Juke West & The Band (Mainstreet, please check the time), De Waltons (20:00, Hudson Bay). Friday: Black Snake (13:00, Mainstreet), Juke West & The Band (20:00, Hudson Bay), All Star Band (21:30, Music Hall). Saturday: LenneBrothers Band (18:30, Music Hall), Marc Miner & Last Heroes (20:00, Hudson Bay). Doors Wednesday and Thursday from 14:00, Friday and Saturday from 9:00."
   }
 };

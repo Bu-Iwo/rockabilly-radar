@@ -756,7 +756,7 @@ a { color: inherit; }
       .replace(/Tour-Termin, weitere Orte auf der Detailseite\./g, 'Tour date, more places on the detail page.');
   }
   function venueDisp(v) { return LANG === 'en' && v && EN.venues[v] ? EN.venues[v] : v; }
-  function srcDisp(sr) { return LANG === 'en' && sr ? String(sr).replace('(Stand ', '(as of ').replace('ohne Gewähr', 'no guarantee') : sr; }
+  function srcDisp(sr) { return LANG === 'en' && sr ? String(sr).replace(/\(Stand /g, '(as of ').replace('persönlich bestätigt', 'confirmed in person').replace('ohne Gewähr', 'no guarantee') : sr; }
   function quote(t) { return tt('„' + t + '“', '“' + t + '”'); }
   /* Feste Texte aus dem HTML in die gewählte Sprache umstellen */
   if (LANG === 'en') {
