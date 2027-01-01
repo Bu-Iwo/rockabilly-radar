@@ -218,6 +218,25 @@ async function bilderLesen(s, html) {
   return { text: teile.join('\n'), gelesen, fehler };
 }
 
+// ---- Eingebettete Fenster (frame/iframe): aeltere Seiten zeigen ihren Inhalt oft nur darin ----
+async function fensterLesen(html, basis, tiefe = 1, gesehen = new Set([basis])) {
+  const teile = [];
+  for (const m of html.matchAll(/<i?frame\s[^>]*?src=["']?([^"'\s>]+)/gi)) {
+    let u; try { u = new URL(m[1].replace(/&amp;/g, '&'), basis).href; } catch { continue; }
+    if (!/^https?:/.test(u) || gesehen.has(u) || gesehen.size > 8 || nichtLesen.test(u)) continue;
+    gesehen.add(u);
+    try {
+      if (!(await robotsErlaubt(u))) continue;
+      await sleep(PAUSE_MS);
+      const innen = await holen({ url: u, js: false });
+      const { text, links } = htmlZuText(innen, u);
+      if (text) teile.push({ text: '=== EINGEBETTETES FENSTER [' + u + '] ===\n' + text, links });
+      if (tiefe < 3) teile.push(...await fensterLesen(innen, u, tiefe + 1, gesehen));
+    } catch { /* Fenster nicht lesbar: weiter mit dem naechsten */ }
+  }
+  return teile;
+}
+
 for (const s of alle) {
   const eintrag = { id: s.id, url: s.url, typ: s.typ, status: 'fehler', bytes: 0, fehler: '', ok_seit: '' };
   try {
@@ -228,6 +247,11 @@ for (const s of alle) {
       // Pruefseite statt Inhalt (Schutz vor Programmen): nicht umgehen, als Fehler melden, letzten guten Text behalten
       if (seitentext.length < 600 && /w(ä|ae)hrend Ihre Anfrage gepr(ü|ue)ft wird|checking your browser|verify you are human|just a moment/i.test(seitentext)) throw new Error('Pruefseite statt Inhalt');
       let text = seitentext;
+      if (seitentext.length < 1500) {
+        const fenster = await fensterLesen(html, s.url);
+        if (fenster.length) { eintrag.fenster = fenster.length; text += '\n' + fenster.map(f => f.text).join('\n'); for (const f of fenster) links.push(...f.links); }
+      }
+      if (process.env.NUR && text.length < 1500) console.log('ROHTEXT', s.id, html.replace(/\s+/g, ' ').slice(0, 2500));
       if (s.bilder) {
         const b = await bilderLesen(s, html);
         eintrag.bilder_gelesen = b.gelesen;
