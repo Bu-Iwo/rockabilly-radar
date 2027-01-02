@@ -32,6 +32,9 @@ li { margin: 4px 0; }
 .blatt a { color: #7d1a14; text-underline-offset: 3px; }
 .stand { color: #5b4332; }
 .wichtig { padding: 10px 14px; border: 2px solid #2a1a10; border-radius: 10px; }
+.wahl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.wahl .knopf[hidden] { display: none; }
+.wahltext { font-weight: 600; }
 .fehlt { background: #ffd24a; font-weight: 600; padding: 0 4px; }
 :focus-visible { outline: 3px solid #f2b84b; outline-offset: 2px; }
 .blatt :focus-visible { outline-color: #b3261e; }
@@ -52,14 +55,13 @@ li { margin: 4px 0; }
 <p class="stand">Stand: <span class="fehlt">[DATUM]</span></p>
 
 <h2 data-anker="impressum">Impressum</h2>
-<p>Angaben nach § 18 Abs. 1 Medienstaatsvertrag</p>
 <p><span class="fehlt">[VORNAME NACHNAME]</span><br><span class="fehlt">[STRASSE HAUSNUMMER]</span><br><span class="fehlt">[PLZ ORT]</span><br>Deutschland</p>
 <p>E-Mail: <span class="fehlt">[E-MAIL-ADRESSE]</span></p>
 <p>Rockabilly Radar ist ein privates Hobbyprojekt ohne Werbung und ohne Einnahmen.</p>
-<p><strong>Termine ohne Gewähr:</strong> Die Termine sind mit Sorgfalt gesammelt, können aber Fehler enthalten oder sich ändern. Bitte prüfe sie vor der Anreise beim Veranstalter. Für die Inhalte verlinkter Seiten sind deren Betreiber verantwortlich.</p>
+<p><strong>Termine ohne Gewähr:</strong> Die Termine sind mit Sorgfalt gesammelt, können aber Fehler enthalten oder sich ändern. Bitte prüfe sie vor der Anreise beim Veranstalter. Fällt dir ein Link auf eine unzulässige Seite auf, schreib mir, dann prüfe ich ihn.</p>
 
 <h2 data-anker="datenschutz">Datenschutz</h2>
-<p class="wichtig"><strong>Das Wichtigste in Kürze:</strong> Es gibt keine Anmeldung, keine Werbung, keine Besucherzählung und kein Tracking. Merkliste, Ort und Einstellungen bleiben auf deinem Gerät. Daten gehen nur an GitHub, wo die App liegt, und an OpenStreetMap, wenn du die genaue Karte einschaltest oder ein Ort dort gesucht wird.</p>
+<p class="wichtig"><strong>Das Wichtigste in Kürze:</strong> Es gibt keine Anmeldung, keine Werbung, keine Besucherzählung und kein Tracking. Merkliste, Ort und Einstellungen speichert die App nur auf deinem Gerät. Beim Benutzen gehen Daten an GitHub, wo die App liegt. An OpenStreetMap gehen sie nur, wenn du die genaue Karte einschaltest oder dort nach einem Ort suchst. Tippst du einen Link an, erhält die verlinkte Seite Daten.</p>
 
 <h3>Wer ist verantwortlich?</h3>
 <p>Verantwortlich ist die Person, die oben im Impressum steht. Fragen zum Datenschutz bitte an die E-Mail-Adresse dort.</p>
@@ -67,63 +69,81 @@ li { margin: 4px 0; }
 <h3>Aufruf der App (GitHub)</h3>
 <p>Die App liegt bei GitHub Pages. Beim Aufruf überträgt dein Browser technisch notwendige Daten an GitHub, vor allem deine IP-Adresse, dazu Zeitpunkt, aufgerufene Datei und Angaben zu Browser und Gerät. GitHub speichert die IP-Adresse nach eigenen Angaben aus Sicherheitsgründen.</p>
 <ul>
-<li><strong>Anbieter:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, und GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande</li>
+<li><strong>Anbieter:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, und GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande. GitHub liefert die App über ein weltweites Servernetz aus, unter anderem über Fastly, Inc. (USA).</li>
 <li><strong>Zweck:</strong> die App sicher und zuverlässig bereitstellen</li>
-<li><strong>Rechtsgrundlage:</strong> berechtigtes Interesse, Art. 6 Abs. 1 Buchst. f DSGVO. Das Interesse ist der sichere und kostenlose Betrieb dieses Hobbyprojekts.</li>
-<li><strong>USA:</strong> GitHub erklärt, nach dem Datenschutzrahmen zwischen der EU und den USA (Data Privacy Framework) zertifiziert zu sein.</li>
-<li><strong>Dauer:</strong> Eine feste Frist nennt GitHub nicht. Ich selbst habe keinen Zugriff auf diese Protokolle.</li>
+<li><strong>Rechtsgrundlage:</strong> berechtigtes Interesse, Art. 6 Abs. 1 Buchst. f DSGVO. Ohne deine IP-Adresse kann dir kein Server die App schicken. Mein Interesse ist, die App sicher und zuverlässig anzubieten.</li>
+<li><strong>USA:</strong> Die EU-Kommission hat für Firmen, die nach dem Datenschutzrahmen EU-USA (Data Privacy Framework) zertifiziert sind, ein angemessenes Datenschutzniveau festgestellt (Beschluss (EU) 2023/1795). GitHub erklärt, zertifiziert zu sein, und nutzt zusätzlich Standardvertragsklauseln der EU.</li>
+<li><strong>Dauer:</strong> Über diese Protokolle entscheidet GitHub selbst. Ich kann sie nicht sehen. Eine feste Zahl von Tagen nennt GitHub nicht. Nach eigenen Angaben richtet sich die Dauer danach, wofür die Daten gebraucht werden und welche gesetzlichen Pflichten gelten.</li>
 </ul>
 <p><a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a></p>
 
 <h3 data-anker="karte">Genaue Karte (OpenStreetMap)</h3>
-<p>Die App zeigt zuerst eine einfache Karte, die schon in der App steckt. Erst wenn du auf „Genaue Karte laden“ tippst, holt dein Browser die Kartenbilder direkt von OpenStreetMap. Dabei werden deine IP-Adresse, Angaben zu Browser und Gerät und die aufgerufenen Kartenausschnitte übertragen. Daraus lässt sich grob erkennen, welche Gegend du dir ansiehst.</p>
+<p>Die App zeigt zuerst eine einfache Karte, die schon in der App steckt. Erst wenn du auf „Genaue Karte laden“ tippst, holt dein Browser die Kartenbilder direkt von OpenStreetMap. Dabei werden deine IP-Adresse, Angaben zu Browser, Gerät und Sprache, die Adresse dieser App und die aufgerufenen Kartenausschnitte übertragen. Daraus lässt sich grob erkennen, welche Gegend du dir ansiehst.</p>
+<p>Die App merkt sich deine Wahl. Danach lädt sie die Kartenbilder immer, wenn die Karte zu sehen ist, am Computer also gleich beim Start.</p>
 <ul>
-<li><strong>Anbieter:</strong> OpenStreetMap Foundation, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Großbritannien</li>
-<li><strong>Rechtsgrundlage:</strong> deine Einwilligung, Art. 6 Abs. 1 Buchst. a DSGVO und § 25 Abs. 1 TDDDG. Die App merkt sich deine Wahl auf deinem Gerät.</li>
-<li><strong>Widerruf:</strong> jederzeit mit „Genaue Karte aus“ an der Karte. Was bis dahin geschehen ist, bleibt rechtmäßig.</li>
-<li><strong>Andere Länder:</strong> Für Großbritannien hat die EU-Kommission ein angemessenes Datenschutzniveau festgestellt. Die Kartenbilder werden aber über ein weltweites Servernetz (Fastly) ausgeliefert und können auch aus anderen Ländern kommen, in denen der Datenschutz schwächer sein kann als in der EU.</li>
-<li><strong>Dauer:</strong> Eine Frist für diese Protokolle veröffentlicht OpenStreetMap nicht.</li>
+<li><strong>Zweck:</strong> dir eine genaue Karte mit Straßen und Orten zu zeigen</li>
+<li><strong>Anbieter:</strong> OpenStreetMap Foundation, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Großbritannien, mit dem Auslieferungsdienst Fastly, Inc. (USA)</li>
+<li><strong>Rechtsgrundlage:</strong> deine Einwilligung, Art. 6 Abs. 1 Buchst. a DSGVO. Soweit dein Browser die Kartenbilder zwischenspeichert, umfasst sie auch das (§ 25 Abs. 1 TDDDG).</li>
+<li><strong>Andere Länder:</strong> Für Großbritannien hat die EU-Kommission ein angemessenes Datenschutzniveau festgestellt. Fastly erklärt, nach dem Datenschutzrahmen EU-USA zertifiziert zu sein. Die Bilder können aber auch von Servern in anderen Ländern kommen, für die es keine solche Feststellung gibt. Dort können Behörden unter Umständen leichter auf Daten zugreifen, und deine Rechte sind schwerer durchzusetzen. Deine Einwilligung umfasst auch das (Art. 49 Abs. 1 Buchst. a DSGVO).</li>
+<li><strong>Dauer:</strong> Ich speichere dazu nichts. OpenStreetMap nennt die Speicherung vorübergehend, veröffentlicht aber keine genaue Frist.</li>
+<li><strong>Widerruf:</strong> jederzeit mit „Genaue Karte aus“ an der Karte oder gleich hier. Was bis dahin geschehen ist, bleibt rechtmäßig.</li>
 </ul>
+<p class="wahl"><button type="button" class="knopf widerruf" hidden>Genaue Karte ausschalten</button> <span class="wahltext" role="status"></span></p>
 <p><a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">Datenschutzerklärung der OpenStreetMap Foundation (englisch)</a></p>
 
 <h3 data-anker="ortssuche">Ortssuche</h3>
-<p>Postleitzahlen und Orte sucht die App zuerst in einer eigenen Liste auf deinem Gerät. Nur wenn sie dort nichts findet, schickt sie deinen Suchtext an den Suchdienst Nominatim der OpenStreetMap Foundation (Anschrift siehe oben), zusammen mit deiner IP-Adresse und der Sprache. Suchanfragen können dort aufgezeichnet werden. Gib deshalb nur Ort oder Postleitzahl ein, keine vollständige Wohnadresse.</p>
-<p><strong>Rechtsgrundlage:</strong> berechtigtes Interesse, Art. 6 Abs. 1 Buchst. f DSGVO. Das Interesse ist, den von dir gesuchten Ort zu finden.</p>
+<p>Postleitzahlen und Orte sucht die App in einer eigenen Liste. Diese Liste lädt sie von GitHub, gesucht wird auf deinem Gerät. Ist dein Ort nicht dabei, kannst du auf „Bei OpenStreetMap suchen“ tippen. Erst dann gehen dein Suchtext, deine IP-Adresse, Angaben zu Browser, Gerät und Sprache und die Adresse dieser App an den Suchdienst Nominatim der OpenStreetMap Foundation in Großbritannien (Anschrift oben). Gib dort nur Ort oder Postleitzahl ein, keine vollständige Wohnadresse.</p>
+<ul>
+<li><strong>Zweck:</strong> auch Orte finden, die nicht in der Liste der App stehen</li>
+<li><strong>Rechtsgrundlage:</strong> deine Einwilligung, Art. 6 Abs. 1 Buchst. a DSGVO. Sie gilt nur für diese eine Suche. Für die Zukunft widerrufst du sie, indem du dort nicht mehr suchst.</li>
+<li><strong>Andere Länder:</strong> Für Großbritannien hat die EU-Kommission ein angemessenes Datenschutzniveau festgestellt.</li>
+<li><strong>Dauer:</strong> Ich speichere deine Suchtexte nicht. OpenStreetMap zeichnet Suchanfragen auf und wertet sie aus, zum Beispiel um fehlende Adressen zu finden. Eine genaue Frist nennt OpenStreetMap nicht.</li>
+</ul>
 
 <h3>Standort</h3>
-<p>Deinen Standort fragt die App nur ab, wenn du auf „Standort nutzen“ tippst und dein Browser die Freigabe erhält. Die App rundet ihn auf ungefähr einen Kilometer und speichert ihn nur auf deinem Gerät, bis du den Ort mit ✕ entfernst. Ich bekomme ihn nicht. Die Freigabe kannst du jederzeit in den Einstellungen deines Browsers zurücknehmen. Wie dein Gerät den Standort bestimmt, hängt vom Hersteller ab.</p>
+<p>Deinen Standort fragt die App nur ab, wenn du auf „Standort nutzen“ tippst und dein Browser die Freigabe erhält. Sie braucht ihn, um Entfernungen zu zeigen und danach zu sortieren. Die App rundet ihn auf ungefähr einen Kilometer und speichert ihn mit dem Namen des nächsten Orts nur auf deinem Gerät, bis du den Ort mit ✕ entfernst oder einen anderen wählst. Ich bekomme ihn nicht. Ist die genaue Karte eingeschaltet, kann OpenStreetMap aus dem Kartenausschnitt auf die Gegend schließen. Wie dein Gerät den Standort bestimmt, hängt vom Hersteller ab.</p>
+<p><strong>Rechtsgrundlage:</strong> deine Einwilligung, Art. 6 Abs. 1 Buchst. a DSGVO, und § 25 Abs. 2 Nr. 2 TDDDG. Zum Widerrufen entferne den Ort mit ✕ und nimm die Freigabe in den Einstellungen deines Browsers zurück.</p>
 
 <h3>Was auf deinem Gerät gespeichert wird</h3>
-<p>Die App setzt keine eigenen Cookies. Sie nutzt den Speicher deines Browsers für:</p>
+<p>Die App setzt keine eigenen Cookies. Sie nutzt den Speicher deines Browsers.</p>
+<p><strong>Erst wenn du die Funktion benutzt:</strong></p>
 <ul>
 <li>deine Merkliste („Ich gehe hin“)</li>
 <li>deinen Ort und die Sortierung</li>
-<li>gespeicherte Einstellungen, Sprache, Region und zuletzt geöffneten Bereich</li>
-<li>welche Termine beim letzten Besuch schon da waren, damit neue als „NEU“ erscheinen</li>
-<li>deine Wahl zur genauen Karte und zum Hinweis „Als App installieren“</li>
-<li>eine Kopie der App und der Termine, damit sie auch ohne Netz startet</li>
+<li>gespeicherte Einstellungen, Sprache, Region und zuletzt angetippten Bereich</li>
+<li>deine Wahl zur genauen Karte mit Datum und zum Hinweis „Als App installieren“</li>
 </ul>
-<p>Diese Daten werden nicht an mich übertragen und enthalten keine Kennung, mit der du wiedererkannt werden könntest. Sie bleiben, bis du sie in der App entfernst, die Websitedaten im Browser löschst oder die App deinstallierst.</p>
-<p><strong>Rechtsgrundlage:</strong> § 25 Abs. 2 Nr. 2 TDDDG. Die Speicherung ist nötig, damit die Funktionen der App arbeiten.</p>
+<p><strong>Schon beim Öffnen:</strong></p>
+<ul>
+<li>eine Kopie der App, der Termine und der Ortslisten, damit die App auch ohne Netz startet</li>
+<li>welche Termine beim letzten Besuch schon da waren und wann das war, damit neue als „NEU“ erscheinen</li>
+</ul>
+<p>Diese Daten werden nicht an mich übertragen und enthalten keine Nutzerkennung. Sie bleiben, bis du die Websitedaten im Browser löschst oder dein Browser sie selbst aufräumt. Merkliste, Ort und gespeicherte Einstellungen kannst du auch in der App entfernen. Die App zu deinstallieren reicht nicht immer: Lösche dann zusätzlich die Websitedaten.</p>
+<p><strong>Rechtsgrundlage:</strong> § 25 Abs. 2 Nr. 2 TDDDG. Die App ist ein Terminkalender für unterwegs. Dafür muss sie behalten, was du einstellst, ohne Netz starten und neue Termine erkennen. Soweit dabei personenbezogene Daten verarbeitet werden, gilt Art. 6 Abs. 1 Buchst. f DSGVO mit demselben Interesse.</p>
 
 <h3>Links zu anderen Seiten</h3>
-<p>Die App verlinkt auf Veranstalter, Bands, Kartenverkäufer, Booking.com, Google Kalender und OpenStreetMap. Diese Seiten erhalten erst Daten, wenn du den Link antippst. Bei Booking.com und Google Kalender stehen Ort und Datum des Events schon im Link. Ich verdiene an keinem dieser Links. Wenn du ein Event teilst, entscheidest du selbst, über welche App und an wen.</p>
+<p>Die App verlinkt auf Veranstalter, Bands, Kartenverkäufer, Booking.com, Google Kalender und OpenStreetMap. Diese Seiten erhalten erst Daten, wenn du den Link antippst. Bei Booking.com stehen Ort und Datum schon im Link, bei Google Kalender auch Name und Veranstaltungsort des Events. Ich verdiene an keinem dieser Links. Wenn du ein Event teilst, entscheidest du selbst, über welche App und an wen.</p>
 
 <h3>Wenn du mir schreibst</h3>
-<p>Schreibst du mir eine E-Mail, nutze ich deine Adresse und deine Nachricht nur, um dir zu antworten und dein Anliegen zu bearbeiten (Art. 6 Abs. 1 Buchst. f DSGVO). Danach lösche ich sie, wenn kein Gesetz etwas anderes verlangt.</p>
+<p>Schreibst du mir eine E-Mail, nutze ich deine Adresse und deine Nachricht nur, um dir zu antworten und dein Anliegen zu erledigen. Rechtsgrundlage ist mein berechtigtes Interesse, Anfragen zu beantworten und Fehler in der App zu korrigieren (Art. 6 Abs. 1 Buchst. f DSGVO). Deine E-Mail liegt dabei auch bei meinem E-Mail-Anbieter <span class="fehlt">[E-MAIL-ANBIETER, LAND]</span>. Ich lösche sie spätestens sechs Monate, nachdem dein Anliegen erledigt ist. Länger behalte ich nur, was ich brauche, um eine Löschung oder einen Widerspruch dauerhaft zu beachten, oder was ein Gesetz verlangt.</p>
 
 <h3 data-anker="bands">Angaben zu Bands, Künstlern und Veranstaltern</h3>
-<p>Die App sammelt öffentlich angekündigte Termine: Name der Band oder des Künstlers, Ort, Datum, Uhrzeit, manchmal Preis und die öffentliche Telefonnummer des Hauses. Die Angaben stammen von Internetseiten der Veranstalter und Bands, aus Szene-Kalendern und von Hinweisen aus der Szene. Die Quelle steht am Event.</p>
+<p>Die App sammelt öffentlich angekündigte Termine.</p>
 <ul>
+<li><strong>Welche Daten?</strong> Name der Band, der Künstler, DJs, Tanzlehrer oder Veranstalter, Ort, Datum, Uhrzeit, manchmal Preis und die öffentlichen Kontaktdaten des Hauses, dazu Links. Für die Pflege gibt es außerdem eine Liste mit Bandnamen, Internetseiten und Prüfvermerken.</li>
+<li><strong>Woher?</strong> Von öffentlichen Internetseiten der Veranstalter und Bands, aus Szene-Kalendern und von Hinweisen aus der Szene. Am Event steht die Quelle oder ein Link zum Veranstalter.</li>
 <li><strong>Zweck und Rechtsgrundlage:</strong> Die Szene soll Termine an einem Ort finden. Das ist ein berechtigtes Interesse, Art. 6 Abs. 1 Buchst. f DSGVO.</li>
-<li><strong>Dauer:</strong> Vergangene Termine werden regelmäßig aus der App entfernt. Ältere Fassungen bleiben im öffentlichen Änderungsverlauf bei GitHub sichtbar.</li>
-<li><strong>Falsch oder unerwünscht?</strong> Schreib mir kurz, dann ändere oder entferne ich den Eintrag.</li>
+<li><strong>Wer sieht das?</strong> Jeder. Die App und ihr Datenarchiv bei GitHub sind weltweit öffentlich. Zu GitHub und den USA siehe oben. Beim Suchen und Eintragen der Termine hilft mir ein KI-Dienst (Claude von Anthropic, USA).</li>
+<li><strong>Abruf:</strong> Einmal pro Woche liest ein Programm die Internetseiten und legt den Text bei GitHub öffentlich ab. E-Mail-Adressen und Telefonnummern filtert es vorher heraus. Beim nächsten Lauf wird der Text ersetzt.</li>
+<li><strong>Dauer:</strong> Vergangene Termine zeigt die App nicht mehr an, und sie werden regelmäßig aus den Daten entfernt. Ältere Fassungen bleiben im öffentlichen Änderungsverlauf bei GitHub sichtbar.</li>
+<li><strong>Falsch oder unerwünscht?</strong> Schreib mir, dann ändere oder entferne ich den Eintrag in der App. Sag dazu, wenn er auch aus dem Änderungsverlauf verschwinden soll, dann prüfe ich das. Dein Widerspruchsrecht steht unten.</li>
 </ul>
 
 <h3>Deine Rechte</h3>
-<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 18 und 20 DSGVO). Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Weil ich keine Nutzerdaten sammle, kann ich dir meist keine Daten zuordnen.</p>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 18 und 20 DSGVO). Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Eine E-Mail genügt, es kostet nichts, und ich antworte spätestens innerhalb eines Monats.</p>
+<p>Wenn du die App nur benutzt, habe ich keine Daten, mit denen ich dich erkennen kann. Dann kann ich dir dazu auch keine Auskunft geben, außer du nennst mir Angaben, mit denen ich dich finden kann (Art. 11 DSGVO). Hast du mir geschrieben oder stehst du als Künstler oder Veranstalter in der App, gelten deine Rechte uneingeschränkt.</p>
 <p class="wichtig"><strong>Widerspruchsrecht:</strong> Beruht eine Verarbeitung auf berechtigtem Interesse, kannst du ihr aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO). Eine E-Mail genügt.</p>
-<p>Du kannst dich außerdem bei einer Datenschutzbehörde beschweren, zum Beispiel an deinem Wohnort. Für diese App zuständig ist der Thüringer Landesbeauftragte für den Datenschutz und die Informationsfreiheit, Häßlerstraße 8, 99096 Erfurt, <a href="https://www.tlfdi.de/" rel="noopener">www.tlfdi.de</a>.</p>
+<p>Du kannst dich außerdem bei einer Datenschutzbehörde beschweren, zum Beispiel an deinem Wohnort, deinem Arbeitsplatz oder dem Ort des möglichen Verstoßes. Für diese App zuständig ist der Thüringer Landesbeauftragte für den Datenschutz und die Informationsfreiheit, Häßlerstraße 8, 99096 Erfurt (Post: Postfach 900455, 99107 Erfurt), <a href="https://www.tlfdi.de/" rel="noopener">www.tlfdi.de</a>.</p>
 <p>Du musst keine Daten angeben, um die App zu nutzen. Ohne die Übertragung der IP-Adresse an GitHub lässt sie sich technisch aber nicht laden. Automatisierte Entscheidungen oder Profile gibt es nicht.</p>
 </article>
 
@@ -135,10 +155,10 @@ li { margin: 4px 0; }
 <p><span class="fehlt">[FIRST NAME LAST NAME]</span><br><span class="fehlt">[STREET NUMBER]</span><br><span class="fehlt">[POSTCODE TOWN]</span><br>Germany</p>
 <p>Email: <span class="fehlt">[EMAIL ADDRESS]</span></p>
 <p>Rockabilly Radar is a private hobby project without advertising or income.</p>
-<p><strong>No guarantee for dates:</strong> The dates are collected with care but may contain mistakes or change. Please check with the organiser before you travel. The operators of linked sites are responsible for their content.</p>
+<p><strong>No guarantee for dates:</strong> The dates are collected with care but may contain mistakes or change. Please check with the organiser before you travel. If you notice a link to an unlawful page, write to me and I will check it.</p>
 
 <h2 data-anker="datenschutz">Privacy</h2>
-<p class="wichtig"><strong>In short:</strong> There is no sign-up, no advertising, no visitor counting and no tracking. Your saved events, place and settings stay on your device. Data only goes to GitHub, where the app is hosted, and to OpenStreetMap if you switch on the detailed map or a place has to be looked up there.</p>
+<p class="wichtig"><strong>In short:</strong> There is no sign-up, no advertising, no visitor counting and no tracking. The app stores your saved events, place and settings only on your device. When you use it, data goes to GitHub, where the app is hosted. It goes to OpenStreetMap only if you switch on the detailed map or search for a place there. If you tap a link, the linked site receives data.</p>
 
 <h3>Who is responsible?</h3>
 <p>The person named in the legal notice above. Please send privacy questions to the email address given there.</p>
@@ -146,47 +166,81 @@ li { margin: 4px 0; }
 <h3>Opening the app (GitHub)</h3>
 <p>The app is hosted on GitHub Pages. When you open it, your browser sends technically necessary data to GitHub, above all your IP address, plus the time, the file requested and details of your browser and device. GitHub says it stores the IP address for security purposes.</p>
 <ul>
-<li><strong>Provider:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, and GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands</li>
+<li><strong>Provider:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, and GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands. GitHub delivers the app through a worldwide server network, including Fastly, Inc. (USA).</li>
 <li><strong>Purpose:</strong> providing the app securely and reliably</li>
-<li><strong>Legal basis:</strong> legitimate interest, Art. 6(1)(f) GDPR, namely running this hobby project securely and free of charge</li>
-<li><strong>USA:</strong> GitHub states that it is certified under the EU-US Data Privacy Framework.</li>
-<li><strong>Retention:</strong> GitHub gives no fixed period. I have no access to these logs.</li>
+<li><strong>Legal basis:</strong> legitimate interest, Art. 6(1)(f) GDPR. No server can send you the app without your IP address. My interest is offering the app securely and reliably.</li>
+<li><strong>USA:</strong> The European Commission has found the level of data protection to be adequate for companies certified under the EU-US Data Privacy Framework (Decision (EU) 2023/1795). GitHub states that it is certified and also uses EU standard contractual clauses.</li>
+<li><strong>Retention:</strong> GitHub alone decides about these logs. I cannot see them. GitHub gives no fixed number of days. It says the period depends on what the data is needed for and on legal obligations.</li>
 </ul>
 <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub privacy statement</a></p>
 
 <h3 data-anker="karte">Detailed map (OpenStreetMap)</h3>
-<p>The app first shows a simple map that is built in. Only when you tap “Load detailed map” does your browser fetch map images directly from OpenStreetMap. Your IP address, details of your browser and device and the map sections requested are transmitted. They roughly show which area you are looking at.</p>
+<p>The app first shows a simple map that is built in. Only when you tap “Load detailed map” does your browser fetch map images directly from OpenStreetMap. Your IP address, details of your browser, device and language, the address of this app and the map sections requested are transmitted. They roughly show which area you are looking at.</p>
+<p>The app remembers your choice. From then on it loads the map images whenever the map is visible; on a computer that is right at the start.</p>
 <ul>
-<li><strong>Provider:</strong> OpenStreetMap Foundation, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, United Kingdom</li>
-<li><strong>Legal basis:</strong> your consent, Art. 6(1)(a) GDPR and § 25(1) TDDDG. The app remembers your choice on your device.</li>
-<li><strong>Withdrawal:</strong> at any time with “Turn off detailed map” at the map. This does not affect what happened before.</li>
-<li><strong>Other countries:</strong> The European Commission has found the level of data protection in the United Kingdom to be adequate. However, the images are delivered through a worldwide server network (Fastly) and may come from other countries where data protection can be weaker than in the EU.</li>
-<li><strong>Retention:</strong> OpenStreetMap does not publish a period for these logs.</li>
+<li><strong>Purpose:</strong> showing you a detailed map with streets and places</li>
+<li><strong>Provider:</strong> OpenStreetMap Foundation, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, United Kingdom, with the delivery service Fastly, Inc. (USA)</li>
+<li><strong>Legal basis:</strong> your consent, Art. 6(1)(a) GDPR. Where your browser caches the map images, your consent covers that too (§ 25(1) TDDDG).</li>
+<li><strong>Other countries:</strong> The European Commission has found the level of data protection in the United Kingdom to be adequate. Fastly states that it is certified under the EU-US Data Privacy Framework. However, the images may also come from servers in other countries for which there is no such finding. Authorities there may have easier access to data, and your rights may be harder to enforce. Your consent covers this too (Art. 49(1)(a) GDPR).</li>
+<li><strong>Retention:</strong> I store nothing about this. OpenStreetMap describes the storage as temporary but does not publish an exact period.</li>
+<li><strong>Withdrawal:</strong> at any time with “Turn off detailed map” at the map or right here. This does not affect what happened before.</li>
 </ul>
+<p class="wahl"><button type="button" class="knopf widerruf" hidden>Turn off detailed map</button> <span class="wahltext" role="status"></span></p>
 <p><a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OpenStreetMap Foundation privacy policy</a></p>
 
 <h3 data-anker="ortssuche">Place search</h3>
-<p>The app first looks up postcodes and places in its own list on your device. Only if it finds nothing does it send your search text to Nominatim, the search service of the OpenStreetMap Foundation (address above), together with your IP address and language. Searches may be recorded there, so please enter only a town or postcode, not a full home address. Legal basis: legitimate interest in finding the place you asked for, Art. 6(1)(f) GDPR.</p>
+<p>The app looks up postcodes and places in its own list. It loads this list from GitHub and searches it on your device. If your place is not in it, you can tap “Search OpenStreetMap”. Only then are your search text, your IP address, details of your browser, device and language and the address of this app sent to Nominatim, the search service of the OpenStreetMap Foundation in the United Kingdom (address above). Please enter only a town or postcode there, not a full home address.</p>
+<ul>
+<li><strong>Purpose:</strong> finding places that are not in the app’s own list</li>
+<li><strong>Legal basis:</strong> your consent, Art. 6(1)(a) GDPR. It applies to this one search only. You withdraw it for the future by not searching there again.</li>
+<li><strong>Other countries:</strong> The European Commission has found the level of data protection in the United Kingdom to be adequate.</li>
+<li><strong>Retention:</strong> I do not store your search texts. OpenStreetMap records searches and analyses them, for example to find missing addresses. It gives no exact period.</li>
+</ul>
 
 <h3>Location</h3>
-<p>The app only asks for your location when you tap the location button and allow it in your browser. It rounds the location to about one kilometre and stores it only on your device until you remove the place with ✕. I do not receive it. You can withdraw the permission in your browser settings at any time. How your device determines the location depends on its manufacturer.</p>
+<p>The app only asks for your location when you tap the location button and allow it in your browser. It needs the location to show distances and sort by them. It rounds the location to about one kilometre and stores it, with the name of the nearest place, only on your device until you remove the place with ✕ or choose another one. I do not receive it. If the detailed map is switched on, OpenStreetMap may infer the area from the map section. How your device determines the location depends on its manufacturer.</p>
+<p><strong>Legal basis:</strong> your consent, Art. 6(1)(a) GDPR, and § 25(2) no. 2 TDDDG. To withdraw it, remove the place with ✕ and take back the permission in your browser settings.</p>
 
 <h3>What is stored on your device</h3>
-<p>The app sets no cookies of its own. It uses your browser’s storage for your saved events, your place and sort order, saved settings, language, region and last open section, the events already seen (to mark new ones), your choices about the detailed map and the install hint, and a copy of the app so that it opens without a connection. None of this is sent to me, and it contains no identifier that could recognise you. It stays until you remove it in the app, clear the site data in your browser or uninstall the app. Legal basis: § 25(2) no. 2 TDDDG.</p>
+<p>The app sets no cookies of its own. It uses your browser’s storage.</p>
+<p><strong>Only when you use the function:</strong></p>
+<ul>
+<li>your saved events</li>
+<li>your place and the sort order</li>
+<li>saved settings, language, region and the section you last tapped</li>
+<li>your choice about the detailed map, with its date, and about the install hint</li>
+</ul>
+<p><strong>As soon as you open the app:</strong></p>
+<ul>
+<li>a copy of the app, the events and the place lists, so that it opens without a connection</li>
+<li>which events were already there on your last visit and when that was, so that new ones can be marked</li>
+</ul>
+<p>None of this is sent to me, and it contains no user ID. It stays until you clear the site data in your browser or your browser tidies it up itself. You can also remove saved events, place and saved settings in the app. Uninstalling the app is not always enough: clear the site data as well.</p>
+<p><strong>Legal basis:</strong> § 25(2) no. 2 TDDDG. The app is an event calendar for people on the move. For that it has to keep what you set, open without a connection and recognise new events. Where personal data is processed, Art. 6(1)(f) GDPR applies with the same interest.</p>
 
 <h3>Links to other sites</h3>
-<p>The app links to organisers, bands, ticket sellers, Booking.com, Google Calendar and OpenStreetMap. They only receive data when you tap the link. Links to Booking.com and Google Calendar already contain the place and date of the event. I earn nothing from any of these links.</p>
+<p>The app links to organisers, bands, ticket sellers, Booking.com, Google Calendar and OpenStreetMap. They only receive data when you tap the link. Links to Booking.com already contain the place and date, links to Google Calendar also the name and venue of the event. I earn nothing from any of these links. If you share an event, you decide which app you use and who receives it.</p>
 
 <h3>If you write to me</h3>
-<p>I use your email address and message only to answer you and deal with your request (Art. 6(1)(f) GDPR), then delete them unless the law requires otherwise.</p>
+<p>I use your email address and message only to answer you and deal with your request. The legal basis is my legitimate interest in answering enquiries and correcting mistakes in the app (Art. 6(1)(f) GDPR). Your email is also stored by my email provider <span class="fehlt">[EMAIL PROVIDER, COUNTRY]</span>. I delete it no later than six months after your request has been dealt with. I keep only what I need to respect a deletion or objection permanently, or what the law requires, for longer.</p>
 
 <h3 data-anker="bands">Details of bands, artists and organisers</h3>
-<p>The app collects publicly announced dates: name of the band or artist, place, date, time, sometimes the price and the venue’s public phone number. They come from websites of organisers and bands, scene calendars and tips from the scene. The source is shown with the event. Legal basis: legitimate interest in letting the scene find dates in one place, Art. 6(1)(f) GDPR. Past dates are regularly removed from the app; older versions remain visible in the public change history on GitHub. If an entry is wrong or unwanted, write to me and I will change or remove it.</p>
+<p>The app collects publicly announced dates.</p>
+<ul>
+<li><strong>Which data?</strong> Name of the band, artists, DJs, dance teachers or organisers, place, date, time, sometimes the price and the venue’s public contact details, plus links. For maintenance there is also a list of band names, websites and check notes.</li>
+<li><strong>Where from?</strong> Public websites of organisers and bands, scene calendars and tips from the scene. Each event shows its source or a link to the organiser.</li>
+<li><strong>Purpose and legal basis:</strong> The scene should find dates in one place. That is a legitimate interest, Art. 6(1)(f) GDPR.</li>
+<li><strong>Who can see it?</strong> Everyone. The app and its data archive on GitHub are public worldwide. For GitHub and the USA see above. An AI service (Claude by Anthropic, USA) helps me find and enter the dates.</li>
+<li><strong>Fetching:</strong> Once a week a program reads the websites and stores their text publicly on GitHub. It filters out email addresses and phone numbers first. The next run replaces the text.</li>
+<li><strong>Retention:</strong> The app no longer shows past dates, and they are regularly removed from the data. Older versions remain visible in the public change history on GitHub.</li>
+<li><strong>Wrong or unwanted?</strong> Write to me and I will change or remove the entry in the app. Tell me if it should also disappear from the change history and I will look into it. Your right to object is explained below.</li>
+</ul>
 
 <h3>Your rights</h3>
-<p>You have the right of access, rectification, erasure, restriction and data portability (Art. 15 to 18 and 20 GDPR). You can withdraw consent at any time for the future. As I collect no user data, I usually cannot match any data to you.</p>
+<p>You have the right of access, rectification, erasure, restriction and data portability (Art. 15 to 18 and 20 GDPR). You can withdraw consent at any time for the future. An email is enough, it costs nothing, and I will answer within one month at the latest.</p>
+<p>If you only use the app, I have no data that lets me identify you. I then cannot give you any information about it unless you provide details that allow me to find you (Art. 11 GDPR). If you have written to me or are listed in the app as an artist or organiser, your rights apply in full.</p>
 <p class="wichtig"><strong>Right to object:</strong> Where processing is based on legitimate interest, you can object at any time on grounds relating to your particular situation (Art. 21 GDPR). An email is enough.</p>
-<p>You can also complain to a data protection authority, for example where you live. The authority responsible for this app is the Thüringer Landesbeauftragte für den Datenschutz und die Informationsfreiheit, Häßlerstraße 8, 99096 Erfurt, Germany, <a href="https://www.tlfdi.de/" rel="noopener">www.tlfdi.de</a>.</p>
+<p>You can also complain to a data protection authority, for example where you live, where you work or where the possible infringement took place. The authority responsible for this app is the Thüringer Landesbeauftragte für den Datenschutz und die Informationsfreiheit, Häßlerstraße 8, 99096 Erfurt, Germany (mail: Postfach 900455, 99107 Erfurt), <a href="https://www.tlfdi.de/" rel="noopener">www.tlfdi.de</a>.</p>
 <p>You do not have to provide any data to use the app, but it cannot be loaded without sending your IP address to GitHub. There is no automated decision-making or profiling.</p>
 </article>
 </main>
@@ -207,6 +261,21 @@ li { margin: 4px 0; }
     var h = blatt.querySelector('[data-anker="' + ziel + '"]');
     if (h) h.scrollIntoView();
   }
+  // Widerruf der genauen Karte: loescht dieselbe Angabe, die auch die App benutzt
+  function karteAn() { try { return /^(v1 |1$)/.test(localStorage.getItem('rr_karte') || ''); } catch (e) { return false; } }
+  function zeigeWahl(geradeAus) {
+    var an = karteAn();
+    [[de, 'Die genaue Karte ist gerade eingeschaltet.', 'Die genaue Karte ist jetzt ausgeschaltet.', 'Die genaue Karte ist gerade ausgeschaltet.'],
+     [en, 'The detailed map is currently on.', 'The detailed map is now off.', 'The detailed map is currently off.']].forEach(function (x) {
+      x[0].querySelector('.widerruf').hidden = !an;
+      x[0].querySelector('.wahltext').textContent = an ? x[1] : geradeAus ? x[2] : x[3];
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.widerruf'), function (k) {
+    k.addEventListener('click', function () { try { localStorage.removeItem('rr_karte'); } catch (e) {} zeigeWahl(true); });
+  });
+  window.addEventListener('pageshow', function () { zeigeWahl(false); });
+  zeigeWahl(false);
   zeige(/[?&]lang=en\b/.test(location.search));
   springe();
   window.addEventListener('load', springe);

@@ -183,6 +183,7 @@ a { color: inherit; }
 .home-pick { display: flex; flex-wrap: wrap; gap: 8px; outline: none; }
 .home-pick .pill { padding: 8px 14px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .home-pick .pill.leise { background: none; border-style: dashed; font-weight: 400; }
+.osm-info { flex: 1 0 100%; margin: -2px 0 0; font-size: 14px; line-height: 1.2; }
 .geo-msg { margin: 0; text-align: center; font-size: 16px; line-height: 1.2; overflow-wrap: anywhere; }
 
 /* Drehknöpfe */
@@ -437,7 +438,7 @@ a { color: inherit; }
   position: absolute; left: 0; bottom: 0; margin: 0; padding: 2px 8px; font-size: 13px; color: var(--ink);
   background: rgba(247, 236, 208, 0.9); border-top-right-radius: 8px;
 }
-.karte-frage { /* Einwilligung für die Kartenbilder: links neben den Zoomknöpfen, etwa so hoch wie sie */
+.karte-frage { /* Einwilligung für die Kartenbilder: links neben den Zoomknöpfen, erst der Hinweis, dann der Knopf */
   position: absolute; left: 0; bottom: 0; z-index: 4; max-width: min(290px, calc(100% - 58px)); padding: 6px 8px 5px;
   background: var(--cream); color: var(--ink); border-top-right-radius: 10px;
 }
@@ -445,7 +446,7 @@ a { color: inherit; }
   min-height: 44px; padding: 0 14px; cursor: pointer; border: 2px solid var(--ink); border-radius: 22px;
   background: var(--mint); color: var(--ink); font: 700 16px/1.1 var(--f-body);
 }
-.karte-frage p { margin: 4px 0 0; font-size: 14px; line-height: 1.15; }
+.karte-frage p { margin: 0 0 5px; font-size: 14px; line-height: 1.15; }
 .karte-frage a { display: inline-block; padding: 6px 0; margin: -6px 0; font-weight: 700; }
 .karte-frage :focus-visible { outline-color: var(--accent); }
 .karte-aus {
@@ -549,7 +550,15 @@ a { color: inherit; }
 .install .acts { display: flex; gap: 8px; flex-wrap: wrap; }
 #installBtn { background: var(--amber); color: var(--ink); border-color: var(--amber); }
 .top .install { grid-row: 3; grid-column: 1 / -1; }
-@media (min-width: 920px) { .sw-app, .sw-recht { display: none; } } /* am Computer steht der Link zum Impressum unten in der Fußzeile */
+@media (min-width: 920px) { /* am Computer steht „Impressum & Datenschutz“ oben in der Mitte und unten in der Fußzeile */
+  .sw-app { display: none; }
+  .sw-recht { grid-column: 1 / -1; justify-self: center; }
+  .sw-recht a.pill { display: flex; align-items: center; text-align: center; text-decoration: none; }
+}
+@media (min-width: 920px) and (max-width: 1239.98px) { /* in der Mitte steht das Typenschild, darum zweizeilig neben der Sprache */
+  .sw-recht { grid-column: 1; justify-self: end; }
+  .sw-recht a.pill { width: min-content; padding: 0 12px; font-size: 15px; }
+}
 @media (max-width: 919.98px) {
   .install { margin-bottom: 20px; padding: 10px 12px 12px; }
   .install p { flex-basis: 100%; line-height: 1.25; }
@@ -623,7 +632,7 @@ a { color: inherit; }
         <button type="button" class="pill" id="menuInstall" data-en="Install app">App installieren</button>
       </div>
       <div class="sw sw-recht">
-        <a class="pill" href="rechtliches.html" data-en-href="rechtliches.html?lang=en" data-en="Legal notice &amp; privacy">Impressum &amp; Datenschutz</a>
+        <a class="pill" href="rechtliches.html" data-en-href="rechtliches.html?lang=en" data-en="Legal&nbsp;notice &amp;&nbsp;privacy">Impressum&nbsp;&amp; Datenschutz</a>
       </div>
     </div>
 
@@ -1078,13 +1087,18 @@ a { color: inherit; }
     return { lng: x / s * 360 - 180, lat: 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))) };
   }
 
+  /* rr_karte: Zustimmung zur genauen Karte als Fassung und Datum, z. B. „v1 2027-01-02“. Ändert sich der Hinweistext wesentlich, Fassung hochzählen.
+     rechtliches.html löscht denselben Schlüssel beim Widerruf. */
+  var KARTE_FASSUNG = 'v1 ';
+  function karteErlaubt() { return String(storeGet('rr_karte') || '').indexOf(KARTE_FASSUNG) === 0; }
+
   function createMap(box, hooks) {
     var MINZ = 3, MAXZ = 12, BOUNDS = { lng: [-25, 45], lat: [33, 68] };
     var view = { lng: 10, lat: 49, z: 4 };
     var data = { items: [], home: null, radius: 0 };
     var tilesLoaded = 0, tilesFailed = 0;
     var NO_TILES = !/^https?:$/.test(window.location.protocol), noTilesSent = false;
-    var erlaubt = storeGet('rr_karte') === '1'; /* Kartenbilder von OpenStreetMap erst nach Zustimmung laden */
+    var erlaubt = karteErlaubt(); /* Kartenbilder von OpenStreetMap erst nach Zustimmung laden */
     var tileMap = {};
     var needFit = true, raf = 0, breite = 0; /* breite: zuletzt vermessene Breite, 0 = zugeklappt */
 
@@ -1104,11 +1118,12 @@ a { color: inherit; }
     var VORSCHAU = tt('Vereinfachte Vorschaukarte', 'Simplified preview map');
     var attr = el('p', { class: 'attr', text: VORSCHAU });
     var frage = el('div', { class: 'karte-frage' }, [
-      el('button', { type: 'button', text: tt('Genaue Karte laden', 'Load detailed map'), onclick: function () { erlaube(true); } }),
       el('p', null, [
-        tt('Die Bilder kommen von OpenStreetMap. Dabei wird deine IP-Adresse übertragen. ', 'The images come from OpenStreetMap, which receives your IP address. '),
+        tt('Die genaue Karte kommt von OpenStreetMap. Dabei gehen deine IP-Adresse, Browserdaten und der Kartenausschnitt an Server auch außerhalb der EU, wo der Datenschutz schwächer sein kann. Die App merkt sich deine Wahl, du kannst sie jederzeit ausschalten. ',
+          'The detailed map comes from OpenStreetMap. Your IP address, browser data and the map section go to servers that may be outside the EU, where data protection can be weaker. The app remembers your choice; you can turn it off at any time. '),
         el('a', { href: tt('rechtliches.html#karte', 'rechtliches.html?lang=en#karte'), text: tt('Mehr dazu', 'Learn more') })
-      ])
+      ]),
+      el('button', { type: 'button', text: tt('Genaue Karte laden', 'Load detailed map'), onclick: function () { erlaube(true); } })
     ]);
     var zin = el('button', { type: 'button', 'aria-label': tt('Karte vergrößern', 'Zoom in'), text: '+', onclick: function () { zoomAt(1, box.clientWidth / 2, box.clientHeight / 2); } });
     var zout = el('button', { type: 'button', 'aria-label': tt('Karte verkleinern', 'Zoom out'), text: '−', onclick: function () { zoomAt(-1, box.clientWidth / 2, box.clientHeight / 2); } });
@@ -1143,9 +1158,13 @@ a { color: inherit; }
       attr.hidden = !erlaubt; /* beide stehen unten links */
       hooks.onErlaubt(erlaubt);
     }
-    function erlaube(ja) {
+    function erlaube(ja) { /* Knopf an der Karte */
+      if (ja) storeSet('rr_karte', KARTE_FASSUNG + iso(new Date())); else storeDel('rr_karte');
+      setzeErlaubt(ja);
+      box.focus({ preventScroll: true }); /* der angetippte Knopf ist jetzt weg */
+    }
+    function setzeErlaubt(ja) {
       erlaubt = ja;
-      if (ja) storeSet('rr_karte', '1'); else storeDel('rr_karte');
       if (!ja) {
         Object.keys(tileMap).forEach(function (k) {
           tileMap[k].removeAttribute('src'); /* laufende Abrufe abbrechen */
@@ -1159,8 +1178,11 @@ a { color: inherit; }
       hooks.onTiles(true); /* Hinweis weg, er kommt nur bei einem Fehler wieder */
       zeigeErlaubnis();
       render();
-      box.focus({ preventScroll: true }); /* der angetippte Knopf ist jetzt weg */
     }
+    /* Auf rechtliches.html oder in einem anderen Fenster geändert: sofort übernehmen */
+    function gleicheAb() { if (karteErlaubt() !== erlaubt) setzeErlaubt(!erlaubt); }
+    window.addEventListener('pageshow', gleicheAb);
+    window.addEventListener('storage', function (ev) { if (ev.key === 'rr_karte' || ev.key === null) gleicheAb(); });
     zeigeErlaubnis();
 
     function onTileLoad(ev) {
@@ -1732,20 +1754,22 @@ a { color: inherit; }
     f.focus({ preventScroll: true });
     f.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
-  function showPicks(list, raw) { /* raw (optional): Eingabe für den Knopf „Online suchen“ */
+  function showPicks(list, raw, leer) { /* raw (optional): Eingabe für den Knopf „Bei OpenStreetMap suchen“; leer: die eigene Liste hat nichts gefunden */
     var box = $('homePick');
     box.textContent = '';
     list.forEach(function (c) {
       box.appendChild(el('button', { type: 'button', class: 'pill', text: c.btn || c.name, onclick: function () { choose(c); } }));
     });
     if (raw) {
-      var on = el('button', { type: 'button', class: 'pill leise', text: list.length ? tt('Nicht dabei? Online suchen', 'Not listed? Search online') : tt('Online suchen', 'Search online'), onclick: function () {
+      var on = el('button', { type: 'button', class: 'pill leise', text: list.length ? tt('Nicht dabei? Bei OpenStreetMap suchen', 'Not listed? Search OpenStreetMap') : tt('Bei OpenStreetMap suchen', 'Search OpenStreetMap'), 'aria-describedby': 'osmInfo', onclick: function () {
         var seq = stopSearch();
-        box.removeChild(on); /* eine Anfrage je Tippen; die übrigen Knöpfe bleiben, falls online nichts kommt */
+        box.removeChild(on); box.removeChild(info); /* eine Anfrage je Tippen; die übrigen Knöpfe bleiben, falls online nichts kommt */
         box.focus({ preventScroll: true });
-        searchOnline(raw, seq, true);
+        searchOnline(raw, seq, !leer);
       } });
+      var info = el('p', { class: 'osm-info', id: 'osmInfo', text: tt('Dein Suchtext und deine IP-Adresse gehen dann an OpenStreetMap. Bitte nur Ort oder PLZ eingeben.', 'Your search text and IP address are then sent to OpenStreetMap. Please enter only a town or postcode.') });
       box.appendChild(on);
+      box.appendChild(info);
     }
     box.hidden = !box.firstChild;
     if (!box.hidden) showTab('ort');
@@ -1766,7 +1790,7 @@ a { color: inherit; }
     msg(tt('Mehrere Treffer. Bitte wähle:', 'Several matches. Please choose:'));
   }
 
-  /* plz.js wird erst beim ersten Bedarf geladen; fehlt sie, greift die Online-Suche.
+  /* plz.js wird erst beim ersten Bedarf geladen; fehlt sie, bietet die App die Suche bei OpenStreetMap an.
      orte.js ist groß und wird nur geladen, wenn jemand nach einem Namen sucht; fehlt sie, zählt nur plz.js. */
   function datLoad(D, src, key, cb) {
     if (D.state === 2) { cb(true); return; }
@@ -2153,7 +2177,7 @@ a { color: inherit; }
     msg(tt('Anderen Ort gemeint?', 'Did you mean another place?'));
   }
 
-  /* Rückfall: OpenStreetMap Nominatim, nur nach dem Absenden */
+  /* Rückfall: OpenStreetMap Nominatim. searchOnline darf nur der Knopf „Bei OpenStreetMap suchen“ aufrufen, nie die App von selbst. */
   function nominatimLabel(r) {
     var parts = String(r.display_name || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
     var country = r.address && r.address.country ? r.address.country : '';
@@ -2163,16 +2187,21 @@ a { color: inherit; }
     var t = head.join(', ');
     return t.length > 70 ? t.slice(0, 67).replace(/[,\s]+$/, '') + '…' : t;
   }
-  function searchOnline(raw, seq, vomKnopf) { /* vomKnopf: die Offline-Treffer stehen noch da und bleiben, wenn online nichts kommt */
+  function notReachable(raw, bleibt) {
+    if (!bleibt && useBigger(splitPlace(raw), raw)) return;
+    var off = navigator.onLine === false;
+    if (/^[\d\s]+$/.test(raw)) { msg(tt('Diese PLZ kenne ich nicht, und die Online-Suche ist gerade nicht erreichbar.', 'I do not know this postcode, and the online search is not reachable right now.')); return; }
+    msg((off ? tt('Ohne Internet finde ich diesen Ort nicht.', 'Without internet I cannot find this place.') : tt('Die Online-Suche ist gerade nicht erreichbar.', 'The online search is not reachable right now.')) +
+      tt(' Gib bitte deine PLZ ein (Deutschland, Österreich, Schweiz).', ' Please enter your postcode (Germany, Austria, Switzerland).'));
+  }
+  function nichtGefunden(raw) { /* die eigene Liste hilft nicht weiter: fragen, nichts von selbst abschicken */
+    if (navigator.onLine === false) { notReachable(raw); return; }
+    showPicks([], raw, true);
+    msg(tt('Nicht gefunden. Bei OpenStreetMap suchen?', 'Not found. Search OpenStreetMap?'));
+  }
+  function searchOnline(raw, seq, bleibt) { /* bleibt: Offline-Treffer oder der gesetzte Ort bleiben stehen, wenn online nichts kommt */
     var parts = splitPlace(raw);
-    function notReachable() {
-      if (!vomKnopf && useBigger(parts, raw)) return;
-      var off = navigator.onLine === false;
-      if (/^[\d\s]+$/.test(raw)) { msg(tt('Diese PLZ kenne ich nicht, und die Online-Suche ist gerade nicht erreichbar.', 'I do not know this postcode, and the online search is not reachable right now.')); return; }
-      msg((off ? tt('Ohne Internet finde ich diesen Ort nicht.', 'Without internet I cannot find this place.') : tt('Die Online-Suche ist gerade nicht erreichbar.', 'The online search is not reachable right now.')) +
-        tt(' Gib bitte deine PLZ ein (Deutschland, Österreich, Schweiz).', ' Please enter your postcode (Germany, Austria, Switzerland).'));
-    }
-    if (navigator.onLine === false || typeof fetch !== 'function') { notReachable(); return; }
+    if (navigator.onLine === false || typeof fetch !== 'function') { notReachable(raw, bleibt); return; }
     msg(tt('Suche bei OpenStreetMap …', 'Searching OpenStreetMap …'));
     var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
     searchCtrl = ctrl;
@@ -2194,13 +2223,13 @@ a { color: inherit; }
         seen[label] = 1;
         hits.push({ name: label, btn: label, lat: r2(la), lng: r2(lo) });
       });
-      if (!hits.length) { if (vomKnopf || !useBigger(parts, raw)) msg(tt('Nichts gefunden. Prüfe die Schreibweise oder gib die PLZ ein.', 'Nothing found. Check the spelling or enter the postcode.')); return; }
+      if (!hits.length) { if (bleibt || !useBigger(parts, raw)) msg(tt('Nichts gefunden. Prüfe die Schreibweise oder gib die PLZ ein.', 'Nothing found. Check the spelling or enter the postcode.')); return; }
       present(hits);
     }).catch(function () {
       clearTimeout(timer);
       if (seq !== searchSeq) return;
       searchCtrl = null;
-      notReachable();
+      notReachable(raw, bleibt);
     });
   }
   function submitPlace() {
@@ -2211,9 +2240,9 @@ a { color: inherit; }
     msg('');
     plzLoad(function (ok) {
       if (seq !== searchSeq) return;
-      if (!ok) { searchOnline(raw, seq); return; }
+      if (!ok) { nichtGefunden(raw); return; }
       var hits = searchDigits(raw), z = splitPlz(raw);
-      if (hits) { if (hits.length) present(hits, raw); else searchOnline(raw, seq); return; }
+      if (hits) { if (hits.length) present(hits, raw); else nichtGefunden(raw); return; }
       if (z && z.rest) hits = searchPlz(z.plz, z.cc, z.rest); /* „08064 Zwickau“ */
       if (hits && hits.length) { present(hits, raw); return; }
       var stadt = z ? null : grossstadt(findName(raw, true));
@@ -2226,7 +2255,7 @@ a { color: inherit; }
           return;
         }
         msg('');
-        if (!searchByName(raw)) searchOnline(raw, seq);
+        if (!searchByName(raw)) nichtGefunden(raw);
       });
     });
   }
@@ -2382,7 +2411,6 @@ a { color: inherit; }
     var boxes = $('boxes'), vorher = tabNow, h0 = boxes.offsetHeight;
     if (openKnob) closeKnobList(false);
     tabNow = t;
-    storeSet('rr_tab', t);
     $('app').setAttribute('data-tab', t);
     Object.keys(TABS).forEach(function (k) { $(TABS[k][0]).setAttribute('aria-expanded', k === t ? 'true' : 'false'); });
     zeigeBox(t);
@@ -2396,6 +2424,7 @@ a { color: inherit; }
       falten.onfinish = function () { falten = null; zeigeBox(tabNow); };
     } catch (e) { falten = null; zeigeBox(t); }
   }
+  function tippTab(t) { storeSet('rr_tab', t); setTab(t); } /* nur was der Nutzer selbst antippt, wird gemerkt */
   function showTab(t) { if (handy() && tabNow !== t) setTab(t); }
   function setMenu(auf, focusBack) {
     $('menu').classList.toggle('offen', auf);
@@ -2409,11 +2438,11 @@ a { color: inherit; }
   }
   function buildHandy() {
     Object.keys(TABS).forEach(function (k) {
-      $(TABS[k][0]).addEventListener('click', function () { setTab(tabNow === k ? 'zu' : k); });
+      $(TABS[k][0]).addEventListener('click', function () { tippTab(tabNow === k ? 'zu' : k); });
     });
     $('griff').addEventListener('click', function () {
       var t = TABS[tabNow];
-      setTab('zu');
+      tippTab('zu');
       if (t) $(t[0]).focus();
     });
     var gemerkt = storeGet('rr_tab');
