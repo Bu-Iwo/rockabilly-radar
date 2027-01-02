@@ -204,6 +204,12 @@ a { color: inherit; }
 .readout b { font: 400 22px/1 var(--f-label); letter-spacing: 2px; color: var(--amber); }
 .count { margin: 0; font: 400 28px/1 var(--f-label); letter-spacing: 2px; color: var(--amber); outline: none; }
 .setbar .pill { flex: none; }
+.savebox { flex: none; width: 236px; } /* Knopf und Rückmeldung gleich groß, damit die Liste nicht springt */
+.savebox.leer { position: absolute; } /* kein Platzbedarf, für Vorleseprogramme trotzdem da */
+#saveMsg { margin: 0; font: 600 16px/1.2 var(--f-body); color: var(--amber); }
+#saveMsg:not(:empty) { display: flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; }
+#filterSave { display: block; width: 100%; }
+#filterSave[hidden] { display: none; }
 .mapbtn, .btn.mehr, .kurz { display: none; }
 
 @media (min-width: 920px) {
@@ -314,6 +320,7 @@ a { color: inherit; }
   .readout .anz { display: none; } /* die Anzahl steht hier groß darüber */
   .setbar.grund #searchClear { display: none; }
   #searchClear { grid-area: 2 / 2; align-self: start; }
+  .savebox { grid-area: 3 / 1 / 4 / 3; width: auto; margin-top: 4px; }
   .kurz { display: inline; }
   .lang { display: none; }
 }
@@ -643,6 +650,10 @@ a { color: inherit; }
     <h2 class="count" id="count" tabindex="-1"><span id="status" aria-live="polite"></span></h2>
     <button type="button" class="pill mapbtn" id="mapBtn" aria-expanded="false" aria-controls="mapCol">Karte zeigen</button>
     <p class="readout" id="readout"></p>
+    <div class="savebox leer" id="saveBox">
+      <button type="button" class="pill" id="filterSave" data-en="Save settings" hidden>Einstellung speichern</button>
+      <p id="saveMsg" role="status" aria-live="polite" tabindex="-1"></p>
+    </div>
     <button type="button" class="pill" id="searchClear" aria-label="Suche zurücksetzen" data-en-aria-label="Reset search"><span class="lang" data-en="Reset search">Suche zurücksetzen</span><span class="kurz" data-en="Reset">Zurücksetzen</span></button>
   </div>
 
@@ -774,12 +785,12 @@ a { color: inherit; }
   var RADII = [0, 50, 100, 200, 300, 600, 1000, 2000];
   var PAGE = 40;
   var KINDS = { festival: tt('Festival / Großevent', 'Festival / major event'), local: tt('Lokaler Abend', 'Local night'), course: tt('Kurs / Workshop', 'Course / workshop'), tribute: tt('Tribute-Show', 'Tribute show'), show: 'Show' };
-  var KIND_OPTS = [
-    { label: 'Events', kinds: ['festival', 'local'] },
-    { label: 'Festivals', kinds: ['festival'] },
-    { label: tt('Lokal', 'Local'), kinds: ['local'] },
-    { label: 'Extras', kinds: ['course', 'tribute', 'show'] },
-    { label: tt('Alles', 'Everything'), kinds: ['festival', 'local', 'course', 'tribute', 'show'] }
+  var KIND_OPTS = [ /* id steht in rr_filter: nicht ändern */
+    { id: 'events', label: 'Events', kinds: ['festival', 'local'] },
+    { id: 'festivals', label: 'Festivals', kinds: ['festival'] },
+    { id: 'lokal', label: tt('Lokal', 'Local'), kinds: ['local'] },
+    { id: 'extras', label: 'Extras', kinds: ['course', 'tribute', 'show'] },
+    { id: 'alles', label: tt('Alles', 'Everything'), kinds: ['festival', 'local', 'course', 'tribute', 'show'] }
   ];
   var NS = 'http://www.w3.org/2000/svg';
 
@@ -1442,15 +1453,15 @@ a { color: inherit; }
     return '';
   }
   function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
-  var QUICK = [
-    { label: tt('Dieses Wochenende', 'This weekend'), kurz: tt('Wochenende', 'Weekend'), range: function () {
+  var QUICK = [ /* id steht in rr_filter: nicht ändern */
+    { id: 'wochenende', label: tt('Dieses Wochenende', 'This weekend'), kurz: tt('Wochenende', 'Weekend'), range: function () {
       var dow = today.getDay();
       var start = dow === 0 ? today : dow >= 5 ? today : addDays(today, 5 - dow);
       var sun = addDays(today, dow === 0 ? 0 : 7 - dow);
       return [iso(start), iso(sun)];
     } },
-    { label: tt('Nächste 7 Tage', 'Next 7 days'), kurz: tt('7 Tage', '7 days'), range: function () { return [iso(today), iso(addDays(today, 6))]; } },
-    { label: tt('Nächste 30 Tage', 'Next 30 days'), kurz: tt('30 Tage', '30 days'), range: function () { return [iso(today), iso(addDays(today, 29))]; } }
+    { id: '7tage', label: tt('Nächste 7 Tage', 'Next 7 days'), kurz: tt('7 Tage', '7 days'), range: function () { return [iso(today), iso(addDays(today, 6))]; } },
+    { id: '30tage', label: tt('Nächste 30 Tage', 'Next 30 days'), kurz: tt('30 Tage', '30 days'), range: function () { return [iso(today), iso(addDays(today, 29))]; } }
   ];
   function setRange(f, t) {
     state.from = f || '';
@@ -1491,9 +1502,10 @@ a { color: inherit; }
       }, 150);
     });
     $('searchClear').addEventListener('click', resetAll);
+    $('filterSave').addEventListener('click', saveFilter);
   }
   /* Alles auf Anfang: Stil, Art, Jahr, Monat, Zeitraum, Land, Umkreis, Suchtext, „Meine Events“ und „Nur Neues“.
-     Der gespeicherte Ort, „Nach Entfernung“ und Europa/Weltweit bleiben. */
+     Der gespeicherte Ort, „Nach Entfernung“, Europa/Weltweit und die gespeicherte Einstellung (rr_filter) bleiben. */
   var qTimer = 0;
   function changed() {
     return !!(state.style || state.kindSel || state.country || state.radius || state.month >= 0 || (years.length && state.year !== years[0]) ||
@@ -1517,6 +1529,62 @@ a { color: inherit; }
       var r = q.range(), pressed = state.from === r[0] && state.to === r[1];
       q.btn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
     });
+  }
+
+  /* ---------- Einstellung speichern (rr_filter) ----------
+     Gespeichert wird nach Namen, nicht nach Listenplatz, und nur, was vom Anfang abweicht, zum Beispiel
+     {"region":"eu","stil":"Country","art":"festivals","land":"Deutschland","km":50,"schnell":"wochenende"}.
+     Für die Zeit gilt genau eines: schnell, von/bis oder jahr (mit monat 1–12). */
+  function tagOk(t) { return typeof t === 'string' && /^\d{4}-\d\d-\d\d$/.test(t) && iso(pd(t)) === t; }
+  function startFilter() { /* Womit startet die App? Abgelaufenes und Unbekanntes fällt weg. */
+    var s = { style: 0, kindSel: 0, country: 0, radius: 0, year: years.length ? years[0] : today.getFullYear(), month: -1, from: '', to: '' }, o = null;
+    try { o = JSON.parse(storeGet('rr_filter') || 'null'); } catch (err) { /* kaputter Eintrag: ignorieren */ }
+    if (!o || o.region !== REGION) return s;
+    s.style = Math.max(0, styleOpts.indexOf(o.stil));
+    s.kindSel = Math.max(0, KIND_OPTS.map(function (k) { return k.id; }).indexOf(o.art));
+    s.country = Math.max(0, countryOpts.indexOf(o.land));
+    s.radius = home() ? Math.max(0, RADII.indexOf(o.km)) : 0; /* Umkreis braucht einen Ort */
+    var q = QUICK.filter(function (x) { return x.id === o.schnell; })[0];
+    if (q) {
+      var r = q.range(); /* ab heute neu gerechnet */
+      s.from = r[0]; s.to = r[1];
+    } else if (o.von || o.bis) {
+      if ((!o.von || tagOk(o.von)) && (!o.bis || (tagOk(o.bis) && o.bis >= iso(today))) && !(o.von && o.bis && o.von > o.bis)) { s.from = o.von || ''; s.to = o.bis || ''; }
+    } else if (years.indexOf(o.jahr) >= 0) {
+      s.year = o.jahr;
+      if (typeof o.monat === 'number' && MONTHS[o.monat - 1] && new Date(o.jahr, o.monat, 0) >= today) s.month = o.monat - 1;
+    }
+    return s;
+  }
+  function applyFilter() { var s = startFilter(); Object.keys(s).forEach(function (k) { state[k] = s[k]; }); }
+  function filterAnders() { /* weicht die Einstellung von der ab, mit der die App startet? Suchtext zählt nicht, das Jahr nicht neben einem Zeitraum. */
+    var s = startFilter();
+    return Object.keys(s).some(function (k) { return state[k] !== s[k] && !(k === 'year' && rangeOn()); });
+  }
+  function updateSave(text) { /* text (optional): Rückmeldung an der Stelle des Knopfs, bleibt bis zur nächsten Änderung */
+    var zeigen = !text && !state.onlyMine && !state.onlyNew && filterAnders();
+    $('saveBox').classList.toggle('leer', !zeigen && !text);
+    $('filterSave').hidden = !zeigen;
+    $('saveMsg').textContent = text || '';
+  }
+  function saveFilter() {
+    var o = {}, q = quickNow();
+    if (state.style > 0) o.stil = styleOpts[state.style];
+    if (state.kindSel > 0) o.art = KIND_OPTS[state.kindSel].id;
+    if (state.country > 0) o.land = countryOpts[state.country];
+    if (state.radius > 0) o.km = RADII[state.radius];
+    if (rangeOn()) {
+      if (q) o.schnell = q.id;
+      else { if (state.from) o.von = state.from; if (state.to) o.bis = state.to; }
+    } else if (state.month >= 0) { o.jahr = state.year; o.monat = state.month + 1; }
+    else if (years.length && state.year !== years[0]) o.jahr = state.year;
+    var leer = !Object.keys(o).length;
+    if (leer) storeDel('rr_filter');
+    else { o.region = REGION; storeSet('rr_filter', JSON.stringify(o)); }
+    updateSave(filterAnders() ? tt('Speichern ist in diesem Browser nicht möglich.', 'Saving is not possible in this browser.')
+      : leer ? tt('Gespeichert. Die App startet wieder mit allen Events.', 'Saved. The app will open with all events again.')
+      : tt('Gespeichert. Die App startet ab jetzt so.', 'Saved. The app will now open like this.'));
+    $('saveMsg').focus({ preventScroll: true }); /* der gedrückte Knopf ist jetzt verschwunden */
   }
 
   /* ---------- Mein Ort: Standort, PLZ- und Ortssuche ---------- */
@@ -2691,6 +2759,7 @@ a { color: inherit; }
     updateMinePanel();
     renderList(list);
     updateSearch();
+    updateSave();
     var nb = $('newBtn');
     nb.hidden = newCount === 0 && !state.onlyNew;
     nb.textContent = tt('✨ Nur Neues (', '✨ New only (') + newCount + ')';
@@ -2750,6 +2819,7 @@ a { color: inherit; }
     be.addEventListener('click', function () { switchRegion('eu'); });
     bw.addEventListener('click', function () { switchRegion('world'); });
   })();
+  applyFilter();
   buildDial();
   buildKnobs();
   buildSearch();
