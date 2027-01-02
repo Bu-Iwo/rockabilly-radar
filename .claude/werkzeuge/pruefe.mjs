@@ -2,6 +2,7 @@
 // Aufruf: node .claude/werkzeuge/pruefe.mjs   (Rückgabewert 1 bei FEHLER)
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { ohneKontakt } from '../../abruf/kontakt.mjs';
 
 const WURZEL = new URL('../../', import.meta.url);
 const HEUTE = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
@@ -11,6 +12,12 @@ const w = {};
 for (const f of ['events.js', 'events-country-1.js', 'events-country-2.js', 'events-country-3.js', 'events-world.js', 'pruefung.js', 'kuenstler.js', 'uebersetzung-en.js']) {
   try { vm.runInNewContext(fs.readFileSync(new URL(f, WURZEL), 'utf8'), { window: w }, { filename: f, timeout: 5000 }); }
   catch (e) { fehler.push(`${f}: Datei ist nicht lesbar (${e.message})`); }
+}
+// Keine fremden Kontaktdaten: Das Repository ist öffentlich (Wunsch des Auftraggebers, 02.01.2027)
+for (const f of ['events.js', 'events-country-1.js', 'events-country-2.js', 'events-country-3.js', 'events-world.js', 'pruefung.js', 'kuenstler.js', 'uebersetzung-en.js', 'abruf/quellen.json']) {
+  fs.readFileSync(new URL(f, WURZEL), 'utf8').split('\n').forEach((z, i) => {
+    if (/\[(?:E-Mail|Telefon) entfernt\]/.test(ohneKontakt(z))) fehler.push(`${f}, Zeile ${i + 1}: enthält eine E-Mail-Adresse oder Telefonnummer, bitte entfernen`);
+  });
 }
 try { JSON.parse(fs.readFileSync(new URL('abruf/quellen.json', WURZEL), 'utf8')); }
 catch (e) { fehler.push(`abruf/quellen.json: Datei ist nicht lesbar (${e.message})`); }
