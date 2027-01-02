@@ -1505,7 +1505,7 @@ a { color: inherit; }
     $('filterSave').addEventListener('click', saveFilter);
   }
   /* Alles auf Anfang: Stil, Art, Jahr, Monat, Zeitraum, Land, Umkreis, Suchtext, „Meine Events“ und „Nur Neues“.
-     Der gespeicherte Ort, „Nach Entfernung“, Europa/Weltweit und die gespeicherte Einstellung (rr_filter) bleiben. */
+     Auch die gespeicherte Einstellung (rr_filter) wird gelöscht. Der gespeicherte Ort, „Nach Entfernung“ und Europa/Weltweit bleiben. */
   var qTimer = 0;
   function changed() {
     return !!(state.style || state.kindSel || state.country || state.radius || state.month >= 0 || (years.length && state.year !== years[0]) ||
@@ -1517,7 +1517,10 @@ a { color: inherit; }
     state.month = -1; state.style = 0; state.kindSel = 0; state.country = 0; state.radius = 0; state.onlyMine = false; state.onlyNew = false;
     state.from = ''; state.to = ''; state.qRaw = ''; state.qTok = []; state.active = null;
     $('qText').value = '';
+    var war = filterDa();
+    if (war) storeDel('rr_filter');
     refresh();
+    if (war) updateSave(tt('Zurückgesetzt. Die App startet wieder mit allen Events.', 'Reset. The app will open with all events again.'));
     $('count').focus({ preventScroll: true }); /* der gedrückte Knopf kann jetzt verschwunden sein */
   }
   function updateSearch() {
@@ -1536,6 +1539,9 @@ a { color: inherit; }
      {"region":"eu","stil":"Country","art":"festivals","land":"Deutschland","km":50,"schnell":"wochenende"}.
      Für die Zeit gilt genau eines: schnell, von/bis oder jahr (mit monat 1–12). */
   function tagOk(t) { return typeof t === 'string' && /^\d{4}-\d\d-\d\d$/.test(t) && iso(pd(t)) === t; }
+  function filterDa() { /* ist für diese Region (Europa oder Weltweit) etwas gespeichert? */
+    try { var o = JSON.parse(storeGet('rr_filter') || 'null'); return !!o && o.region === REGION; } catch (err) { return false; }
+  }
   function startFilter() { /* Womit startet die App? Abgelaufenes und Unbekanntes fällt weg. */
     var s = { style: 0, kindSel: 0, country: 0, radius: 0, year: years.length ? years[0] : today.getFullYear(), month: -1, from: '', to: '' }, o = null;
     try { o = JSON.parse(storeGet('rr_filter') || 'null'); } catch (err) { /* kaputter Eintrag: ignorieren */ }
