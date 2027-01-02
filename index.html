@@ -1595,9 +1595,12 @@ a { color: inherit; }
   }
   function updateSave(text) { /* text (optional): Rückmeldung an der Stelle des Knopfs, bleibt bis zur nächsten Änderung */
     var zeigen = !text && !state.onlyMine && !state.onlyNew && filterAnders();
-    $('saveBox').classList.toggle('leer', !zeigen && !text);
+    /* Ist die gespeicherte Einstellung gerade aktiv, steht das dauerhaft da. Sonst sieht es aus, als wäre der Knopf verschwunden. */
+    var aktiv = !zeigen && !text && !state.onlyMine && !state.onlyNew && filterDa() &&
+      !!(state.style || state.kindSel || state.country || state.radius || state.month >= 0 || (years.length && state.year !== years[0]) || rangeOn());
+    $('saveBox').classList.toggle('leer', !zeigen && !text && !aktiv);
     $('filterSave').hidden = !zeigen;
-    $('saveMsg').textContent = text || '';
+    $('saveMsg').textContent = text || (aktiv ? tt('✓ Deine Einstellung ist gespeichert', '✓ Your settings are saved') : '');
   }
   function saveFilter() {
     var o = {}, q = quickNow();
