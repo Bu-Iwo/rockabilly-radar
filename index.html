@@ -515,7 +515,18 @@ a { color: inherit; }
 }
 .install p { margin: 0; flex: 1 1 240px; font-size: 16px; }
 .install p strong { color: var(--amber); }
+.install[hidden], .sw-app[hidden] { display: none; }
+.install p { outline: none; }
 .install .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+#installBtn { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.top .install { grid-row: 3; grid-column: 1 / -1; }
+@media (min-width: 920px) { .sw-app { display: none; } }
+@media (max-width: 919.98px) {
+  .install { margin-bottom: 20px; padding: 10px 12px 12px; }
+  .install p { flex-basis: 100%; line-height: 1.25; }
+  .install .acts { flex: 1; }
+  .install .acts .pill { flex: 1 1 auto; }
+}
 
 @media (max-width: 420px) {
   .stub { width: 74px; }
@@ -564,7 +575,7 @@ a { color: inherit; }
     <header class="plate">
       <h1>Rockabilly Radar</h1>
       <p data-en="All scene events · one frequency">Alle Szene-Events · eine Frequenz</p>
-      <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menü: Sprache und Region" data-en-aria-label="Menu: language and region"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 2h16M2 8h16M2 14h16"></path></svg></button>
+      <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menü: Sprache, Region und App" data-en-aria-label="Menu: language, region and app"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 2h16M2 8h16M2 14h16"></path></svg></button>
     </header>
 
     <div class="menu" id="menu">
@@ -577,6 +588,18 @@ a { color: inherit; }
         <h2 data-en="Region">Region</h2>
         <button type="button" class="pill" id="regEu" aria-pressed="true" data-en="Europe">Europa</button>
         <button type="button" class="pill" id="regWorld" aria-pressed="false" data-en="🌍 Worldwide">🌍 Weltweit</button>
+      </div>
+      <div class="sw sw-app" id="menuApp" role="group" aria-label="App" hidden>
+        <h2>App</h2>
+        <button type="button" class="pill" id="menuInstall" data-en="Install app">App installieren</button>
+      </div>
+    </div>
+
+    <div class="install" id="installBox" role="region" aria-label="App installieren" data-en-aria-label="Install app" hidden>
+      <p id="installText" tabindex="-1"></p>
+      <div class="acts">
+        <button type="button" class="pill" id="installBtn" hidden data-en="Install as app">Als App installieren</button>
+        <button type="button" class="pill" id="installLater" data-en="Later">Später</button>
       </div>
     </div>
 
@@ -677,14 +700,6 @@ a { color: inherit; }
       <div class="cards" id="cards"></div>
       <div class="pending" id="pending"></div>
     </section>
-  </div>
-
-  <div class="install" id="installBox" role="region" aria-label="App installieren" data-en-aria-label="Install app" hidden>
-    <p id="installText"></p>
-    <div class="acts">
-      <button type="button" class="pill" id="installBtn" hidden data-en="Install as app">Als App installieren</button>
-      <button type="button" class="pill" id="installLater" data-en="Later">Später</button>
-    </div>
   </div>
 
   <p class="foot" data-en="Research as of 1 Nov 2026 · Sources: organiser websites, jukeboxstompers.de, we-love-country.de, boogietanzen.de, rock-and-roll-termine.de, brokensilence.de, swingcalendar.com · Distance as the crow flies · Place search: GeoNames (CC BY 4.0) and OpenStreetMap contributors · Please check dates with the organiser">Stand der Recherche: 01.11.2026 · Quellen: Veranstalter-Seiten, jukeboxstompers.de, we-love-country.de, boogietanzen.de, rock-and-roll-termine.de, brokensilence.de, swingcalendar.com · Entfernung als Luftlinie · Ortssuche: GeoNames (CC BY 4.0) und OpenStreetMap-Mitwirkende · Termine bitte beim Veranstalter prüfen</p>
@@ -2857,7 +2872,9 @@ a { color: inherit; }
   var text = document.getElementById('installText');
   var btn = document.getElementById('installBtn');
   var later = document.getElementById('installLater');
-  if (!box || !text || !btn || !later) { return; }
+  var menuApp = document.getElementById('menuApp');
+  var menuBtn = document.getElementById('menuInstall');
+  if (!box || !text || !btn || !later || !menuApp || !menuBtn) { return; }
 
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   if (standalone) { return; }
@@ -2871,35 +2888,62 @@ a { color: inherit; }
   var otherIOSBrowser = /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
   var en = window.RR_LANG === 'en';
 
-  function show() { if (!snoozed) { box.hidden = false; } }
-
-  later.addEventListener('click', function () {
-    set('rr_install_hide', String(Date.now() + 30 * DAY));
+  var eingebettet = /FBAN|FBAV|Instagram/.test(ua); /* Fenster in Facebook oder Instagram können nicht installieren */
+  var phone = isIOS || /Android/.test(ua);
+  var deferred = null, vomMenu = false;
+  var WERBUNG = phone ? (en ? '<strong>Get it as an app:</strong> Own icon on your home screen, opens even without a connection.' : '<strong>Hol dir die App aufs Handy:</strong> Eigenes Symbol auf dem Startbildschirm, öffnet sich auch ohne Netz.') :
+    (en ? '<strong>Rockabilly Radar as an app:</strong> Own icon, opens even without a connection.' : '<strong>Rockabilly Radar als App:</strong> Eigenes Symbol, öffnet sich auch ohne Netz.');
+  function anleitung() {
+    if (eingebettet) return en ? '<strong>Install as an app:</strong> First open this page in your browser (three dots at the top, “Open in browser”).' : '<strong>Als App installieren:</strong> Öffne diese Seite zuerst im Browser (oben die drei Punkte, „Im Browser öffnen“).';
+    if (isIOS) return (en ? '<strong>As an app on iPhone:</strong> ' : '<strong>Als App aufs iPhone:</strong> ') +
+      (otherIOSBrowser ? (en ? 'Open this page in Safari, then tap ' : 'Öffne diese Seite in Safari und tippe dort auf ') : (en ? 'Tap ' : 'Tippe auf ')) +
+      (en ? 'the Share icon (square with arrow, sometimes behind the three dots) and choose “Add to Home Screen”.' : 'das Teilen-Symbol (Quadrat mit Pfeil, manchmal hinter den drei Punkten) und wähle „Zum Home-Bildschirm“.');
+    if (phone) return en ? '<strong>Install as an app:</strong> Open the browser menu (three dots or lines) and tap “Install app” or “Add to Home screen”.' : '<strong>Als App installieren:</strong> Öffne das Menü des Browsers (drei Punkte oder Striche) und tippe auf „App installieren“ oder „Zum Startbildschirm hinzufügen“.';
+    return en ? '<strong>Install as an app:</strong> In Chrome or Edge, click the install icon on the right of the address bar.' : '<strong>Als App installieren:</strong> In Chrome oder Edge rechts in der Adressleiste auf das Installieren-Symbol klicken.';
+  }
+  function zeichne() {
+    text.innerHTML = deferred ? WERBUNG : anleitung();
+    btn.hidden = !deferred;
+    later.textContent = vomMenu ? (en ? 'Close' : 'Schließen') : (en ? 'Later' : 'Später');
+  }
+  function show() { if (!snoozed) { zeichne(); box.hidden = false; } }
+  function zu() { /* Kasten schließen, Tastaturfokus nicht verlieren */
+    var drin = box.contains(document.activeElement), kopf = document.getElementById('menuBtn');
     box.hidden = true;
-  });
-
-  if (isIOS) {
-    text.innerHTML = otherIOSBrowser
-      ? (en ? '<strong>As an app on iPhone:</strong> Open this page in Safari, tap the Share icon there and choose “Add to Home Screen”.' : '<strong>Als App auf dem iPhone:</strong> Öffne diese Seite in Safari, tippe dort auf das Teilen-Symbol und wähle „Zum Home-Bildschirm“.')
-      : (en ? '<strong>As an app on iPhone:</strong> Tap the Share icon (square with arrow) at the bottom and choose “Add to Home Screen”.' : '<strong>Als App auf dem iPhone:</strong> Tippe unten auf das Teilen-Symbol (Quadrat mit Pfeil) und wähle „Zum Home-Bildschirm“.');
-    show();
-    return;
+    if (drin && kopf && kopf.offsetParent) kopf.focus({ preventScroll: true });
+  }
+  function installiere() {
+    if (!deferred) { return; }
+    var d = deferred;
+    deferred = null; /* der Browser erlaubt jede Nachfrage nur einmal */
+    d.prompt();
+    d.userChoice.then(function () { snoozed = true; vomMenu = false; zu(); }); /* nach einem Abbruch nicht gleich wieder fragen */
   }
 
-  var deferred = null;
+  later.addEventListener('click', function () {
+    if (!vomMenu) set('rr_install_hide', String(Date.now() + 30 * DAY));
+    vomMenu = false; snoozed = true;
+    zu();
+  });
+  btn.addEventListener('click', installiere);
+
+  menuApp.hidden = false;
+  menuBtn.addEventListener('click', function () { /* Menüpunkt: gleich installieren oder die Anleitung zeigen */
+    if (deferred) { installiere(); return; }
+    vomMenu = true;
+    zeichne();
+    box.hidden = false;
+    window.setTimeout(function () { text.focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' }); }, 0);
+  });
+
+  if (isIOS || eingebettet) { show(); return; } /* hier kommt keine Nachfrage vom Browser, also gleich die Anleitung zeigen */
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
-    text.innerHTML = en ? '<strong>Rockabilly Radar as an app:</strong> With its own icon on your home screen, works offline too.' : '<strong>Rockabilly Radar als App:</strong> Mit eigenem Symbol auf dem Startbildschirm, auch ohne Netz nutzbar.';
-    btn.hidden = false;
+    if (!box.hidden) { zeichne(); return; } /* Kasten ist schon offen: nur den Inhalt erneuern */
     show();
   });
-  btn.addEventListener('click', function () {
-    if (!deferred) { return; }
-    deferred.prompt();
-    deferred.userChoice.then(function () { deferred = null; box.hidden = true; });
-  });
-  window.addEventListener('appinstalled', function () { box.hidden = true; });
+  window.addEventListener('appinstalled', function () { box.hidden = true; menuApp.hidden = true; });
 })();
 </script>
 </body>
