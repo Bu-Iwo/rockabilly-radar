@@ -2907,18 +2907,23 @@ a { color: inherit; }
     later.textContent = vomMenu ? (en ? 'Close' : 'Schließen') : (en ? 'Later' : 'Später');
   }
   function show() { if (!snoozed) { zeichne(); box.hidden = false; } }
+  function zu() { /* Kasten schließen, Tastaturfokus nicht verlieren */
+    var drin = box.contains(document.activeElement), kopf = document.getElementById('menuBtn');
+    box.hidden = true;
+    if (drin && kopf && kopf.offsetParent) kopf.focus({ preventScroll: true });
+  }
   function installiere() {
     if (!deferred) { return; }
     var d = deferred;
     deferred = null; /* der Browser erlaubt jede Nachfrage nur einmal */
     d.prompt();
-    d.userChoice.then(function () { box.hidden = true; });
+    d.userChoice.then(function () { snoozed = true; vomMenu = false; zu(); }); /* nach einem Abbruch nicht gleich wieder fragen */
   }
 
   later.addEventListener('click', function () {
     if (!vomMenu) set('rr_install_hide', String(Date.now() + 30 * DAY));
     vomMenu = false; snoozed = true;
-    box.hidden = true;
+    zu();
   });
   btn.addEventListener('click', installiere);
 
@@ -2931,11 +2936,11 @@ a { color: inherit; }
     window.setTimeout(function () { text.focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' }); }, 0);
   });
 
-  if (isIOS && !eingebettet) { show(); return; }
+  if (isIOS || eingebettet) { show(); return; } /* hier kommt keine Nachfrage vom Browser, also gleich die Anleitung zeigen */
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
-    vomMenu = false;
+    if (!box.hidden) { zeichne(); return; } /* Kasten ist schon offen: nur den Inhalt erneuern */
     show();
   });
   window.addEventListener('appinstalled', function () { box.hidden = true; menuApp.hidden = true; });
