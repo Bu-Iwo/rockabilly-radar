@@ -1087,7 +1087,7 @@ a { color: inherit; }
     return { lng: x / s * 360 - 180, lat: 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))) };
   }
 
-  /* rr_karte: Zustimmung zur genauen Karte als Fassung und Datum, z. B. „v1 2027-01-02“. Ändert sich der Hinweistext wesentlich, Fassung hochzählen.
+  /* rr_karte: Zustimmung zur genauen Karte als Fassung und Datum, z. B. „v1 2027-01-02“. Ändert sich der Hinweistext wesentlich, Fassung hochzählen, auch in rechtliches.html (karteAn).
      rechtliches.html löscht denselben Schlüssel beim Widerruf. */
   var KARTE_FASSUNG = 'v1 ';
   function karteErlaubt() { return String(storeGet('rr_karte') || '').indexOf(KARTE_FASSUNG) === 0; }
@@ -2715,7 +2715,7 @@ a { color: inherit; }
   function switchRegion(r, quiet) {
     if (r === REGION) return;
     REGION = r;
-    storeSet('rr_region', r);
+    if (!quiet) storeSet('rr_region', r); /* nur merken, was der Nutzer selbst antippt, nicht beim Öffnen eines geteilten Links */
     computeOpts();
     applyFilter(); /* jede Ansicht beginnt mit ihrer gespeicherten Einstellung, sonst mit dem Anfangszustand */
     state.active = null; state.onlyMine = false; state.onlyNew = false;

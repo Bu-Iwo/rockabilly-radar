@@ -88,7 +88,7 @@ li { margin: 4px 0; }
 <li><strong>Dauer:</strong> Ich speichere dazu nichts. OpenStreetMap nennt die Speicherung vorübergehend, veröffentlicht aber keine genaue Frist.</li>
 <li><strong>Widerruf:</strong> jederzeit mit „Genaue Karte aus“ an der Karte oder gleich hier. Was bis dahin geschehen ist, bleibt rechtmäßig.</li>
 </ul>
-<p class="wahl"><button type="button" class="knopf widerruf" hidden>Genaue Karte ausschalten</button> <span class="wahltext" role="status"></span></p>
+<p class="wahl"><button type="button" class="knopf widerruf" hidden>Genaue Karte ausschalten</button> <span class="wahltext" role="status" tabindex="-1"></span></p>
 <p><a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">Datenschutzerklärung der OpenStreetMap Foundation (englisch)</a></p>
 
 <h3 data-anker="ortssuche">Ortssuche</h3>
@@ -115,7 +115,7 @@ li { margin: 4px 0; }
 </ul>
 <p><strong>Schon beim Öffnen:</strong></p>
 <ul>
-<li>eine Kopie der App, der Termine und der Ortslisten, damit die App auch ohne Netz startet</li>
+<li>eine Kopie der App, der Termine und der Postleitzahlen, damit die App auch ohne Netz startet. Die große Ortsliste kommt erst dazu, wenn du nach einem Ortsnamen suchst.</li>
 <li>welche Termine beim letzten Besuch schon da waren und wann das war, damit neue als „NEU“ erscheinen</li>
 </ul>
 <p>Diese Daten werden nicht an mich übertragen und enthalten keine Nutzerkennung. Sie bleiben, bis du die Websitedaten im Browser löschst oder dein Browser sie selbst aufräumt. Merkliste, Ort und gespeicherte Einstellungen kannst du auch in der App entfernen. Die App zu deinstallieren reicht nicht immer: Lösche dann zusätzlich die Websitedaten.</p>
@@ -134,7 +134,7 @@ li { margin: 4px 0; }
 <li><strong>Woher?</strong> Von öffentlichen Internetseiten der Veranstalter und Bands, aus Szene-Kalendern und von Hinweisen aus der Szene. Am Event steht die Quelle oder ein Link zum Veranstalter.</li>
 <li><strong>Zweck und Rechtsgrundlage:</strong> Die Szene soll Termine an einem Ort finden. Das ist ein berechtigtes Interesse, Art. 6 Abs. 1 Buchst. f DSGVO.</li>
 <li><strong>Wer sieht das?</strong> Jeder. Die App und ihr Datenarchiv bei GitHub sind weltweit öffentlich. Zu GitHub und den USA siehe oben. Beim Suchen und Eintragen der Termine hilft mir ein KI-Dienst (Claude von Anthropic, USA).</li>
-<li><strong>Abruf:</strong> Einmal pro Woche liest ein Programm die Internetseiten und legt den Text bei GitHub öffentlich ab. E-Mail-Adressen und Telefonnummern filtert es vorher heraus. Beim nächsten Lauf wird der Text ersetzt.</li>
+<li><strong>Abruf:</strong> Einmal pro Woche liest ein Programm die Internetseiten und legt den Text bei GitHub öffentlich ab. E-Mail-Adressen und Telefonnummern entfernt es vorher automatisch, soweit es sie erkennt. Beim nächsten Lauf wird der Text ersetzt. Ist eine Seite dann nicht erreichbar, bleibt der alte Text bis zum nächsten erfolgreichen Lauf stehen.</li>
 <li><strong>Dauer:</strong> Vergangene Termine zeigt die App nicht mehr an, und sie werden regelmäßig aus den Daten entfernt. Ältere Fassungen bleiben im öffentlichen Änderungsverlauf bei GitHub sichtbar.</li>
 <li><strong>Falsch oder unerwünscht?</strong> Schreib mir, dann ändere oder entferne ich den Eintrag in der App. Sag dazu, wenn er auch aus dem Änderungsverlauf verschwinden soll, dann prüfe ich das. Dein Widerspruchsrecht steht unten.</li>
 </ul>
@@ -185,7 +185,7 @@ li { margin: 4px 0; }
 <li><strong>Retention:</strong> I store nothing about this. OpenStreetMap describes the storage as temporary but does not publish an exact period.</li>
 <li><strong>Withdrawal:</strong> at any time with “Turn off detailed map” at the map or right here. This does not affect what happened before.</li>
 </ul>
-<p class="wahl"><button type="button" class="knopf widerruf" hidden>Turn off detailed map</button> <span class="wahltext" role="status"></span></p>
+<p class="wahl"><button type="button" class="knopf widerruf" hidden>Turn off detailed map</button> <span class="wahltext" role="status" tabindex="-1"></span></p>
 <p><a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OpenStreetMap Foundation privacy policy</a></p>
 
 <h3 data-anker="ortssuche">Place search</h3>
@@ -198,7 +198,7 @@ li { margin: 4px 0; }
 </ul>
 
 <h3>Location</h3>
-<p>The app only asks for your location when you tap the location button and allow it in your browser. It needs the location to show distances and sort by them. It rounds the location to about one kilometre and stores it, with the name of the nearest place, only on your device until you remove the place with ✕ or choose another one. I do not receive it. If the detailed map is switched on, OpenStreetMap may infer the area from the map section. How your device determines the location depends on its manufacturer.</p>
+<p>The app only asks for your location when you tap “Use my location” and allow it in your browser. It needs the location to show distances and sort by them. It rounds the location to about one kilometre and stores it, with the name of the nearest place, only on your device until you remove the place with ✕ or choose another one. I do not receive it. If the detailed map is switched on, OpenStreetMap may infer the area from the map section. How your device determines the location depends on its manufacturer.</p>
 <p><strong>Legal basis:</strong> your consent, Art. 6(1)(a) GDPR, and § 25(2) no. 2 TDDDG. To withdraw it, remove the place with ✕ and take back the permission in your browser settings.</p>
 
 <h3>What is stored on your device</h3>
@@ -212,7 +212,7 @@ li { margin: 4px 0; }
 </ul>
 <p><strong>As soon as you open the app:</strong></p>
 <ul>
-<li>a copy of the app, the events and the place lists, so that it opens without a connection</li>
+<li>a copy of the app, the events and the postcodes, so that it opens without a connection. The large place list is added only when you search for a place name.</li>
 <li>which events were already there on your last visit and when that was, so that new ones can be marked</li>
 </ul>
 <p>None of this is sent to me, and it contains no user ID. It stays until you clear the site data in your browser or your browser tidies it up itself. You can also remove saved events, place and saved settings in the app. Uninstalling the app is not always enough: clear the site data as well.</p>
@@ -231,7 +231,7 @@ li { margin: 4px 0; }
 <li><strong>Where from?</strong> Public websites of organisers and bands, scene calendars and tips from the scene. Each event shows its source or a link to the organiser.</li>
 <li><strong>Purpose and legal basis:</strong> The scene should find dates in one place. That is a legitimate interest, Art. 6(1)(f) GDPR.</li>
 <li><strong>Who can see it?</strong> Everyone. The app and its data archive on GitHub are public worldwide. For GitHub and the USA see above. An AI service (Claude by Anthropic, USA) helps me find and enter the dates.</li>
-<li><strong>Fetching:</strong> Once a week a program reads the websites and stores their text publicly on GitHub. It filters out email addresses and phone numbers first. The next run replaces the text.</li>
+<li><strong>Fetching:</strong> Once a week a program reads the websites and stores their text publicly on GitHub. It first removes email addresses and phone numbers automatically, as far as it recognises them. The next run replaces the text. If a page cannot be reached then, the old text stays until the next successful run.</li>
 <li><strong>Retention:</strong> The app no longer shows past dates, and they are regularly removed from the data. Older versions remain visible in the public change history on GitHub.</li>
 <li><strong>Wrong or unwanted?</strong> Write to me and I will change or remove the entry in the app. Tell me if it should also disappear from the change history and I will look into it. Your right to object is explained below.</li>
 </ul>
@@ -262,7 +262,7 @@ li { margin: 4px 0; }
     if (h) h.scrollIntoView();
   }
   // Widerruf der genauen Karte: loescht dieselbe Angabe, die auch die App benutzt
-  function karteAn() { try { return /^(v1 |1$)/.test(localStorage.getItem('rr_karte') || ''); } catch (e) { return false; } }
+  function karteAn() { try { return /^v1 /.test(localStorage.getItem('rr_karte') || ''); } catch (e) { return false; } }
   function zeigeWahl(geradeAus) {
     var an = karteAn();
     [[de, 'Die genaue Karte ist gerade eingeschaltet.', 'Die genaue Karte ist jetzt ausgeschaltet.', 'Die genaue Karte ist gerade ausgeschaltet.'],
@@ -272,7 +272,7 @@ li { margin: 4px 0; }
     });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.widerruf'), function (k) {
-    k.addEventListener('click', function () { try { localStorage.removeItem('rr_karte'); } catch (e) {} zeigeWahl(true); });
+    k.addEventListener('click', function () { try { localStorage.removeItem('rr_karte'); } catch (e) {} zeigeWahl(true); k.parentNode.querySelector('.wahltext').focus({ preventScroll: true }); });
   });
   window.addEventListener('pageshow', function () { zeigeWahl(false); });
   zeigeWahl(false);
