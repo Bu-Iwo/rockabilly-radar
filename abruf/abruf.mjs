@@ -8,6 +8,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { ohneKontakt } from './kontakt.mjs';
 
 const UA = 'RockabillyRadarAbruf/1.0 (+https://github.com/Bu-Iwo/rockabilly-radar)';
 const OUT = process.argv[2] || 'out';
@@ -276,7 +277,7 @@ for (const s of alle) {
         if (b.fehler.length) eintrag.bilder_fehler = b.fehler.slice(0, 5);
         if (b.text) text = b.text + '\n=== TEXT DER SEITE ===\n' + text;
       }
-      fs.writeFileSync(path.join(OUT, s.id + '.txt'), text.slice(0, MAX_ZEICHEN));
+      fs.writeFileSync(path.join(OUT, s.id + '.txt'), ohneKontakt(text).slice(0, MAX_ZEICHEN));
       eintrag.status = 'ok'; eintrag.bytes = Math.min(text.length, MAX_ZEICHEN); eintrag.ok_seit = index.gestartet.slice(0, 10);
       for (const l of links) {
         const h = hostOf(l);
@@ -291,7 +292,7 @@ for (const s of alle) {
   if (eintrag.status !== 'ok' && PREV) {
     const alt = path.join(PREV, s.id + '.txt');
     if (fs.existsSync(alt) && vorher[s.id] && vorher[s.id].ok_seit) {
-      fs.copyFileSync(alt, path.join(OUT, s.id + '.txt'));
+      fs.writeFileSync(path.join(OUT, s.id + '.txt'), ohneKontakt(fs.readFileSync(alt, 'utf8')));
       eintrag.veraltet = true; eintrag.ok_seit = vorher[s.id].ok_seit; eintrag.bytes = vorher[s.id].bytes;
     }
   }
@@ -304,5 +305,5 @@ const z = (st) => index.seiten.filter(x => x.status === st).length;
 index.zusammenfassung = { gesamt: index.seiten.length, ok: z('ok'), robots: z('robots'), fehler: z('fehler'), veraltet: index.seiten.filter(x => x.veraltet).length,
   hauptquellen_ok: index.seiten.filter(x => x.typ === 'kalender' && x.status === 'ok').length, hauptquellen_gesamt: index.seiten.filter(x => x.typ === 'kalender').length };
 index.beendet = new Date().toISOString();
-fs.writeFileSync(path.join(OUT, '_index.json'), JSON.stringify(index, null, 1));
-fs.writeFileSync(path.join(OUT, '_kandidaten.json'), JSON.stringify([...kandidaten.values()].sort((a, b) => b.anzahl - a.anzahl).slice(0, 200), null, 1));
+fs.writeFileSync(path.join(OUT, '_index.json'), ohneKontakt(JSON.stringify(index, null, 1)));
+fs.writeFileSync(path.join(OUT, '_kandidaten.json'), JSON.stringify([...kandidaten.values()].sort((a, b) => b.anzahl - a.anzahl).slice(0, 200), null, 1).replace(/[\w.+-]+@[\w.-]+/g, '[E-Mail entfernt]'));

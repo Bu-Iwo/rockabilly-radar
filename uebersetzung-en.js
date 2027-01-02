@@ -110,8 +110,8 @@ window.RR_EN = {
   notes: {
     "Freitag Einlass ab 17:00 Uhr, erste Band gegen 18:30 Uhr. Samstag und Sonntag Einlass 11:00 Uhr, erste Band ca. 12:00 Uhr. Festivalticket für 3 Tage 90 € bis 28.02.2027, danach 100 €, ab 18.08. 110 €. Auch Tageskarten und Stellplätze. The Firebirds spielen am Samstag um 20:00 Uhr (laut Band), weitere Bands stehen noch nicht fest.":
       "Friday doors from 5 pm, first band around 6:30 pm. Saturday and Sunday doors 11 am, first band around noon. 3-day festival ticket €90 until 28 Feb 2027, then €100, from 18 Aug €110. Day tickets and camping pitches also available. The Firebirds play on Saturday at 20:00 (according to the band); further bands have not been announced yet.",
-    "Kartenreservierung: 03774 505851. Konzerttermin laut Homepage der Band.":
-      "Ticket reservation: 03774 505851. Concert date per the band's website.",
+    "Kartenreservierung über die Seite der Band. Konzerttermin laut Homepage der Band.":
+      "Ticket reservation via the band's website. Concert date per the band's website.",
     "Shotgun Jones spielt laut Homepage der Band. Die Seite nennt „US Car & Bike Evolution, F60“. Bitte den Ort beim Veranstalter prüfen.":
       "Shotgun Jones play, per the band's website. The page says “US Car & Bike Evolution, F60”. Please check the venue with the organiser.",
     "Beginn 20:00 Uhr. Konzerttermin laut Homepage der Band.":
@@ -252,10 +252,8 @@ window.RR_EN = {
       'Concert date per the band\'s website. (pin at city centre)',
     'Konzerte am 28. und 29.05.2027 laut Homepage der Band. Den Veranstaltungsort nennt die Seite nicht. (Stadtkoordinate)':
       'Concerts on 28 and 29 May 2027 per the band\'s website. The page does not name the venue. (pin at city centre)',
-    'Kartenreservierung: 0178 9332241. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
-      'Ticket reservation: 0178 9332241. Concert date per the band\'s website. (pin at city centre)',
-    'Kartenreservierung: 03774 505851. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
-      'Ticket reservation: 03774 505851. Concert date per the band\'s website. (pin at city centre)',
+    'Kartenreservierung über die Seite der Band. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
+      'Ticket reservation via the band\'s website. Concert date per the band\'s website. (pin at city centre)',
     'Shotgun Jones spielt laut Homepage der Band. Die Seite nennt „US Car & Bike Evolution, F60“. Bitte den Ort beim Veranstalter prüfen. (Stadtkoordinate)':
       'Shotgun Jones play, per the band\'s website. The page says “US Car & Bike Evolution, F60”. Please check the venue with the organiser. (pin at city centre)',
     'Shotgun Jones spielt laut Homepage der Band am 16.07. (Main Street) und am 17.07. (Hudson Bay Bühne). Das Festival-Programm steht noch nicht beim Veranstalter. Bitte dort prüfen.':
@@ -268,8 +266,8 @@ window.RR_EN = {
       'Starts 21:00. Concert date per the band\'s website. (pin at city centre)',
     'Die Seite der Band nennt nur „10 Years Luckymonkey“. Den genauen Ort bitte prüfen. (Stadtkoordinate)':
       'The band\'s page only says “10 Years Luckymonkey”. Please check the exact venue. (pin at city centre)',
-    'Beginn 20:00 Uhr, Bar ab 18:00 Uhr. Eintritt 15 € an der Abendkasse, Reservierung per E-Mail an kontakt@kajuete-ratzdorf.com. (Stadtkoordinate)':
-      'Starts 20:00, bar open from 18:00. Admission €15 at the box office, reservations by e-mail to kontakt@kajuete-ratzdorf.com. (pin at city centre)',
+    'Beginn 20:00 Uhr, Bar ab 18:00 Uhr. Eintritt 15 € an der Abendkasse, Reservierung über die Seite des Hauses. (Stadtkoordinate)':
+      'Starts 20:00, bar open from 18:00. Admission €15 at the box office, reservations via the venue’s website. (pin at city centre)',
     'Bei Eventim steht „Silvestersause mit Boppin\'B und Celebration X“ am 31.12.2026, ohne Ortsangabe. Dreieich und Bürgerhaus stammen aus der Bandsuche. Bitte prüfen. (Stadtkoordinate)':
       'Eventim lists “Silvestersause mit Boppin\'B und Celebration X” on 31 Dec 2026 without a location. Dreieich and Bürgerhaus come from the band search. Please check. (pin at city centre)',
     'Beginn 20:00 Uhr. Karten ab 27 €.':
@@ -340,8 +338,8 @@ window.RR_EN = {
       "Doors 19:30, starts 20:30. Tickets from €39, ages 18 and over. Swing and electro swing. (pin at city centre)",
     "Einlass 19:00 Uhr, Beginn 20:00 Uhr. Tanz im großen Ballsaal, dazu Plattenbörse. Die genaue Straße ist noch nicht bekannt. (Stadtkoordinate)":
       "Doors 19:00, starts 20:00. Dancing in the large ballroom, plus a record fair. The exact street is not yet known. (pin at city centre)",
-    "Beginn 20:00 Uhr. Vorverkauf ab 27,50 €, Abendkasse 31 €, Telefon 03501 506800. (Stadtkoordinate)":
-      "Starts 20:00. Advance tickets from €27.50, box office €31, phone +49 3501 506800. (pin at city centre)",
+    "Beginn 20:00 Uhr. Vorverkauf ab 27,50 €, Abendkasse 31 €. (Stadtkoordinate)":
+      "Starts 20:00. Advance tickets from €27.50, box office €31. (pin at city centre)",
     "Beginn 20:00 Uhr. Karten ab 35,95 €. (Stadtkoordinate)":
       "Starts 20:00. Tickets from €35.95. (pin at city centre)",
     "Beginn 19:30 Uhr. Karten über Eventim. (Stadtkoordinate)":
@@ -410,20 +408,20 @@ window.RR_EN = {
       "Concert date per the band's website. Time and stage are not yet known. (pin at city centre)",
     "Haupttag ist Samstag, 7. August, ab 10:00 Uhr. Einzelne Kalender nennen auch Freitag und Sonntag. Show & Shine, dB-Contest, Camperbereich mit Frühstück. Bands laut Vorankündigung, weitere können folgen. (Stadtkoordinate)":
       "The main day is Saturday, 7 August, from 10:00. Some calendars also list Friday and Sunday. Show & shine, dB contest, camper area with breakfast. Bands as announced so far, more may follow. (pin at city centre)",
-    "Uhrzeit und Preis sind noch nicht bekannt. Auskunft: 034322 695200. (Stadtkoordinate)":
-      "Time and price are not yet known. Information: +49 34322 695200. (pin at city centre)",
+    "Uhrzeit und Preis sind noch nicht bekannt. Auskunft beim Veranstalter. (Stadtkoordinate)":
+      "Time and price are not yet known. Information from the organiser. (pin at city centre)",
     "Die Bands, Uhrzeiten und Preise sind noch nicht bekannt. (Stadtkoordinate)":
       "Bands, times and prices are not yet known. (pin at city centre)",
-    "Samstag ab 20:00 Uhr im Saloon. Eintritt 16 €. Warme Speisen und Getränke. Telefon 035971 51381. (Stadtkoordinate)":
-      "Saturday from 20:00 in the saloon. Admission €16. Hot food and drinks. Phone +49 35971 51381. (pin at city centre)",
-    "Freitag ab 19:00 Uhr Disco mit DJ Hoss. Samstag ab 11:00 Uhr Rodeo, ab 20:00 Uhr Country-Konzert, die Band wird noch bekannt gegeben. Telefon 035971 51381. (Stadtkoordinate)":
-      "Friday from 19:00 disco with DJ Hoss. Saturday from 11:00 rodeo, from 20:00 country concert, band to be announced. Phone +49 35971 51381. (pin at city centre)",
+    "Samstag ab 20:00 Uhr im Saloon. Eintritt 16 €. Warme Speisen und Getränke. (Stadtkoordinate)":
+      "Saturday from 20:00 in the saloon. Admission €16. Hot food and drinks. (pin at city centre)",
+    "Freitag ab 19:00 Uhr Disco mit DJ Hoss. Samstag ab 11:00 Uhr Rodeo, ab 20:00 Uhr Country-Konzert, die Band wird noch bekannt gegeben. (Stadtkoordinate)":
+      "Friday from 19:00 disco with DJ Hoss. Saturday from 11:00 rodeo, from 20:00 country concert, band to be announced. (pin at city centre)",
     "Achtung: Der Ferienpark ist nach einem Großbrand am 9. Dezember 2026 bis auf Weiteres geschlossen. Die Band Smokestack Lightnin' meldet das Festival als abgesagt, der Veranstalter hat sich auf seiner Seite noch nicht geäußert (Stand 01.01.2027). Bitte vor Buchung und Anreise nachfragen.":
       "Warning: after a major fire on 9 December 2026 the holiday park is closed until further notice. The band Smokestack Lightnin' lists the festival as cancelled; the organiser has not commented on its website yet (as of 1 January 2027). Please check before booking or travelling.",
-    "Einlass 18:00 Uhr, Musik von 19:00 bis 23:00 Uhr. Eintritt 15 €. Reservierung: 0341 9117158. (Stadtkoordinate)":
-      "Doors 18:00, music from 19:00 to 23:00. Admission €15. Reservations: +49 341 9117158. (pin at city centre)",
-    "Oldies, Country, Rock und Pop. Einlass 18:30 Uhr, Beginn 20:00 Uhr. Eintritt 29 €. Reservierung: 0341 9117158. (Stadtkoordinate)":
-      "Oldies, country, rock and pop. Doors 18:30, starts 20:00. Admission €29. Reservations: +49 341 9117158. (pin at city centre)",
+    "Einlass 18:00 Uhr, Musik von 19:00 bis 23:00 Uhr. Eintritt 15 €. Reservierung bei der Gaststätte. (Stadtkoordinate)":
+      "Doors 18:00, music from 19:00 to 23:00. Admission €15. Reservations at the restaurant. (pin at city centre)",
+    "Oldies, Country, Rock und Pop. Einlass 18:30 Uhr, Beginn 20:00 Uhr. Eintritt 29 €. Reservierung bei der Gaststätte. (Stadtkoordinate)":
+      "Oldies, country, rock and pop. Doors 18:30, starts 20:00. Admission €29. Reservations at the restaurant. (pin at city centre)",
     "Beginn 17:00 Uhr, im Wintergarten. Oldies und Rock. (Stadtkoordinate)":
       "Starts at 5 pm, in the winter garden. Oldies and rock. (pin at city centre)",
     "Oldies und Rock. Uhrzeit noch nicht bekannt. (Stadtkoordinate)":
@@ -434,8 +432,8 @@ window.RR_EN = {
       "Starts at 6 pm. Oldies and rock. (pin at city centre)",
     "Oldies und Rock. Ob das Fest für alle offen ist, bitte vorher erfragen. (Stadtkoordinate)":
       "Oldies and rock. Please ask beforehand whether the event is open to everyone. (pin at city centre)",
-    "Oldies und Rock. Uhrzeit und Preis noch nicht bekannt. Reservierung: 0341 9117158. (Stadtkoordinate)":
-      "Oldies and rock. Time and price not announced yet. Reservations: +49 341 9117158. (pin at city centre)",
+    "Oldies und Rock. Uhrzeit und Preis noch nicht bekannt. Reservierung bei der Gaststätte. (Stadtkoordinate)":
+      "Oldies and rock. Time and price not announced yet. Reservations at the restaurant. (pin at city centre)",
     "Sieben Abende: 7., 8., 9., 14., 15., 16. und 17.01.2027, jeweils 19:30 Uhr. Dinnershow. (Stadtkoordinate)":
       "Seven evenings: 7, 8, 9, 14, 15, 16 and 17 January 2027, each at 19:30. Dinner show. (pin at city centre)",
     "Beginn 20:30 Uhr. Show für Tänzer und Partygäste. (Stadtkoordinate)":
@@ -486,8 +484,8 @@ window.RR_EN = {
       "Starts at 19:30. Burlesque show by The Firebirds with an international cast. (pin at city centre)",
     "Zwei Abende: 15. und 16.03.2027, jeweils 20:00 Uhr. Burlesque-Show von The Firebirds mit internationaler Besetzung. (Stadtkoordinate)":
       "Two evenings: 15 and 16 Mar 2027, each at 20:00. Burlesque show by The Firebirds with an international cast. (pin at city centre)",
-    "Oldies und Rock, von 10:00 bis etwa 18:00 Uhr, mit Bierwagen und Grill. Reservierung: 0341 9117158. (Stadtkoordinate)":
-      "Oldies and rock, from 10:00 to about 18:00, with beer wagon and barbecue. Reservations: +49 341 9117158. (pin at city centre)",
+    "Oldies und Rock, von 10:00 bis etwa 18:00 Uhr, mit Bierwagen und Grill. Reservierung bei der Gaststätte. (Stadtkoordinate)":
+      "Oldies and rock, from 10:00 to about 18:00, with beer wagon and barbecue. Reservations at the restaurant. (pin at city centre)",
     "Classic Rock, kein reiner Rock'n'Roll-Abend. Beginn 19:00 Uhr. Eintritt 25,90 €, online zuzüglich Gebühr. (Stadtkoordinate)":
       "Classic rock, not a pure rock'n'roll night. Starts 19:00. Admission €25.90, plus a fee when booked online. (pin at city centre)",
     "Beginn 18:00 Uhr. Eintritt 39,50 €, online zuzüglich Gebühr. (Stadtkoordinate)":

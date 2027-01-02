@@ -46,6 +46,7 @@ Die Hauptsitzung ist die **Leitstelle**: Sie nimmt den Auftrag an, verteilt ihn,
 - Vom Nutzer abgelehnte Termine (`ignorieren` in `kuenstler.js`) nicht wieder vorschlagen.
 - Nicht lesen: the-firebirds.de, c-a-t-enterprises.de, boozebombs.de, reach-country.de. Kein Facebook oder Instagram, keine Anmeldung, `robots.txt` und eine Sekunde Pause beachten. Sperren nie umgehen.
 - Keine privaten Angaben ins Repository.
+- Keine fremden Telefonnummern oder E-Mail-Adressen ins Repository, auch keine öffentlichen von Gaststätten oder Veranstaltern. Stattdessen den Info-Link setzen. Der Prüflauf meldet sie als FEHLER.
 - Nie direkt auf `main` schreiben, kein Force-Push, keine Zweige löschen.
 
 ## Prüflauf
