@@ -9,13 +9,14 @@
   - Kartenbilder (OpenStreetMap) werden nicht gespeichert. Ohne Netz zeigt die App die vereinfachte Europakarte.
 */
 
-var CACHE = 'rr-v3';
+var CACHE = 'rr-v4';
 var DATEIEN = [
   './', 'index.html', 'europe.js', 'events.js',
   'events-country-1.js', 'events-country-2.js', 'events-country-3.js', 'events-world.js', 'pruefung.js', 'uebersetzung-en.js', 'plz.js',
-  'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'
+  'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
+  'schriften/yellowtail-400-normal.woff2', 'schriften/bebas-neue-latin-400-normal.woff2',
+  'schriften/barlow-condensed-latin-400-normal.woff2', 'schriften/barlow-condensed-latin-600-normal.woff2', 'schriften/barlow-condensed-latin-700-normal.woff2'
 ];
-var SCHRIFTEN = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 var WARTEZEIT = 4000;
 
 self.addEventListener('install', function (event) {
@@ -64,15 +65,12 @@ function netzZuerst(request, istSeite) {
   });
 }
 
-/* Schriften: gespeicherte Version sofort, im Hintergrund erneuern */
+/* Schriften ändern sich nie: gespeicherte Version sofort, sonst aus dem Netz holen und merken */
 function schriften(request) {
-  return caches.open(CACHE).then(function (cache) {
-    return cache.match(request).then(function (gespeichert) {
-      var holen = fetch(request).then(function (antwort) {
-        if (antwort && (antwort.ok || antwort.type === 'opaque')) { cache.put(request, antwort.clone()); }
-        return antwort;
-      }).catch(function () { return gespeichert; });
-      return gespeichert || holen;
+  return caches.match(request.url).then(function (gespeichert) {
+    return gespeichert || fetch(request).then(function (antwort) {
+      if (antwort && antwort.ok) { var kopie = antwort.clone(); caches.open(CACHE).then(function (c) { c.put(request.url, kopie); }); }
+      return antwort;
     });
   });
 }
@@ -82,9 +80,7 @@ self.addEventListener('fetch', function (event) {
   if (request.method !== 'GET') { return; }
   var url = new URL(request.url);
   if (url.origin === self.location.origin) {
-    event.respondWith(netzZuerst(request, request.mode === 'navigate'));
-  } else if (SCHRIFTEN.indexOf(url.hostname) !== -1) {
-    event.respondWith(schriften(request));
+    event.respondWith(/\/schriften\//.test(url.pathname) ? schriften(request) : netzZuerst(request, request.mode === 'navigate'));
   }
   /* alles andere (Karte, Buchungsseiten) läuft ganz normal übers Netz */
 });
