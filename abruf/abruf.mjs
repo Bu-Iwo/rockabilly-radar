@@ -144,6 +144,15 @@ const vorher = {};
 try { for (const x of JSON.parse(fs.readFileSync(path.join(PREV, '_index.json'), 'utf8')).seiten) vorher[x.id] = x; } catch { /* erster Lauf */ }
 const MAX_ZEICHEN = 600000;
 
+// ---- Kontaktdaten entfernen: Der Zweig abruf-daten ist oeffentlich, E-Mail-Adressen und Telefonnummern gehoeren nicht hinein ----
+function ohneKontakt(t) {
+  return t
+    .replace(/[\w.+%-]+\s?(?:@|\(at\)|\[at\]|\{at\}|%40|&#64;|\s\(?at\)?\s(?=[\w-]+\s?(?:\.|\(dot\)|\[dot\])\s?(?:de|com|net|org|at|ch|eu|info)\b))\s?[\w-]+(?:\s?(?:\.|\(dot\)|\[dot\]|\(punkt\))\s?[\w-]+)+/gi, '[E-Mail entfernt]')
+    .replace(/\b(tel|telefon|fon|phone|mobil|mobile|handy|fax|telefax|whatsapp)\b([.:\s]{0,4})(\+?[ \u00a0]?\(?\d(?:[ \u00a0()\/.\u2013-]{0,3}\d){5,15})(?!\d)/gi, (m, wort, zw, nr) => (/^\d{1,2}\.\s?\d{1,2}\.\s?(?:\d\d){1,2}(?!\d)/.test(nr) ? m : wort + zw + '[Telefon entfernt]'))
+    .replace(/(?<![\w/=.,:-])(?:\+|00)[1-9]\d{0,2}(?:[ \u00a0./-]?\(0\))?(?:[ \u00a0/().-]{0,3}\d){6,13}(?!\d)/g, '[Telefon entfernt]')
+    .replace(/(?<![\w/=.,:+-])\(?0[1-9]\d{1,4}\)?[ \u00a0]?[/\u2013-]?[ \u00a0]?\d{2,}(?:[ \u00a0/-]{1,2}\d{2,}){0,5}(?![\d.:])/g, m => (m.replace(/\D/g, '').length >= 7 ? '[Telefon entfernt]' : m));
+}
+
 async function holen(s) {
   let letzterFehler = '';
   for (let versuch = 1; versuch <= 3; versuch++) {
@@ -276,7 +285,7 @@ for (const s of alle) {
         if (b.fehler.length) eintrag.bilder_fehler = b.fehler.slice(0, 5);
         if (b.text) text = b.text + '\n=== TEXT DER SEITE ===\n' + text;
       }
-      fs.writeFileSync(path.join(OUT, s.id + '.txt'), text.slice(0, MAX_ZEICHEN));
+      fs.writeFileSync(path.join(OUT, s.id + '.txt'), ohneKontakt(text).slice(0, MAX_ZEICHEN));
       eintrag.status = 'ok'; eintrag.bytes = Math.min(text.length, MAX_ZEICHEN); eintrag.ok_seit = index.gestartet.slice(0, 10);
       for (const l of links) {
         const h = hostOf(l);
@@ -291,7 +300,7 @@ for (const s of alle) {
   if (eintrag.status !== 'ok' && PREV) {
     const alt = path.join(PREV, s.id + '.txt');
     if (fs.existsSync(alt) && vorher[s.id] && vorher[s.id].ok_seit) {
-      fs.copyFileSync(alt, path.join(OUT, s.id + '.txt'));
+      fs.writeFileSync(path.join(OUT, s.id + '.txt'), ohneKontakt(fs.readFileSync(alt, 'utf8')));
       eintrag.veraltet = true; eintrag.ok_seit = vorher[s.id].ok_seit; eintrag.bytes = vorher[s.id].bytes;
     }
   }
@@ -304,5 +313,5 @@ const z = (st) => index.seiten.filter(x => x.status === st).length;
 index.zusammenfassung = { gesamt: index.seiten.length, ok: z('ok'), robots: z('robots'), fehler: z('fehler'), veraltet: index.seiten.filter(x => x.veraltet).length,
   hauptquellen_ok: index.seiten.filter(x => x.typ === 'kalender' && x.status === 'ok').length, hauptquellen_gesamt: index.seiten.filter(x => x.typ === 'kalender').length };
 index.beendet = new Date().toISOString();
-fs.writeFileSync(path.join(OUT, '_index.json'), JSON.stringify(index, null, 1));
-fs.writeFileSync(path.join(OUT, '_kandidaten.json'), JSON.stringify([...kandidaten.values()].sort((a, b) => b.anzahl - a.anzahl).slice(0, 200), null, 1));
+fs.writeFileSync(path.join(OUT, '_index.json'), ohneKontakt(JSON.stringify(index, null, 1)));
+fs.writeFileSync(path.join(OUT, '_kandidaten.json'), JSON.stringify([...kandidaten.values()].sort((a, b) => b.anzahl - a.anzahl).slice(0, 200), null, 1).replace(/[\w.+-]+@[\w.-]+/g, '[E-Mail entfernt]'));
