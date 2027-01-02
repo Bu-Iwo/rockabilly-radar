@@ -6,12 +6,12 @@
   - Die App-Dateien und alle Termine werden auf dem Handy zwischengespeichert, damit die App auch ohne Netz startet.
   - Ist eine Internetverbindung da, holt die App immer zuerst die neueste Version von GitHub.
     Neue Termine erscheinen also, sobald du die Dateien hochgeladen hast und die App das nächste Mal geöffnet wird.
-  - Kartenbilder (OpenStreetMap) werden nicht gespeichert. Ohne Netz zeigt die App die vereinfachte Europakarte.
+  - Kartenbilder (OpenStreetMap) werden nicht gespeichert. Ohne Netz oder ohne Zustimmung zeigt die App die vereinfachte Europakarte.
 */
 
-var CACHE = 'rr-v4';
+var CACHE = 'rr-v5';
 var DATEIEN = [
-  './', 'index.html', 'europe.js', 'events.js',
+  './', 'index.html', 'rechtliches.html', 'europe.js', 'events.js',
   'events-country-1.js', 'events-country-2.js', 'events-country-3.js', 'events-world.js', 'pruefung.js', 'uebersetzung-en.js', 'plz.js',
   'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
   'schriften/yellowtail-400-normal.woff2', 'schriften/bebas-neue-latin-400-normal.woff2',

@@ -273,6 +273,7 @@ a { color: inherit; }
   .sw h2 { display: block; flex: 1 0 100%; margin: 0; font: 400 20px/1 var(--f-label); letter-spacing: 2px; color: var(--muted); }
   .sw .pill { flex: 1 1 0; padding: 0 6px; background: transparent; color: var(--ink); border-color: var(--ink); }
   .sw .pill[aria-pressed="true"] { background: var(--accent); color: #fff8e6; }
+  .sw a.pill { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
 
   .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .tab {
@@ -368,7 +369,7 @@ a { color: inherit; }
 
 /* Hauptbereich */
 .main { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
-.mapcol { flex: 1 1 100%; min-width: 0; }
+.mapcol { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; }
 .list { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 @media (min-width: 920px) {
   .main { flex-wrap: nowrap; }
@@ -377,6 +378,7 @@ a { color: inherit; }
 }
 @media (max-width: 919.98px) { .app:not(.karte) .mapcol { display: none; } }
 .mapframe {
+  order: -1; /* „Genaue Karte aus“ steht darunter, kommt mit der Tabulatortaste aber vor den vielen Punkten */
   background-color: var(--mint);
   background-image: radial-gradient(var(--ink) 1.3px, transparent 1.6px);
   background-size: 9px 9px;
@@ -434,6 +436,21 @@ a { color: inherit; }
 .attr {
   position: absolute; left: 0; bottom: 0; margin: 0; padding: 2px 8px; font-size: 13px; color: var(--ink);
   background: rgba(247, 236, 208, 0.9); border-top-right-radius: 8px;
+}
+.karte-frage { /* Einwilligung für die Kartenbilder: links neben den Zoomknöpfen, etwa so hoch wie sie */
+  position: absolute; left: 0; bottom: 0; z-index: 4; max-width: min(290px, calc(100% - 58px)); padding: 6px 8px 5px;
+  background: var(--cream); color: var(--ink); border-top-right-radius: 10px;
+}
+.karte-frage button {
+  min-height: 44px; padding: 0 14px; cursor: pointer; border: 2px solid var(--ink); border-radius: 22px;
+  background: var(--mint); color: var(--ink); font: 700 16px/1.1 var(--f-body);
+}
+.karte-frage p { margin: 4px 0 0; font-size: 14px; line-height: 1.15; }
+.karte-frage a { display: inline-block; padding: 6px 0; margin: -6px 0; font-weight: 700; }
+.karte-frage :focus-visible { outline-color: var(--accent); }
+.karte-aus {
+  align-self: flex-end; min-height: 44px; margin: 4px 0 -8px; padding: 0 4px; cursor: pointer; background: none; border: 0;
+  font: 600 15px var(--f-body); text-decoration: underline; text-underline-offset: 3px;
 }
 .map-note { margin: 8px 2px 0; font-size: 15px; }
 .legend { list-style: none; margin: 10px 2px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; }
@@ -517,6 +534,8 @@ a { color: inherit; }
 .pending li span { font-size: 15px; }
 .pending a { font-weight: 700; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 .foot { margin: 0; text-align: center; font-size: 14px; opacity: .85; }
+.foot-recht { margin: 0; text-align: center; }
+.foot-recht a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 600; text-underline-offset: 3px; }
 
 /* Installieren-Hinweis (App aufs Handy holen) */
 .install {
@@ -530,7 +549,7 @@ a { color: inherit; }
 .install .acts { display: flex; gap: 8px; flex-wrap: wrap; }
 #installBtn { background: var(--amber); color: var(--ink); border-color: var(--amber); }
 .top .install { grid-row: 3; grid-column: 1 / -1; }
-@media (min-width: 920px) { .sw-app { display: none; } }
+@media (min-width: 920px) { .sw-app, .sw-recht { display: none; } } /* am Computer steht der Link zum Impressum unten in der Fußzeile */
 @media (max-width: 919.98px) {
   .install { margin-bottom: 20px; padding: 10px 12px 12px; }
   .install p { flex-basis: 100%; line-height: 1.25; }
@@ -585,7 +604,7 @@ a { color: inherit; }
     <header class="plate">
       <h1>Rockabilly Radar</h1>
       <p data-en="All scene events · one frequency">Alle Szene-Events · eine Frequenz</p>
-      <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menü: Sprache, Region und App" data-en-aria-label="Menu: language, region and app"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 2h16M2 8h16M2 14h16"></path></svg></button>
+      <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menü: Sprache, Region, App und Impressum" data-en-aria-label="Menu: language, region, app and legal notice"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 2h16M2 8h16M2 14h16"></path></svg></button>
     </header>
 
     <div class="menu" id="menu">
@@ -602,6 +621,9 @@ a { color: inherit; }
       <div class="sw sw-app" id="menuApp" role="group" aria-label="App" hidden>
         <h2>App</h2>
         <button type="button" class="pill" id="menuInstall" data-en="Install app">App installieren</button>
+      </div>
+      <div class="sw sw-recht">
+        <a class="pill" href="rechtliches.html" data-en-href="rechtliches.html?lang=en" data-en="Legal notice &amp; privacy">Impressum &amp; Datenschutz</a>
       </div>
     </div>
 
@@ -692,6 +714,7 @@ a { color: inherit; }
 
   <div class="main">
     <section class="mapcol" id="mapCol" aria-label="Karte" data-en-aria-label="Map">
+      <button type="button" class="karte-aus" id="karteAus" data-en="Turn off detailed map" hidden>Genaue Karte aus</button>
       <div class="mapframe"><div class="map" id="map"></div></div>
       <p class="map-note" id="mapNote" hidden data-en="The real map tiles are not loading here, for example because the file was opened directly from a computer. The markers are then shown on a simplified map of Europe. On the published website the real OpenStreetMap map appears.">Die echten Kartenbilder werden hier nicht geladen, zum Beispiel weil die Datei direkt vom PC geöffnet wurde. Die Marker liegen dann auf einer vereinfachten Europakarte. Auf der veröffentlichten Webseite erscheint die echte OpenStreetMap-Karte.</p>
       <ul class="legend" aria-label="Legende der Markierungen" data-en-aria-label="Map legend">
@@ -713,6 +736,7 @@ a { color: inherit; }
   </div>
 
   <p class="foot" data-en="Research as of 1 Nov 2026 · Sources: organiser websites, jukeboxstompers.de, we-love-country.de, boogietanzen.de, rock-and-roll-termine.de, brokensilence.de, swingcalendar.com · Distance as the crow flies · Place search: GeoNames (CC BY 4.0) and OpenStreetMap contributors · Please check dates with the organiser">Stand der Recherche: 01.11.2026 · Quellen: Veranstalter-Seiten, jukeboxstompers.de, we-love-country.de, boogietanzen.de, rock-and-roll-termine.de, brokensilence.de, swingcalendar.com · Entfernung als Luftlinie · Ortssuche: GeoNames (CC BY 4.0) und OpenStreetMap-Mitwirkende · Termine bitte beim Veranstalter prüfen</p>
+  <p class="foot-recht"><a href="rechtliches.html" data-en-href="rechtliches.html?lang=en" data-en="Legal notice &amp; privacy">Impressum &amp; Datenschutz</a></p>
 </div>
 
 <script src="europe.js"></script>
@@ -802,6 +826,7 @@ a { color: inherit; }
     Array.prototype.forEach.call(document.querySelectorAll('[data-en]'), function (n) { n.textContent = n.getAttribute('data-en'); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-en-aria-label]'), function (n) { n.setAttribute('aria-label', n.getAttribute('data-en-aria-label')); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-en-placeholder]'), function (n) { n.setAttribute('placeholder', n.getAttribute('data-en-placeholder')); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en-href]'), function (n) { n.setAttribute('href', n.getAttribute('data-en-href')); });
   }
 
   var MONTHS = tt(['JAN', 'FEB', 'MÄR', 'APR', 'MAI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEZ'], ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']);
@@ -1059,6 +1084,7 @@ a { color: inherit; }
     var data = { items: [], home: null, radius: 0 };
     var tilesLoaded = 0, tilesFailed = 0;
     var NO_TILES = !/^https?:$/.test(window.location.protocol), noTilesSent = false;
+    var erlaubt = storeGet('rr_karte') === '1'; /* Kartenbilder von OpenStreetMap erst nach Zustimmung laden */
     var tileMap = {};
     var needFit = true, raf = 0, breite = 0; /* breite: zuletzt vermessene Breite, 0 = zugeklappt */
 
@@ -1075,7 +1101,15 @@ a { color: inherit; }
     var homeEl = el('div', { class: 'home-dot' }, [el('span', { text: tt('DU', 'YOU') })]);
     homeEl.style.display = 'none';
     var pinsEl = el('div', { class: 'pins' });
-    var attr = el('p', { class: 'attr', text: tt('Vereinfachte Vorschaukarte', 'Simplified preview map') });
+    var VORSCHAU = tt('Vereinfachte Vorschaukarte', 'Simplified preview map');
+    var attr = el('p', { class: 'attr', text: VORSCHAU });
+    var frage = el('div', { class: 'karte-frage' }, [
+      el('button', { type: 'button', text: tt('Genaue Karte laden', 'Load detailed map'), onclick: function () { erlaube(true); } }),
+      el('p', null, [
+        tt('Die Bilder kommen von OpenStreetMap. Dabei wird deine IP-Adresse übertragen. ', 'The images come from OpenStreetMap, which receives your IP address. '),
+        el('a', { href: tt('rechtliches.html#karte', 'rechtliches.html?lang=en#karte'), text: tt('Mehr dazu', 'Learn more') })
+      ])
+    ]);
     var zin = el('button', { type: 'button', 'aria-label': tt('Karte vergrößern', 'Zoom in'), text: '+', onclick: function () { zoomAt(1, box.clientWidth / 2, box.clientHeight / 2); } });
     var zout = el('button', { type: 'button', 'aria-label': tt('Karte verkleinern', 'Zoom out'), text: '−', onclick: function () { zoomAt(-1, box.clientWidth / 2, box.clientHeight / 2); } });
     var zoomEl = el('div', { class: 'zoom' }, [zin, zout]);
@@ -1083,7 +1117,7 @@ a { color: inherit; }
     box.setAttribute('tabindex', '0');
     box.setAttribute('role', 'application');
     box.setAttribute('aria-label', tt('Karte der Events. Pfeiltasten verschieben die Karte, Plus und Minus ändern den Ausschnitt.', 'Map of the events. Arrow keys move the map, plus and minus change the zoom.'));
-    [baseSvg, tiles, overSvg, homeEl, pinsEl, zoomEl, attr].forEach(function (n) { box.appendChild(n); });
+    [baseSvg, tiles, overSvg, homeEl, frage, pinsEl, zoomEl, attr].forEach(function (n) { box.appendChild(n); });
 
     var refs = REFCITIES.map(function (c) {
       var dot = svgEl('circle', { class: 'ref-dot', r: 3 });
@@ -1103,7 +1137,34 @@ a { color: inherit; }
       raf = window.requestAnimationFrame(function () { raf = 0; render(); });
     }
 
+    /* Zustimmung zu den Kartenbildern geben oder zurücknehmen */
+    function zeigeErlaubnis() {
+      frage.hidden = erlaubt;
+      attr.hidden = !erlaubt; /* beide stehen unten links */
+      hooks.onErlaubt(erlaubt);
+    }
+    function erlaube(ja) {
+      erlaubt = ja;
+      if (ja) storeSet('rr_karte', '1'); else storeDel('rr_karte');
+      if (!ja) {
+        Object.keys(tileMap).forEach(function (k) {
+          tileMap[k].removeAttribute('src'); /* laufende Abrufe abbrechen */
+          tiles.removeChild(tileMap[k]);
+        });
+        tileMap = {};
+        attr.textContent = VORSCHAU;
+      }
+      tilesLoaded = tilesFailed = 0;
+      noTilesSent = false;
+      hooks.onTiles(true); /* Hinweis weg, er kommt nur bei einem Fehler wieder */
+      zeigeErlaubnis();
+      render();
+      box.focus({ preventScroll: true }); /* der angetippte Knopf ist jetzt weg */
+    }
+    zeigeErlaubnis();
+
     function onTileLoad(ev) {
+      if (!erlaubt) return;
       tilesLoaded++;
       ev.target.style.visibility = 'visible';
       attr.textContent = '';
@@ -1111,6 +1172,7 @@ a { color: inherit; }
       hooks.onTiles(true);
     }
     function onTileErr(ev) {
+      if (!erlaubt) return;
       tilesFailed++;
       ev.target.style.visibility = 'hidden';
       if (!tilesLoaded && tilesFailed >= 2) hooks.onTiles(false);
@@ -1145,8 +1207,8 @@ a { color: inherit; }
         r.dot.style.display = r.txt.style.display = show ? '' : 'none';
       });
 
-      var useTiles = !NO_TILES;
-      if (!useTiles && !noTilesSent) { noTilesSent = true; hooks.onTiles(false); }
+      var useTiles = erlaubt && !NO_TILES;
+      if (erlaubt && NO_TILES && !noTilesSent) { noTilesSent = true; hooks.onTiles(false); }
       var n = Math.pow(2, z);
       var x0 = Math.floor(left / 256), x1 = Math.floor((left + w - 1) / 256);
       var y0 = Math.max(0, Math.floor(top / 256)), y1 = Math.min(n - 1, Math.floor((top + h - 1) / 256));
@@ -1202,6 +1264,8 @@ a { color: inherit; }
         view.lng = pts[0].lng; view.lat = pts[0].lat; view.z = 7;
       } else {
         var pad = 64, z, minx, maxx, miny, maxy;
+        var eng = !erlaubt && MINZ === 3; /* Europa: Punkte über dem Kasten „Genaue Karte laden“ halten */
+        var oben = eng ? 16 : pad, unten = eng ? frage.offsetHeight + 16 : pad;
         for (z = 7; z >= MINZ; z--) {
           minx = miny = Infinity; maxx = maxy = -Infinity;
           pts.forEach(function (p) {
@@ -1209,10 +1273,10 @@ a { color: inherit; }
             minx = Math.min(minx, q.x); maxx = Math.max(maxx, q.x);
             miny = Math.min(miny, q.y); maxy = Math.max(maxy, q.y);
           });
-          if (maxx - minx <= w - 2 * pad && maxy - miny <= h - 2 * pad) break;
+          if (maxx - minx <= w - 2 * pad && maxy - miny <= h - oben - unten) break;
         }
         z = Math.max(z, MINZ); /* passt nichts, gilt die kleinste Stufe - damit wurden die Grenzen zuletzt berechnet */
-        var cc = fromPx((minx + maxx) / 2, (miny + maxy) / 2, z);
+        var cc = fromPx((minx + maxx) / 2, (miny + maxy + unten - oben) / 2, z);
         view.lng = cc.lng; view.lat = cc.lat; view.z = z;
       }
       clampView();
@@ -1358,6 +1422,7 @@ a { color: inherit; }
         BOUNDS = on ? { lng: [-180, 180], lat: [-60, 75] } : { lng: [-25, 45], lat: [33, 68] };
         needFit = true;
       },
+      erlaube: erlaube,
       refit: function () { needFit = true; breite = box.clientWidth; render(); },
       render: render
     };
@@ -2360,7 +2425,7 @@ a { color: inherit; }
     document.addEventListener('pointerdown', function (ev) { if (offen() && !menu.contains(ev.target) && !mb.contains(ev.target)) setMenu(false); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && offen()) setMenu(false, true); });
     menu.addEventListener('focusout', function (ev) { if (offen() && ev.relatedTarget && !menu.contains(ev.relatedTarget) && ev.relatedTarget !== mb) setMenu(false); });
-    menu.addEventListener('click', function (ev) { if (offen() && ev.target.closest('button')) setMenu(false, true); });
+    menu.addEventListener('click', function (ev) { if (offen() && ev.target.closest('button, a')) setMenu(false, true); });
 
     setMap(false);
     $('mapBtn').addEventListener('click', function () {
@@ -2828,8 +2893,10 @@ a { color: inherit; }
   map = createMap($('map'), {
     onSelect: function (id) { selectEvent(id, false); },
     onTiles: function (ok) { $('mapNote').hidden = ok; },
+    onErlaubt: function (ja) { $('karteAus').hidden = !ja; },
     onWidth: function () { if (state.active) map.focusOn(state.active); } /* nach dem Drehen wieder das gewählte Event zeigen */
   });
+  $('karteAus').addEventListener('click', function () { map.erlaube(false); });
   (function () { /* Fußzeile: Datum der letzten Gesamt-Recherche aus pruefung.js */
     var d = isoToDe(PRUEFUNG.stand), f = document.querySelector('.foot');
     if (d && f) f.textContent = f.textContent.replace(/\d{1,2}\.\d{2}\.\d{4}|\d{1,2} [A-Z][a-z]{2} \d{4}/, d);

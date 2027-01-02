@@ -252,8 +252,8 @@ window.RR_EN = {
       'Concert date per the band\'s website. (pin at city centre)',
     'Konzerte am 28. und 29.05.2027 laut Homepage der Band. Den Veranstaltungsort nennt die Seite nicht. (Stadtkoordinate)':
       'Concerts on 28 and 29 May 2027 per the band\'s website. The page does not name the venue. (pin at city centre)',
-    'Kartenreservierung: 0178 9332241. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
-      'Ticket reservation: 0178 9332241. Concert date per the band\'s website. (pin at city centre)',
+    'Kartenreservierung über die Seite der Band. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
+      'Ticket reservation via the band\'s website. Concert date per the band\'s website. (pin at city centre)',
     'Kartenreservierung: 03774 505851. Konzerttermin laut Homepage der Band. (Stadtkoordinate)':
       'Ticket reservation: 03774 505851. Concert date per the band\'s website. (pin at city centre)',
     'Shotgun Jones spielt laut Homepage der Band. Die Seite nennt „US Car & Bike Evolution, F60“. Bitte den Ort beim Veranstalter prüfen. (Stadtkoordinate)':
