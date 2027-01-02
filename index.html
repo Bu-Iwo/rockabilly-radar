@@ -1518,7 +1518,7 @@ a { color: inherit; }
     state.from = ''; state.to = ''; state.qRaw = ''; state.qTok = []; state.active = null;
     $('qText').value = '';
     var war = filterDa();
-    if (war) storeDel('rr_filter');
+    if (war) storeDel(filterKey());
     refresh();
     if (war) updateSave(tt('Zurückgesetzt. Die App startet wieder mit allen Events.', 'Reset. The app will open with all events again.'));
     $('count').focus({ preventScroll: true }); /* der gedrückte Knopf kann jetzt verschwunden sein */
@@ -1539,12 +1539,13 @@ a { color: inherit; }
      {"region":"eu","stil":"Country","art":"festivals","land":"Deutschland","km":50,"schnell":"wochenende"}.
      Für die Zeit gilt genau eines: schnell, von/bis oder jahr (mit monat 1–12). */
   function tagOk(t) { return typeof t === 'string' && /^\d{4}-\d\d-\d\d$/.test(t) && iso(pd(t)) === t; }
+  function filterKey() { return REGION === 'world' ? 'rr_filter_welt' : 'rr_filter'; } /* Europa und Weltweit haben je einen eigenen Speicherplatz */
   function filterDa() { /* ist für diese Region (Europa oder Weltweit) etwas gespeichert? */
-    try { var o = JSON.parse(storeGet('rr_filter') || 'null'); return !!o && o.region === REGION; } catch (err) { return false; }
+    try { var o = JSON.parse(storeGet(filterKey()) || 'null'); return !!o && o.region === REGION; } catch (err) { return false; }
   }
   function startFilter() { /* Womit startet die App? Abgelaufenes und Unbekanntes fällt weg. */
     var s = { style: 0, kindSel: 0, country: 0, radius: 0, year: years.length ? years[0] : today.getFullYear(), month: -1, from: '', to: '' }, o = null;
-    try { o = JSON.parse(storeGet('rr_filter') || 'null'); } catch (err) { /* kaputter Eintrag: ignorieren */ }
+    try { o = JSON.parse(storeGet(filterKey()) || 'null'); } catch (err) { /* kaputter Eintrag: ignorieren */ }
     if (!o || o.region !== REGION) return s;
     s.style = Math.max(0, styleOpts.indexOf(o.stil));
     s.kindSel = Math.max(0, KIND_OPTS.map(function (k) { return k.id; }).indexOf(o.art));
@@ -1555,7 +1556,7 @@ a { color: inherit; }
       var r = q.range(); /* ab heute neu gerechnet */
       s.from = r[0]; s.to = r[1];
     } else if (o.von || o.bis) {
-      if ((!o.von || tagOk(o.von)) && (!o.bis || (tagOk(o.bis) && o.bis >= iso(today))) && !(o.von && o.bis && o.von > o.bis)) { s.from = o.von || ''; s.to = o.bis || ''; }
+      if ((!o.von || tagOk(o.von)) && (o.bis ? tagOk(o.bis) && o.bis >= iso(today) : o.von >= iso(today)) && !(o.von && o.bis && o.von > o.bis)) { s.from = o.von || ''; s.to = o.bis || ''; }
     } else if (years.indexOf(o.jahr) >= 0) {
       s.year = o.jahr;
       if (typeof o.monat === 'number' && MONTHS[o.monat - 1] && new Date(o.jahr, o.monat, 0) >= today) s.month = o.monat - 1;
@@ -1585,8 +1586,8 @@ a { color: inherit; }
     } else if (state.month >= 0) { o.jahr = state.year; o.monat = state.month + 1; }
     else if (years.length && state.year !== years[0]) o.jahr = state.year;
     var leer = !Object.keys(o).length;
-    if (leer) storeDel('rr_filter');
-    else { o.region = REGION; storeSet('rr_filter', JSON.stringify(o)); }
+    if (leer) storeDel(filterKey());
+    else { o.region = REGION; storeSet(filterKey(), JSON.stringify(o)); }
     updateSave(filterAnders() ? tt('Speichern ist in diesem Browser nicht möglich.', 'Saving is not possible in this browser.')
       : leer ? tt('Gespeichert. Die App startet wieder mit allen Events.', 'Saved. The app will open with all events again.')
       : tt('Gespeichert. Die App startet ab jetzt so.', 'Saved. The app will now open like this.'));
@@ -2594,8 +2595,8 @@ a { color: inherit; }
     REGION = r;
     storeSet('rr_region', r);
     computeOpts();
-    state.style = 0; state.country = 0; state.month = -1; state.active = null;
-    state.from = ''; state.to = ''; state.onlyMine = false; state.onlyNew = false;
+    applyFilter(); /* jede Ansicht beginnt mit ihrer gespeicherten Einstellung, sonst mit dem Anfangszustand */
+    state.active = null; state.onlyMine = false; state.onlyNew = false;
     map.setWorld(r === 'world');
     $('regEu').setAttribute('aria-pressed', r === 'eu' ? 'true' : 'false');
     $('regWorld').setAttribute('aria-pressed', r === 'world' ? 'true' : 'false');
